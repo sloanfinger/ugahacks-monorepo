@@ -11132,21 +11132,6 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"ugahacks-org@workspace:web/ugahacks-org":
-  version: 0.0.0-use.local
-  resolution: "ugahacks-org@workspace:web/ugahacks-org"
-  dependencies:
-    "@types/node": "npm:^16.4.10"
-    "@types/react": "npm:17.0.15"
-    eslint: "npm:7.32.0"
-    eslint-config-next: "npm:11.0.1"
-    next: "npm:^11.1.2"
-    react: "npm:17.0.2"
-    react-dom: "npm:17.0.2"
-    typescript: "npm:4.3.5"
-  languageName: unknown
-  linkType: soft
-
 "ugahacks-x@workspace:web/ugahacks-x":
   version: 0.0.0-use.local
   resolution: "ugahacks-x@workspace:web/ugahacks-x"
