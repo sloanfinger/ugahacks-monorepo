@@ -1,11 +1,28 @@
 {
   "projects": {
-    "default": "demo-ugahacks"
+    "default": "demo-ugahacks",
+    "test": "ugahacks-test"
   },
   "targets": {
     "demo-ugahacks": {
       "hosting": {
         "ugahacks-org": ["demo-ugahacks"]
+      }
+    },
+    "ugahacks-test": {
+      "hosting": {
+        "cadathon-26": ["ugahacks-test-cadathon-26"],
+        "makeathon-2": ["ugahacks-test-makeathon-2"],
+        "makeathon-3": ["ugahacks-test-makeathon-3"],
+        "makeathon-8": ["ugahacks-test-makeathon-8"],
+        "ugahacks-6": ["ugahacks-test-ugahacks-6"],
+        "ugahacks-7": ["ugahacks-test-ugahacks-7"],
+        "ugahacks-8": ["ugahacks-test-ugahacks-8"],
+        "ugahacks-9": ["ugahacks-test-ugahacks-9"],
+        "ugahacks-x": ["ugahacks-test-ugahacks-x"],
+        "ugahacks-11": ["ugahacks-test-ugahacks-11"],
+        "ugahacks-12": ["ugahacks-test-ugahacks-12"],
+        "ugahacks-org": ["ugahacks-test-ugahacks-org"]
       }
     }
   }

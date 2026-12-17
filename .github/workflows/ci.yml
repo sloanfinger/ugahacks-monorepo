@@ -5,13 +5,16 @@ on:
     branches: [main]
   push:
     branches: [main]
+  # Builds every site. On main, it also deploys every site with a Hosting target.
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  # A cancelled run on main would skip deploying the sites it changed.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   # Sites that already failed to build before CI existed. Their jobs still run
@@ -96,6 +99,9 @@ jobs:
     if: needs.changes.outputs.sites != '[]'
     runs-on: ubuntu-latest
     continue-on-error: ${{ matrix.site.allow_failure }}
+    permissions:
+      contents: read
+      id-token: write
     strategy:
       fail-fast: false
       matrix:
@@ -103,6 +109,9 @@ jobs:
     defaults:
       run:
         working-directory: web/${{ matrix.site.name }}
+    env:
+      SITE: ${{ matrix.site.name }}
+      PROJECT: ${{ vars.FIREBASE_PROJECT }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -121,3 +130,45 @@ jobs:
           fi
       - name: Build
         run: yarn run build
+
+      # Deploys run when the repo has the FIREBASE_PROJECT variable and the
+      # site has a Hosting target. Pull requests from forks get no deploy.
+      - name: Find Hosting target
+        id: target
+        if: vars.FIREBASE_PROJECT != '' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+        working-directory: .
+        run: |
+          if jq -e --arg s "$SITE" '.hosting | any(.target == $s)' firebase.json > /dev/null; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+            node -p '"firebase=firebase-tools@" + require("./package.json").devDependencies["firebase-tools"]' >> "$GITHUB_OUTPUT"
+          else
+            echo "No Hosting target for $SITE."
+          fi
+      - name: Sign in to Google Cloud
+        if: steps.target.outputs.deploy == 'true'
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SERVICE_ACCOUNT }}
+      - name: Deploy preview channel
+        if: steps.target.outputs.deploy == 'true' && github.event_name == 'pull_request'
+        working-directory: .
+        env:
+          FIREBASE: ${{ steps.target.outputs.firebase }}
+          CHANNEL: pr-${{ github.event.pull_request.number }}
+        run: |
+          if ! npx --yes "$FIREBASE" hosting:channel:deploy "$CHANNEL" --only "$SITE" \
+            --project "$PROJECT" --expires 7d --no-authorized-domains --json > deploy.json; then
+            cat deploy.json
+            exit 1
+          fi
+          url=$(jq -r --arg s "$SITE" '.result[$s].url' deploy.json)
+          echo "Preview of $SITE: $url" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Deploy live channel
+        if: steps.target.outputs.deploy == 'true' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        working-directory: .
+        env:
+          FIREBASE: ${{ steps.target.outputs.firebase }}
+        run: |
+          npx --yes "$FIREBASE" deploy --only "hosting:$SITE" --project "$PROJECT" \
+            --non-interactive --message "$GITHUB_SHA"
