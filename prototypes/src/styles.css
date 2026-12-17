@@ -1,12 +1,13 @@
 @import "tailwindcss";
 @import "@fontsource/anton/latin-400.css";
-@import "@fontsource/pixelify-sans/latin-700.css";
+@import "@fontsource/ibm-plex-mono/latin-500.css";
 @import "./gallery.css";
 @import "./site.css";
 @import "./student.css";
 @import "./landing.css";
 @import "./club.css";
-@import "./park.css";
+@import "./airmail.css";
+@import "./console.css";
 @import "./keypress.css";
 @font-face {
   font-family: Geist;
@@ -30,6 +31,25 @@
   font-family: DM;
   src: url("@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2");
   font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Newsreader;
+  src: url("@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: Newsreader;
+  src: url("@fontsource-variable/newsreader/files/newsreader-latin-wght-italic.woff2");
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: Plex;
+  src: url("@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2");
+  font-weight: 100 700;
   font-display: swap;
 }
 @theme inline {
@@ -103,15 +123,38 @@ svg {
   background: #101118;
 }
 .art-b {
-  background-color: #191b26;
-  background-image:
-    linear-gradient(#767e9650 1px, transparent 1px),
-    linear-gradient(90deg, #767e9650 1px, transparent 1px);
-  background-size: 7% 10.5%;
-  background-position: center;
+  background: #ba0c2f;
 }
-.art-d {
-  background: #9edfff;
+.art-b img {
+  position: absolute;
+  width: 73%;
+  height: 109%;
+  object-fit: contain;
+}
+.art-f {
+  background: #cedce6;
+}
+.art-f img {
+  width: 86%;
+  transform: rotate(-7deg);
+  box-shadow: 1px 6px 13px #10255040;
+}
+.art-g {
+  background: #243de2;
+  color: white;
+  container-type: inline-size;
+}
+.console-type {
+  display: grid;
+  font:
+    750 24cqw/0.96 Plex,
+    sans-serif;
+  letter-spacing: -0.075em;
+}
+.console-type span span {
+  color: #dcff67;
+  position: relative;
+  bottom: 0.15em;
 }
 .art-e {
   background: #ea372d;

@@ -58,6 +58,20 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@fontsource-variable/ibm-plex-sans@npm:^5.3.1":
+  version: 5.3.1
+  resolution: "@fontsource-variable/ibm-plex-sans@npm:5.3.1"
+  checksum: 10/db520ed2c7204c298d954b2fe9e50c14fa8d685ab216a1c0aaf0f8fc7b25458dc1131ed43c8d35a50bc0792f7935bd27098f61a6b5b22176ea0bfdc893fc19e8
+  languageName: node
+  linkType: hard
+
+"@fontsource-variable/newsreader@npm:^5.3.1":
+  version: 5.3.1
+  resolution: "@fontsource-variable/newsreader@npm:5.3.1"
+  checksum: 10/4f10a9db9fbdd2f96316e194f6f126f1e94d182a93961ab394b02ceeeb4ec0451addcdf3f77365059c88662b8940fda4b3c036cf0cf949fc9e2350dbf5f34b1d
+  languageName: node
+  linkType: hard
+
 "@fontsource-variable/raleway@npm:^5.3.1":
   version: 5.3.1
   resolution: "@fontsource-variable/raleway@npm:5.3.1"
@@ -79,10 +93,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@fontsource/pixelify-sans@npm:^5.3.1":
-  version: 5.3.1
-  resolution: "@fontsource/pixelify-sans@npm:5.3.1"
-  checksum: 10/94f3b9686ad996d7b699304171f8dcb1f5f28021bf940523d9285beda9edb8c965dc91789a9b6f09b8d167616b437725fa195c2a30467a5f83e6790d9be4c355
+"@fontsource/ibm-plex-mono@npm:^5.3.2":
+  version: 5.3.2
+  resolution: "@fontsource/ibm-plex-mono@npm:5.3.2"
+  checksum: 10/6792b89da518a2212a9e0c8b669773732654a989b3cc2532b629042fa53ba1bf3175954b205d3e5a685a30e5ca7045a2d259f048fca4773547ebdc4d3ab2290d
   languageName: node
   linkType: hard
 
@@ -1195,10 +1209,12 @@ __metadata:
     "@axe-core/playwright": "npm:^4.14.1"
     "@fontsource-variable/dm-sans": "npm:^5.3.1"
     "@fontsource-variable/geist": "npm:^5.3.1"
+    "@fontsource-variable/ibm-plex-sans": "npm:^5.3.1"
+    "@fontsource-variable/newsreader": "npm:^5.3.1"
     "@fontsource-variable/raleway": "npm:^5.3.1"
     "@fontsource-variable/space-grotesk": "npm:^5.3.1"
     "@fontsource/anton": "npm:^5.3.1"
-    "@fontsource/pixelify-sans": "npm:^5.3.1"
+    "@fontsource/ibm-plex-mono": "npm:^5.3.2"
     "@playwright/test": "npm:^1.66.0"
     "@radix-ui/react-slot": "npm:^1.5.3"
     "@tailwindcss/vite": "npm:^4.3.5"

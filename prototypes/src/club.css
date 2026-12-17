@@ -1,4 +1,16 @@
 .b {
+  --background: #101010;
+  --foreground: #fff;
+  --primary: #ba0c2f;
+  --primary-foreground: white;
+  --card: #1c1c1c;
+  --muted: #303030;
+  --muted-foreground: #c9c9c9;
+  --border: #424242;
+  --input: #8b8b8b;
+  --ring: white;
+  --accent: #fff;
+  --highlight: #731128;
   --font: Space;
   --heading: Anton;
   --weight: 400;
@@ -23,15 +35,6 @@
 .b [data-slot]:not(.menu):hover {
   transform: translate(1px, 1px);
 }
-.b .hero,
-.b .auth,
-.b .narrow:not(:has(form)),
-.b .dash .event-card {
-  background-image:
-    linear-gradient(#767e9626 1px, transparent 1px),
-    linear-gradient(90deg, #767e9626 1px, transparent 1px);
-  background-size: 42px 42px;
-}
 .b .hero > .wrap {
   grid-template-columns: 1fr 1.1fr;
   padding-block: 42px;
@@ -43,14 +46,6 @@
 .campus-laptop > img {
   width: 100%;
 }
-.b .campus-laptop .art {
-  position: absolute;
-  width: 45%;
-  bottom: 6%;
-  right: 0;
-  transform: rotate(12deg);
-  background: transparent;
-}
 .b .hero h1 {
   font-size: clamp(70px, 6.6vw, 94px);
   line-height: 1.05;
@@ -58,10 +53,15 @@
 }
 .typed {
   display: inline-grid;
+  padding: 0.05em 0 0.09em;
+  margin-top: 0.07em;
   position: relative;
 }
 .typed span {
   grid-area: 1/1;
+  justify-self: start;
+  padding: 0.05em 0.16em 0.09em;
+  background: var(--primary);
   visibility: hidden;
 }
 .typed span:last-child {
@@ -167,15 +167,6 @@
 .b .teams {
   margin-top: 44px;
   grid-template-columns: repeat(4, 1fr);
-}
-.b .teams > div:before {
-  content: "";
-  display: block;
-  margin: 0 auto 15px;
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  background: var(--muted) url("/byte.svg") center / 75% no-repeat;
 }
 .b .teams p {
   font-size: 16px;
@@ -293,6 +284,9 @@
   .b .hero h1 {
     font-size: clamp(42px, 10vw, 62px);
   }
+  .typed span {
+    justify-self: center;
+  }
   .b .hero .actions,
   .b .hero .event-meta {
     justify-content: center;
@@ -359,4 +353,67 @@
     order: 2;
     margin-top: 28px;
   }
+}
+
+.b .eyebrow {
+  border-left: 4px solid var(--primary);
+  padding-left: 10px;
+}
+.b .teams .eyebrow {
+  border: 0;
+  padding: 0;
+}
+.b .hero .event-meta svg,
+.b .event-card p svg {
+  color: #fff;
+}
+.b .bar nav a[aria-current="page"]:not([href*="#"]) {
+  text-decoration-color: var(--primary);
+  text-decoration-thickness: 3px;
+}
+.b .event-card {
+  background: var(--primary);
+}
+.b .event-card p {
+  color: white;
+}
+.b .event-card .eyebrow {
+  border-color: white;
+}
+.b .event-card [data-slot] {
+  background: white;
+  color: var(--primary);
+  box-shadow: 3px 3px #141414;
+}
+.b .event-card img {
+  transform: none;
+}
+.b .status.reflection,
+.b .status.revision {
+  background: var(--primary);
+}
+.b .auth .art,
+.b .contact .art {
+  aspect-ratio: 1;
+  background: transparent;
+}
+.b .auth .art img,
+.b .contact .art img {
+  width: 100%;
+  height: 100%;
+}
+.b .years [aria-pressed="true"] {
+  border-color: white;
+}
+.b .ring img {
+  background: white;
+}
+.b .meter {
+  background: #eee;
+}
+.b .meter i {
+  border: none;
+}
+.b .announcement:focus-visible {
+  outline-color: white;
 }

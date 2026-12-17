@@ -21,15 +21,8 @@ export const designs = [
     id: "b",
     name: "Byte Club",
     description:
-      "The original campus laptop, an event carousel and a card grid.",
-    colors: ["#ff5466", "#101118", "#f9f9fd"],
-  },
-  {
-    id: "d",
-    name: "Pixel Park",
-    description:
-      "A pixel campus, a centered homepage and a check-in ticket with shortcuts.",
-    colors: ["#99ddff", "#184038", "#ffe26d"],
+      "Bulldog Red, the original campus laptop and a grid of activity cards.",
+    colors: ["#ba0c2f", "#101010", "#ffffff"],
   },
   {
     id: "e",
@@ -37,6 +30,20 @@ export const designs = [
     description:
       "Side navigation, a red event poster and a task list beside your hours.",
     colors: ["#dc281f", "#181818", "#fafaf5"],
+  },
+  {
+    id: "f",
+    name: "Air Mail",
+    description:
+      "A postcard invitation, a personal check-in pass and a single column of activities.",
+    colors: ["#263553", "#fff9e6", "#af2639"],
+  },
+  {
+    id: "g",
+    name: "Console",
+    description:
+      "An event archive beside registration and a board of activities grouped by status.",
+    colors: ["#243de2", "#dcff67", "#101e47"],
   },
 ];
 export const pages = {
@@ -86,7 +93,7 @@ export function Go({
 export function Logo() {
   return (
     <span className="logo">
-      <img src="/byte.svg" alt="" />
+      <img src="/byte-12.png" alt="" />
       UGAHacks
     </span>
   );

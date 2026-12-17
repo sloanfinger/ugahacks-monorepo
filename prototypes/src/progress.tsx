@@ -134,7 +134,7 @@ function Summary() {
                 background: `conic-gradient(var(--primary) ${fraction * 100}%,var(--muted) 0)`,
               }}
             >
-              <img src="/byte.svg" alt="" />
+              <img src="/byte-12.png" alt="" />
             </div>
           )}
           <div>
@@ -221,6 +221,46 @@ function Summary() {
     </div>
   );
 }
+function needsAction(activity: Activity, entries: Reflections) {
+  return (
+    (activity.kind === "reflection" || activity.kind === "revision") &&
+    !entries[activity.kind]
+  );
+}
+function ActivityBoard({
+  items,
+  entries,
+}: {
+  items: Activity[];
+  entries: Reflections;
+}) {
+  const lanes = [
+    { title: "To do", items: items.filter((a) => needsAction(a, entries)) },
+    {
+      title: "In review",
+      items: items.filter(
+        (a) => a.kind !== "counted" && !needsAction(a, entries),
+      ),
+    },
+    { title: "Complete", items: items.filter((a) => a.kind === "counted") },
+  ];
+  return (
+    <div className="lanes">
+      {lanes.map((lane) => (
+        <div key={lane.title} className="lane">
+          <h3>
+            {lane.title} <span>{lane.items.length}</span>
+          </h3>
+          <ul>
+            {lane.items.map((a) => (
+              <ActivityRow key={a.name} activity={a} entries={entries} />
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  );
+}
 function ActivityRow({
   activity: a,
   entries,
@@ -278,11 +318,9 @@ function ActivityRow({
 export function Progress({ entries }: { entries: Reflections }) {
   const { theme } = useSite();
   const [action, setAction] = useState(false);
-  const visible = activities.filter(
-    (a) =>
-      !action ||
-      ((a.kind === "reflection" || a.kind === "revision") && !entries[a.kind]),
-  );
+  const visible = action
+    ? activities.filter((a) => needsAction(a, entries))
+    : activities;
   return (
     <div className="wrap page progress">
       <div className="eyebrow">Experiential Learning · 2026 / 27</div>
@@ -324,11 +362,15 @@ export function Progress({ entries }: { entries: Reflections }) {
           Hours count once attendance is verified and your reflection is
           approved.
         </p>
-        <ul>
-          {visible.map((a) => (
-            <ActivityRow key={a.name} activity={a} entries={entries} />
-          ))}
-        </ul>
+        {theme === "g" && !action ? (
+          <ActivityBoard items={visible} entries={entries} />
+        ) : (
+          <ul>
+            {visible.map((a) => (
+              <ActivityRow key={a.name} activity={a} entries={entries} />
+            ))}
+          </ul>
+        )}
         {!visible.length && (
           <p role="status">
             You're caught up. No reflections need your attention.

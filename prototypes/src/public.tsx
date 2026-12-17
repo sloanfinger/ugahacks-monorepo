@@ -8,7 +8,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { useState } from "react";
-import { Art, Campus } from "./art";
+import { Art } from "./art";
 import { Button } from "./components/ui/button";
 import { Go, Logo, useSite } from "./navigation";
 
@@ -91,7 +91,7 @@ function History() {
     <section id="events">
       <div className="between">
         <h2>Past events</h2>
-        {theme === "b" && (
+        {(theme === "b" || theme === "g") && (
           <div className="actions">
             <Button
               size="icon"
@@ -115,7 +115,7 @@ function History() {
         )}
       </div>
       <div className="archive" aria-live="polite">
-        {ordered.map((event) => (
+        {(theme === "g" ? ordered.slice(0, 1) : ordered).map((event) => (
           <article key={event.year}>
             <img src={"/" + event.image} alt="" />
             <div>
@@ -171,7 +171,6 @@ function Hero() {
           <div className="wrap">
             <div className="campus-laptop">
               <img src="/laptop.svg" alt="The Georgia campus inside a laptop" />
-              <Art theme="b" />
             </div>
             <div className="hero-copy">
               <h1>
@@ -198,20 +197,50 @@ function Hero() {
         </div>
       </>
     );
-  if (theme === "d")
+  if (theme === "f")
     return (
-      <>
-        <div className="park">
-          <div className="wrap">
-            <div className="eyebrow">University of Georgia · Athens, GA</div>
-            <h1>UGAHacks</h1>
-            <p>Boot up your dreams. Build your first project with us.</p>
-            <EventLink />
+      <div className="invitation">
+        <div className="letter">
+          <div className="return-address">
+            UGAHacks
+            <br />
+            University of Georgia
+            <br />
+            Athens, GA 30602
           </div>
-          <Campus wide />
+          <h1>
+            See you in <em>Athens.</em>
+          </h1>
+          <p>
+            You're invited to UGAHacks 12. Bring your laptop and an idea for a
+            project. We'll have mentors, meals and 36 hours to build it
+            together.
+          </p>
+          <EventMeta />
+          <div className="reply">
+            <EventLink />
+            <span>Registration is open</span>
+          </div>
         </div>
-        <Banner />
-      </>
+      </div>
+    );
+  if (theme === "g")
+    return (
+      <div className="console-home wrap">
+        <div className="console-main">
+          <div className="eyebrow">Registration open</div>
+          <h1>
+            UGAHacks <span>12</span>
+          </h1>
+          <p>
+            36 hours to build your project at the University of Georgia. All
+            majors and experience levels welcome.
+          </p>
+          <EventMeta />
+          <EventLink />
+        </div>
+        <History />
+      </div>
     );
   if (theme === "e")
     return (
@@ -331,7 +360,7 @@ export function Public() {
           <Hero />
           <div className="wrap landing">
             <About />
-            <History />
+            {theme !== "g" && <History />}
             <Team />
           </div>
         </>

@@ -182,3 +182,33 @@ test("Switch layouts while reviewing a registration", async ({ page }) => {
     await expect(page.getByLabel("Shirt size")).toHaveValue("L");
   }
 });
+test("Console groups reflections by review status", async ({ page }) => {
+  await page.goto("/g/");
+  await page.getByRole("button", { name: "Next event" }).click();
+  await expect(page.locator("#events")).toContainText("UGAHacks X");
+  await page.goto("/g/el");
+  const todo = page.locator(".lane").filter({ hasText: "To do" });
+  const review = page.locator(".lane").filter({ hasText: "In review" });
+  await expect(todo.locator(".activity")).toHaveCount(2);
+  await todo.getByText("Write", { exact: true }).click();
+  await page.getByRole("textbox").fill("I built a light sensor.");
+  await page.getByText("Submit reflection").click();
+  await expect(todo.locator(".activity")).toHaveCount(1);
+  await expect(review.locator(".activity")).toHaveCount(3);
+  await expect(review).toContainText("Intro to circuits");
+  await expect(page.locator(".stats")).toContainText("6.75");
+});
+test("Byte Club uses Bulldog Red and the original campus laptop", async ({
+  page,
+}) => {
+  await page.goto("/b/");
+  await expect(page.locator(".announcement")).toHaveCSS(
+    "background-color",
+    "rgb(186, 12, 47)",
+  );
+  await expect(page.locator(".campus-laptop img")).toHaveAttribute(
+    "src",
+    "/laptop.svg",
+  );
+  await expect(page.locator(".campus-laptop .art")).toHaveCount(0);
+});

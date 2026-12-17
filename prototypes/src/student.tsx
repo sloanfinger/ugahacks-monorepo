@@ -166,7 +166,7 @@ function Dashboard() {
               </Go>
             </Button>
           </div>
-          <img src="/byte.svg" alt="" />
+          <img src="/byte-12.png" alt="" />
         </section>
         <Pass />
         <section className="panel quick">

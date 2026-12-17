@@ -62,7 +62,7 @@ function Gallery() {
         <div className="gallery-heading">
           <div>
             <h1>Design directions</h1>
-            <p>Compare four prototypes for the UGAHacks site and MyByte.</p>
+            <p>Compare five prototypes for the UGAHacks site and MyByte.</p>
           </div>
           <div className="start">
             Start on <PageSelect page={page} change={setPage} />

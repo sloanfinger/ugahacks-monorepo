@@ -5,7 +5,7 @@
   --rule: #dedfe5;
 }
 .gallery-wrap {
-  width: min(1280px, 90%);
+  width: min(1450px, 93%);
   margin: auto;
 }
 .gallery-bar {
@@ -110,8 +110,8 @@
 }
 .covers {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
 }
 .cover {
   display: flex;
@@ -135,7 +135,7 @@
   border-bottom: 1px solid #0000000a;
 }
 .caption {
-  padding: 22px;
+  padding: 18px;
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -147,7 +147,7 @@
 }
 .spec {
   font:
-    600 12px/1.4 ui-monospace,
+    600 11px/1.4 ui-monospace,
     monospace;
   letter-spacing: 0.09em;
   text-transform: uppercase;
@@ -164,7 +164,7 @@
   height: 16px;
 }
 .caption h2 {
-  font-size: 29px;
+  font-size: 26px;
   font-weight: 650;
   margin: 12px 0 6px;
   letter-spacing: -0.045em;
@@ -172,7 +172,7 @@
 }
 .caption p {
   color: var(--soft);
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.55;
   margin-bottom: 25px;
 }
@@ -181,7 +181,7 @@
   padding-top: 18px;
   margin-top: auto;
   font-weight: 600;
-  font-size: 15px;
+  font-size: 14px;
 }
 .open svg {
   transition: transform 0.2s;
@@ -215,9 +215,9 @@
   font-size: 14px;
   font-weight: 600;
 }
-@media (max-width: 1060px) {
+@media (max-width: 1160px) {
   .covers {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .caption {
     padding: 18px;
@@ -232,7 +232,12 @@
     font-size: 10px;
   }
 }
-@media (max-width: 760px) {
+@media (max-width: 850px) {
+  .covers {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 620px) {
   .gallery-wrap {
     width: min(90%, 490px);
   }
@@ -261,7 +266,7 @@
     padding: 22px;
   }
   .spec {
-    font-size: 12px;
+    font-size: 11px;
   }
   .start {
     justify-content: space-between;
