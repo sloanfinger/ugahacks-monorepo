@@ -1,0 +1,24 @@
+---
+import '@fontsource-variable/geist';
+import '@fontsource-variable/geist-mono';
+import '../styles/global.css';
+import Navbar from '../components/Navbar/Navbar';
+import CustomCursor from '../components/CustomCursor';
+import { SITE_NAME, SITE_DESCRIPTION, SITE_URL } from '../lib/site';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{SITE_NAME}</title>
+    <meta name="description" content={SITE_DESCRIPTION} />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="canonical" href={new URL('/', SITE_URL).href} />
+  </head>
+  <body class="antialiased">
+    <Navbar client:load />
+    <CustomCursor client:load />
+    <slot />
+  </body>
+</html>

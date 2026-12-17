@@ -26,7 +26,7 @@ Folders under `firebase/` and `tools/` appear when their first code lands.
 
 ## Firebase
 
-- Sites move to Firebase Hosting as they get static builds, each as one Hosting target in `firebase.json`. `ugahacks-org` is the only target so far. The other sites still deploy to Cloud Run through `.github/workflows`.
+- Sites move to Firebase Hosting as they get static builds, each as one Hosting target in `firebase.json` named after its folder. The Astro sites build to `web/<site>/dist`. Sites without a target still deploy to Cloud Run through `.github/workflows`.
 - Sign-in uses Firebase Auth. MyByte data moves from Firestore to PostgreSQL through SQL Connect.
 - `yarn emulators` starts the Auth and Hosting emulators under the `demo-ugahacks` project ID, which needs no real Firebase project. It needs Node 22 or later. Build a site first, so Hosting has files to serve.
 - Hosting deploys will run `firebase deploy --only hosting:<target>`, so a site deploy never touches rules or data. No deploy workflow exists yet.

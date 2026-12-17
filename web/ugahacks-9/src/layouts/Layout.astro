@@ -1,0 +1,40 @@
+---
+import "@fontsource/poppins/100.css";
+import "@fontsource/poppins/100-italic.css";
+import "@fontsource/poppins/200.css";
+import "@fontsource/poppins/200-italic.css";
+import "@fontsource/poppins/300.css";
+import "@fontsource/poppins/300-italic.css";
+import "@fontsource/poppins/400.css";
+import "@fontsource/poppins/400-italic.css";
+import "@fontsource/poppins/500.css";
+import "@fontsource/poppins/500-italic.css";
+import "@fontsource/poppins/600.css";
+import "@fontsource/poppins/600-italic.css";
+import "@fontsource/poppins/700.css";
+import "@fontsource/poppins/700-italic.css";
+import "@fontsource/poppins/800.css";
+import "@fontsource/poppins/800-italic.css";
+import "@fontsource/poppins/900.css";
+import "@fontsource/poppins/900-italic.css";
+import "@fontsource-variable/inter";
+import "../styles/globals.css";
+import Navbar from "../components/Navbar/Navbar";
+import { SITE_ORIGIN } from "../lib/site";
+const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
+const canonical = new URL(pathname, SITE_ORIGIN).href;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>UGAHacks 9</title>
+    <meta name="description" content="UGAHacks 9 - UGA's premier hackathon at MLC on February 9 - 11, 2024" />
+    <link rel="icon" href="/icons/favicon.ico" />
+    <link rel="canonical" href={canonical} />
+  </head>
+  <body style="font-family: 'Inter Variable', sans-serif">
+    <div class="main"><Navbar pathname={pathname} /><slot /></div>
+  </body>
+</html>

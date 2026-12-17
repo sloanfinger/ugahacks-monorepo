@@ -6,6 +6,27 @@
       "cleanUrls": true,
       "trailingSlash": false,
       "ignore": ["firebase.json", "**/.*"]
+    },
+    {
+      "target": "ugahacks-9",
+      "public": "web/ugahacks-9/dist",
+      "cleanUrls": true,
+      "trailingSlash": false,
+      "ignore": ["firebase.json", "**/.*"]
+    },
+    {
+      "target": "ugahacks-x",
+      "public": "web/ugahacks-x/dist",
+      "cleanUrls": true,
+      "trailingSlash": false,
+      "ignore": ["firebase.json", "**/.*"]
+    },
+    {
+      "target": "ugahacks-11",
+      "public": "web/ugahacks-11/dist",
+      "cleanUrls": true,
+      "trailingSlash": false,
+      "ignore": ["firebase.json", "**/.*"]
     }
   ],
   "emulators": {
