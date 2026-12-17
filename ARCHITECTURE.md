@@ -20,15 +20,16 @@ Folders under `firebase/` and `tools/` appear when their first code lands.
 ## Packages
 
 - Yarn 4 workspaces over `web/*`, installed into `node_modules`. Run `yarn install` at the root.
-- `web/ugahacks-12` and `web/cadathon-26` are separate Yarn projects with their own lockfiles until their events end. Install and build them from their own folders.
+- `web/ugahacks-12` and `web/cadathon-26` are separate Yarn projects with their own lockfiles and Yarn releases until their events end. Install and build them from their own folders.
+- Dependency build scripts are off in the root workspaces, which is Yarn 4.18's default.
 - The Next 11 sites build only on Node 16. They move to Astro instead of being upgraded.
 
 ## Firebase
 
-- Every site is static and served by Firebase Hosting, with one Hosting target per site in `firebase.json`.
+- Sites move to Firebase Hosting as they get static builds, each as one Hosting target in `firebase.json`. `ugahacks-org` is the only target so far. The other sites still deploy to Cloud Run through `.github/workflows`.
 - Sign-in uses Firebase Auth. MyByte data moves from Firestore to PostgreSQL through SQL Connect.
-- `yarn emulators` starts the Auth and Hosting emulators under the `demo-ugahacks` project ID, which needs no real Firebase project. Build a site first, so Hosting has files to serve.
-- Deploys run `firebase deploy --only hosting:<target>`, so a site deploy never touches rules or data.
+- `yarn emulators` starts the Auth and Hosting emulators under the `demo-ugahacks` project ID, which needs no real Firebase project. It needs Node 22 or later. Build a site first, so Hosting has files to serve.
+- Hosting deploys will run `firebase deploy --only hosting:<target>`, so a site deploy never touches rules or data. No deploy workflow exists yet.
 
 ## History
 
