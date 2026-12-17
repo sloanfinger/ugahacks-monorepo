@@ -1,0 +1,97 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Sites that already failed to build before CI existed. Their jobs still run
+  # and show as failed, but they don't fail the workflow. Remove a site from
+  # this list when its static build lands.
+  KNOWN_BROKEN: makeathon-2 makeathon-8 myugahacks ugahacks-6 ugahacks-7 ugahacks-8
+
+jobs:
+  changes:
+    name: Find changed sites
+    runs-on: ubuntu-latest
+    outputs:
+      sites: ${{ steps.sites.outputs.sites }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: sites
+        env:
+          BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          set -euo pipefail
+          if git cat-file -e "${BASE}^{commit}" 2>/dev/null; then
+            changed=$(git diff --name-only "$BASE"...HEAD)
+          else
+            changed=$(git ls-files)
+          fi
+
+          # A change to the root install or to this workflow checks every site.
+          all=false
+          if grep -qE '^(package\.json|yarn\.lock|\.yarnrc\.yml|\.yarn/releases/|\.github/workflows/ci\.yml)' <<<"$changed"; then
+            all=true
+          fi
+
+          sites=()
+          for dir in web/*/; do
+            site=$(basename "$dir")
+            [ -f "$dir/package.json" ] || continue
+            # UGAHacks 12 has its own workflow, ugahacks_12.yaml.
+            [ "$site" = ugahacks-12 ] && continue
+            if [ "$all" = true ] || grep -q "^web/$site/" <<<"$changed"; then
+              sites+=("$site")
+            fi
+          done
+
+          json=$(jq -cn --arg broken "$KNOWN_BROKEN" '
+            ($broken | split(" ")) as $b
+            | [$ARGS.positional[] | . as $s | {name: $s, allow_failure: ($b | any(. == $s))}]
+          ' --args "${sites[@]}")
+          echo "sites=$json" >> "$GITHUB_OUTPUT"
+          echo "Sites to check: $json"
+
+  site:
+    name: ${{ matrix.site.name }}
+    needs: changes
+    if: needs.changes.outputs.sites != '[]'
+    runs-on: ubuntu-latest
+    continue-on-error: ${{ matrix.site.allow_failure }}
+    strategy:
+      fail-fast: false
+      matrix:
+        site: ${{ fromJson(needs.changes.outputs.sites) }}
+    defaults:
+      run:
+        working-directory: web/${{ matrix.site.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      # Runs at the root for root workspaces, or in the folder for the sites
+      # that are their own Yarn projects. The committed Yarn release is used.
+      - name: Install
+        run: yarn install --immutable
+      - name: Lint
+        run: |
+          if node -e 'process.exit(require("./package.json").scripts?.lint ? 0 : 1)'; then
+            yarn run lint
+          else
+            echo "No lint script."
+          fi
+      - name: Build
+        run: yarn run build
