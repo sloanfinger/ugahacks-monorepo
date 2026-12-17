@@ -14,4 +14,13 @@
 # Build files
 web/*/*build*
 web/*/.next
+web/*/out
+web/*/dist
 .env
+
+# Firebase
+.firebase/
+*-debug.log
+firebase/dataconnect/**/generated/
+
+.DS_Store
