@@ -31,20 +31,33 @@ jobs:
           fetch-depth: 0
       - id: sites
         env:
+          EVENT: ${{ github.event_name }}
           BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
         run: |
           set -euo pipefail
-          if git cat-file -e "${BASE}^{commit}" 2>/dev/null; then
-            changed=$(git diff --name-only "$BASE"...HEAD)
+          changed=$(mktemp)
+          # -z turns off path quoting. --no-renames lists both sides of a move.
+          if ! git cat-file -e "${BASE}^{commit}" 2>/dev/null; then
+            git ls-files -z > "$changed"
+          elif [ "$EVENT" = pull_request ]; then
+            git diff -z --name-only --no-renames "$BASE...HEAD" > "$changed"
           else
-            changed=$(git ls-files)
+            # Compare the two tips, so a force push still lists the files it undid.
+            git diff -z --name-only --no-renames "$BASE" HEAD > "$changed"
           fi
 
           # A change to the root install or to this workflow checks every site.
           all=false
-          if grep -qE '^(package\.json|yarn\.lock|\.yarnrc\.yml|\.yarn/releases/|\.github/workflows/ci\.yml)' <<<"$changed"; then
-            all=true
-          fi
+          declare -A touched=()
+          while IFS= read -r -d '' path; do
+            case "$path" in
+              package.json | yarn.lock | .yarnrc.yml | .yarn/releases/* | .github/workflows/ci.yml)
+                all=true ;;
+              web/*/*)
+                rest=${path#web/}
+                touched["${rest%%/*}"]=1 ;;
+            esac
+          done < "$changed"
 
           sites=()
           for dir in web/*/; do
@@ -52,7 +65,7 @@ jobs:
             [ -f "$dir/package.json" ] || continue
             # UGAHacks 12 has its own workflow, ugahacks_12.yaml.
             [ "$site" = ugahacks-12 ] && continue
-            if [ "$all" = true ] || grep -q "^web/$site/" <<<"$changed"; then
+            if [ "$all" = true ] || [ -n "${touched[$site]:-}" ]; then
               sites+=("$site")
             fi
           done
@@ -63,6 +76,19 @@ jobs:
           ' --args "${sites[@]}")
           echo "sites=$json" >> "$GITHUB_OUTPUT"
           echo "Sites to check: $json"
+
+  # The site jobs for known-broken sites can't fail the workflow, so the root
+  # install is checked here as well. This also catches a removed site whose
+  # lockfile entries were left behind.
+  install:
+    name: Root install
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: yarn install --immutable
 
   site:
     name: ${{ matrix.site.name }}
