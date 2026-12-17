@@ -1,0 +1,12 @@
+{
+  "projects": {
+    "default": "demo-ugahacks"
+  },
+  "targets": {
+    "demo-ugahacks": {
+      "hosting": {
+        "ugahacks-org": ["demo-ugahacks"]
+      }
+    }
+  }
+}
