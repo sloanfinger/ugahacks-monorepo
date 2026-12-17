@@ -1,34 +1,41 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# UGAHacks Website
 
-## Getting Started
+Official repository for [ugahacks.com](https://ugahacks.com) — built with [Next.js](https://nextjs.org) and [Tailwind CSS](https://tailwindcss.com), and love.
 
-First, run the development server:
+## 🚀 Getting Started
+
+Clone the repository and install dependencies:
 
 ```bash
-npm run dev
-# or
+git clone https://github.com/UGAHacks/ugahacks-org.git
+cd ugahacks-org
+yarn install
+```
+
+Run the development server:
+
+```bash
 yarn dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Visit [http://localhost:3000](http://localhost:3000) in your browser. The site will auto-reload when you save changes.
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+## 🛠 Development Notes
 
-[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.tsx`.
+- Main entry point: `app/page.tsx`
+- Styling: [Tailwind CSS](https://tailwindcss.com) with custom animations
+- Fonts: Uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) for [Geist](https://vercel.com/font)
+  - We use [Raleway](https://fonts.google.com/specimen/Raleway) as well!
+- Components and sections live under the `components/` and `app/` directories
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
+## 📚 Resources
 
-## Learn More
+- [Next.js Docs](https://nextjs.org/docs) — framework documentation
+- [Tailwind CSS Docs](https://tailwindcss.com/docs) — utility-first CSS framework
+- [Learn Next.js](https://nextjs.org/learn) — interactive tutorial
 
-To learn more about Next.js, take a look at the following resources:
+## 🚢 Deployment
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+We deploy via [GitHub Pages](https://docs.github.com/en/pages) — commits to `master` automatically trigger production builds.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+---

@@ -7,7 +7,8 @@
   "workspaces": [
     "web/*",
     "!web/cadathon-26",
-    "!web/ugahacks-12"
+    "!web/ugahacks-12",
+    "!web/ugahacks-org"
   ],
   "scripts": {
     "husky-init": "husky install"
