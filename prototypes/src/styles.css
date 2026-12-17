@@ -1,8 +1,13 @@
 @import "tailwindcss";
 @import "@fontsource/anton/latin-400.css";
+@import "@fontsource/pixelify-sans/latin-700.css";
 @import "./gallery.css";
 @import "./site.css";
 @import "./student.css";
+@import "./landing.css";
+@import "./club.css";
+@import "./park.css";
+@import "./keypress.css";
 @font-face {
   font-family: Geist;
   src: url("@fontsource-variable/geist/files/geist-latin-wght-normal.woff2");
@@ -24,12 +29,6 @@
 @font-face {
   font-family: DM;
   src: url("@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2");
-  font-weight: 100 900;
-  font-display: swap;
-}
-@font-face {
-  font-family: Fraunces;
-  src: url("@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2");
   font-weight: 100 900;
   font-display: swap;
 }
@@ -104,24 +103,18 @@ svg {
   background: #101118;
 }
 .art-b {
-  background-color: #b6a4fc;
+  background-color: #191b26;
   background-image:
-    linear-gradient(#7663b555 1px, transparent 1px),
-    linear-gradient(90deg, #7663b555 1px, transparent 1px);
+    linear-gradient(#767e9650 1px, transparent 1px),
+    linear-gradient(90deg, #767e9650 1px, transparent 1px);
   background-size: 7% 10.5%;
   background-position: center;
 }
-.art-c {
-  background: #f8eed9;
-  color: #72222a;
+.art-d {
+  background: #9edfff;
 }
-.art-c:after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  opacity: 0.145;
-  mix-blend-mode: multiply;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='165' height='165'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.77' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23n)' d='M0 0h165v165H0z'/%3E%3C/svg%3E");
+.art-e {
+  background: #ea372d;
 }
 @media (prefers-reduced-motion: reduce) {
   *,

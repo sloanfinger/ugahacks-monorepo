@@ -14,22 +14,29 @@ export const designs = [
     id: "a",
     name: "After Hours",
     description:
-      "A dark workspace with red accents, fine lines and Byte at the keyboard.",
-    colors: ["#12131b", "#fc4256", "#eeeef4"],
+      "A split homepage and a dashboard with a check-in pass on the right.",
+    colors: ["#101118", "#ff5466", "#f9f9fd"],
   },
   {
     id: "b",
     name: "Byte Club",
     description:
-      "Oversized type, bold outlines and Byte stickers on a lavender grid.",
-    colors: ["#b5a1fa", "#ffdc47", "#ff8dad"],
+      "The original campus laptop, an event carousel and a card grid.",
+    colors: ["#ff5466", "#101118", "#f9f9fd"],
   },
   {
-    id: "c",
-    name: "The Arch",
+    id: "d",
+    name: "Pixel Park",
     description:
-      "A campus journal with serif headlines, warm paper and Georgia red.",
-    colors: ["#86212a", "#f8eeda", "#dd694d"],
+      "A pixel campus, a centered homepage and a check-in ticket with shortcuts.",
+    colors: ["#99ddff", "#184038", "#ffe26d"],
+  },
+  {
+    id: "e",
+    name: "Keypress",
+    description:
+      "Side navigation, a red event poster and a task list beside your hours.",
+    colors: ["#dc281f", "#181818", "#fafaf5"],
   },
 ];
 export const pages = {

@@ -1,0 +1,487 @@
+.e {
+  --background: #fafaf6;
+  --foreground: #161616;
+  --primary: #bc1c13;
+  --primary-foreground: white;
+  --card: #fafaf6;
+  --muted: #eaeae4;
+  --muted-foreground: #53534f;
+  --border: #aaa9a0;
+  --input: #72726b;
+  --ring: #2853a0;
+  --radius: 0px;
+  --font: Geist;
+  --heading: Geist;
+  --accent: #b32115;
+  --weight: 730;
+  --line: 1px;
+  --highlight: #ffe1da;
+}
+.e :is(h1, h2) {
+  letter-spacing: -0.055em;
+}
+.e .eyebrow {
+  letter-spacing: 0.06em;
+}
+.e .logo img {
+  display: none;
+}
+.e .logo:before {
+  content: "";
+  width: 0.85em;
+  height: 0.85em;
+  background: var(--accent);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 100%,
+    73% 100%,
+    73% 46%,
+    18% 100%,
+    0 82%,
+    54% 27%,
+    0 27%
+  );
+}
+.e .bar nav a {
+  font-weight: 560;
+}
+.e .bar .mybyte {
+  border: 0;
+  padding: 0;
+}
+.e .poster {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  border-bottom: 1px solid var(--foreground);
+}
+.poster-title {
+  grid-column: 1/-1;
+  padding: 50px 5% 44px;
+}
+.e .poster-title h1 {
+  font-size: clamp(50px, 12.8vw, 220px);
+  letter-spacing: -0.055em;
+  line-height: 1;
+  margin: 12px 0 16px;
+}
+.poster-title p {
+  font-size: clamp(17px, 2vw, 26px);
+}
+.e .poster-event {
+  padding: 44px 9%;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: center;
+  background: var(--foreground);
+  color: white;
+}
+.e .poster-event .eyebrow,
+.e .poster-event .event-meta svg {
+  color: #ff776a;
+}
+.e .poster-event h2 {
+  font-size: clamp(34px, 4.3vw, 68px);
+  margin-top: 16px;
+}
+.e .poster-event [data-slot] {
+  background: white;
+  color: var(--foreground);
+  min-height: 50px;
+}
+.e .poster .art {
+  height: 100%;
+  aspect-ratio: auto;
+  min-height: 270px;
+}
+.e .landing section {
+  grid-template-columns: 1fr 1.55fr;
+  border-bottom: 1px solid;
+  gap: 36px;
+}
+.e .landing h2 {
+  font-size: clamp(36px, 4vw, 64px);
+}
+.e .landing .archive {
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+.e .archive article {
+  display: grid;
+  grid-template-columns: 32% 1fr;
+  align-items: center;
+  gap: 32px;
+  border: 0;
+  border-top: 1px solid var(--border);
+  padding: 24px 0;
+}
+.e .archive article > div {
+  padding: 0;
+}
+.e .archive h3 {
+  font-size: 26px;
+}
+.e .teams {
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+.e .teams > div {
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+}
+.e .years {
+  gap: 0;
+}
+.e .years button {
+  border-width: 0 0 2px;
+}
+.e .panel {
+  border: 0;
+  border-top: 2px solid var(--foreground);
+  padding: 24px 0;
+}
+.e .page {
+  padding-top: 42px;
+}
+.e .page h1 {
+  font-size: clamp(40px, 5.5vw, 88px);
+}
+.e .dash {
+  grid-template-columns: 1.3fr 1fr;
+  gap: 32px;
+}
+.e .dash .event-card {
+  grid-column: 1/-1;
+  background: #ba2219;
+  color: white;
+  padding: 32px 4%;
+  border: 0;
+}
+.e .event-card img {
+  display: none;
+}
+.e .event-card > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: center;
+  column-gap: 36px;
+  width: 100%;
+}
+.e .event-card .eyebrow,
+.e .event-card p,
+.e .event-card svg {
+  color: inherit;
+}
+.e .event-card .eyebrow {
+  grid-column: 1/2;
+}
+.e .event-card h2 {
+  grid-area: 2/1;
+  font-size: clamp(28px, 3vw, 56px);
+}
+.e .event-card p {
+  grid-column: 2;
+}
+.e .event-card p:first-of-type {
+  grid-row: 1;
+}
+.e .event-card a {
+  grid-area: 1/3/3/4;
+  background: white;
+  color: var(--foreground);
+  margin: 0;
+}
+.e .pass {
+  grid-area: 2/2;
+  display: grid;
+  grid-template-columns: 48% 1fr;
+  text-align: left;
+}
+.e .pass h2 {
+  font-size: 23px;
+}
+.e .pass .qr {
+  grid-area: 1/1/4/2;
+  padding: 0;
+}
+.e .auth {
+  grid-template-columns: 1fr 1.25fr;
+  width: 100%;
+  max-width: none;
+  gap: 0;
+  align-items: stretch;
+  padding: 0;
+  min-height: 100dvh;
+}
+.e .auth aside {
+  order: 2;
+}
+.e .auth .art {
+  height: 100%;
+  aspect-ratio: auto;
+}
+.e .auth form {
+  margin: auto;
+  padding: 54px 12%;
+  min-width: 100%;
+}
+.e .contact {
+  display: flex;
+  align-items: stretch;
+  flex-direction: column;
+  justify-content: center;
+  gap: 44px;
+  max-width: 880px;
+}
+.e .contact .art {
+  aspect-ratio: 4;
+}
+.e .contact .art svg {
+  width: 50%;
+  position: absolute;
+}
+.e .progress {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(295px, 1fr);
+  column-gap: 42px;
+  grid-template-rows: auto auto auto 1fr;
+}
+.e .progress > :is(.eyebrow, h1) {
+  grid-column: 1/-1;
+}
+.e .progress-layout {
+  grid-area: 3/2/5/3;
+  display: block;
+}
+.e .progress .panel {
+  padding-inline: 0;
+}
+.e .ledger {
+  grid-area: 4/1;
+  border-top: 2px solid;
+  margin-top: 0;
+  padding-top: 22px;
+}
+.e .stats {
+  gap: 18px;
+}
+.e .stats > div + div:last-child {
+  padding-left: 18px;
+}
+.e .stats strong {
+  font-size: clamp(34px, 3.5vw, 52px);
+}
+.e .status {
+  border-radius: 0;
+}
+.e .activity {
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+}
+.e .activity > div:nth-child(4) {
+  text-align: right;
+}
+.e .hours {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.e .task-jump {
+  grid-area: 3/1;
+  display: flex;
+  gap: 8px 18px;
+  flex-wrap: wrap;
+  padding: 18px 0;
+  font-size: 14px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 14px;
+}
+.e .task-jump a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.e .narrow {
+  max-width: 840px;
+}
+.e .narrow form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 28px;
+}
+.e .narrow form > * {
+  grid-column: 1/-1;
+}
+.e .narrow form > label:has(+ label),
+.e .narrow form > label + label {
+  grid-column: auto;
+}
+.e .narrow form > label:nth-of-type(3) {
+  grid-column: 1/-1;
+}
+.e .narrow form > button {
+  justify-self: start;
+}
+.e .form label {
+  min-width: 0;
+}
+.e .steps {
+  display: flex;
+  gap: 0;
+  counter-reset: item;
+}
+.e .steps li {
+  flex: 1;
+  font-weight: 600;
+}
+.e .confirmation {
+  align-items: flex-start;
+  text-align: left;
+}
+@media (min-width: 981px) {
+  .site.e {
+    display: grid;
+    grid-template-columns: 214px minmax(0, 1fr);
+  }
+  .e .site-header {
+    border-bottom: 0;
+    border-right: 1px solid var(--foreground);
+  }
+  .e .bar {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    padding: 38px 22px;
+    gap: 25px;
+    min-height: 100dvh;
+  }
+  .e .bar nav {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    gap: 0;
+    margin-block: 18px;
+  }
+  .e .bar nav a {
+    padding: 12px 0;
+    border-block-start: 1px solid var(--border);
+  }
+  .e .bar nav a:after {
+    content: "↗";
+    margin-left: auto;
+  }
+  .e .bar .compare {
+    margin-top: auto;
+  }
+  .e .compare summary {
+    justify-content: center;
+  }
+  .e .compare > div {
+    top: auto;
+    bottom: calc(100% + 12px);
+    right: auto;
+    left: 0;
+  }
+  .e .bar .logo {
+    font-size: 23px;
+  }
+}
+@media (max-width: 1100px) {
+  .e .progress {
+    display: flex;
+    flex-direction: column;
+  }
+  .e .progress-layout {
+    display: contents;
+  }
+  .e .ledger {
+    margin-bottom: 28px;
+  }
+  .e .overview {
+    order: 1;
+  }
+  .e .conditions {
+    order: 2;
+  }
+  .e .ledger {
+    order: 3;
+  }
+  .e .task-jump {
+    order: 0;
+  }
+  .e .event-card > div {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+  }
+  .e .event-card a {
+    margin-top: 12px;
+  }
+  .e .pass {
+    display: flex;
+    text-align: center;
+  }
+  .e .pass .qr {
+    width: 165px;
+  }
+}
+@media (max-width: 850px) {
+  .e .poster {
+    grid-template-columns: 1fr;
+  }
+  .e .poster-title h1 {
+    font-size: 16vw;
+  }
+  .e .poster .art {
+    min-height: 0;
+    aspect-ratio: 2;
+  }
+  .e .poster .art svg {
+    position: absolute;
+    width: 77%;
+  }
+  .e .poster-title,
+  .e .poster-event {
+    padding: 34px 5%;
+  }
+  .e .landing section,
+  .e .archive article {
+    grid-template-columns: 1fr;
+  }
+  .e .archive article {
+    gap: 16px;
+  }
+  .e .auth {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .e .auth .art {
+    aspect-ratio: 2.7;
+  }
+  .e .auth .art svg {
+    width: 54%;
+  }
+  .e .auth form {
+    padding: 42px 6%;
+  }
+  .e .dash,
+  .e .narrow form {
+    display: flex;
+    flex-direction: column;
+  }
+  .e .quick {
+    order: -1;
+  }
+  .e .pass {
+    display: grid;
+    text-align: left;
+    grid-template-columns: 42% 1fr;
+  }
+  .e .pass .qr {
+    width: 100%;
+  }
+}

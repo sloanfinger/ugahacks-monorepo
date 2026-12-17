@@ -18,11 +18,6 @@
 .b .panel {
   box-shadow: 5px 5px var(--border);
 }
-.c .panel {
-  border-width: 3px 0 1px;
-  border-top-color: var(--primary);
-  padding-inline: 0;
-}
 .form,
 .form label,
 .confirmation,
@@ -86,7 +81,7 @@
   background: var(--card);
   border: 2px solid;
   border-radius: 16px;
-  box-shadow: 6px 6px;
+  box-shadow: 6px 6px var(--primary);
 }
 .pair {
   display: grid;
@@ -116,7 +111,7 @@
 }
 .b .steps [aria-current] {
   background: var(--primary);
-  color: var(--foreground);
+  color: var(--primary-foreground);
   padding-left: 8px;
   border-color: var(--foreground);
 }
@@ -194,14 +189,6 @@
 }
 .b .event-card {
   background: var(--highlight);
-}
-.c .event-card {
-  background: var(--muted);
-  padding: 30px;
-}
-.c .event-card img {
-  filter: grayscale(1);
-  mix-blend-mode: multiply;
 }
 .pass {
   grid-area: 1/2/3/3;
@@ -498,7 +485,6 @@
 }
 .b .status {
   border: 1.5px solid var(--foreground);
-  color: var(--foreground);
 }
 .b .filter {
   border: 2px solid;
@@ -507,70 +493,11 @@
   border-radius: 9px;
 }
 .b .filter [aria-pressed="true"] {
+  color: var(--primary-foreground);
   background: var(--primary);
 }
 .b .filter button {
   border-radius: 7px;
-}
-.c .progress .panel {
-  padding-inline: 0;
-}
-.c .stats strong {
-  font:
-    530 clamp(38px, 4vw, 56px)/1 Fraunces,
-    serif;
-  color: var(--accent);
-}
-.c .conditions > p {
-  background: none;
-  padding: 12px 0;
-  border-top: 1px solid var(--border);
-}
-.c .ledger {
-  margin-top: 34px;
-}
-.c .ledger ul {
-  border-top: 3px double var(--primary);
-}
-.c .status {
-  border-radius: 0;
-}
-@media (min-width: 1000px) {
-  .c .progress {
-    display: grid;
-    grid-template-columns: 1fr 2fr;
-    column-gap: 46px;
-  }
-  .c .progress > :is(.eyebrow, h1) {
-    grid-column: 1/-1;
-  }
-  .c .progress-layout {
-    display: block;
-  }
-  .c .ledger {
-    margin: 0;
-    border-top: 3px solid var(--primary);
-    padding-top: 24px;
-  }
-  .c .overview {
-    border-bottom: 0;
-  }
-  .c .stats {
-    gap: 18px;
-  }
-  .c .stats strong {
-    font-size: 40px;
-  }
-  .c .stats > div + div:last-child {
-    padding-left: 18px;
-  }
-  .c .activity {
-    grid-template-columns: 1fr auto;
-    gap: 12px;
-  }
-  .c .activity > div:nth-child(4) {
-    text-align: right;
-  }
 }
 @media (max-width: 960px) {
   .progress-layout {
@@ -626,8 +553,7 @@
   }
   .panel,
   .progress .panel,
-  .b .auth form,
-  .c .event-card {
+  .b .auth form {
     padding: 20px;
   }
   .pair {
@@ -660,8 +586,7 @@
   .stats {
     margin: 20px 0 14px;
   }
-  .stats strong,
-  .c .stats strong {
+  .stats strong {
     font-size: 36px;
   }
   .tiers {
@@ -680,8 +605,7 @@
   .ledger {
     margin-top: 32px;
   }
-  .activity,
-  .c .activity {
+  .activity {
     grid-template-columns: 1fr auto;
     gap: 10px;
   }
@@ -737,32 +661,6 @@
   }
 }
 @media (min-width: 1000px) {
-  .c .narrow:has(form) {
-    max-width: 1040px;
-    display: grid;
-    grid-template-columns: 2fr 3fr;
-    column-gap: 54px;
-    align-content: start;
-    grid-template-rows: auto auto 1fr;
-    padding-top: 80px;
-  }
-  .c .narrow form {
-    grid-column: 2;
-    grid-row: 1 / span 3;
-  }
-  .c .narrow h1 {
-    font-size: clamp(44px, 4.6vw, 60px);
-  }
-  .c .steps {
-    display: block;
-  }
-  .c .steps li {
-    border-width: 1px;
-    padding: 14px 0;
-  }
-  .c .steps [aria-current] {
-    border-width: 3px;
-  }
   .b .dash {
     grid-template-columns: 1fr 1.65fr;
   }

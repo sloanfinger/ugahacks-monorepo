@@ -51,13 +51,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@fontsource-variable/fraunces@npm:^5.3.2":
-  version: 5.3.2
-  resolution: "@fontsource-variable/fraunces@npm:5.3.2"
-  checksum: 10/8e9fdc0e7eeadb3bc6694d166d2b0733aa2298d3f8edefa01ca5c655294af8b8229d513e8e8c57c50171b86d7779503c73c435b9927e849f304c8af650b06f70
-  languageName: node
-  linkType: hard
-
 "@fontsource-variable/geist@npm:^5.3.1":
   version: 5.3.1
   resolution: "@fontsource-variable/geist@npm:5.3.1"
@@ -83,6 +76,13 @@ __metadata:
   version: 5.3.1
   resolution: "@fontsource/anton@npm:5.3.1"
   checksum: 10/9afa25e602856c4c80a6e4a72945dcc6cfb8a32db28b3da7321850c36d435ffb75fb460b230f78b88e6803164446428507f7a9c427109f5488e899281b6872b9
+  languageName: node
+  linkType: hard
+
+"@fontsource/pixelify-sans@npm:^5.3.1":
+  version: 5.3.1
+  resolution: "@fontsource/pixelify-sans@npm:5.3.1"
+  checksum: 10/94f3b9686ad996d7b699304171f8dcb1f5f28021bf940523d9285beda9edb8c965dc91789a9b6f09b8d167616b437725fa195c2a30467a5f83e6790d9be4c355
   languageName: node
   linkType: hard
 
@@ -1194,11 +1194,11 @@ __metadata:
   dependencies:
     "@axe-core/playwright": "npm:^4.14.1"
     "@fontsource-variable/dm-sans": "npm:^5.3.1"
-    "@fontsource-variable/fraunces": "npm:^5.3.2"
     "@fontsource-variable/geist": "npm:^5.3.1"
     "@fontsource-variable/raleway": "npm:^5.3.1"
     "@fontsource-variable/space-grotesk": "npm:^5.3.1"
     "@fontsource/anton": "npm:^5.3.1"
+    "@fontsource/pixelify-sans": "npm:^5.3.1"
     "@playwright/test": "npm:^1.66.0"
     "@radix-ui/react-slot": "npm:^1.5.3"
     "@tailwindcss/vite": "npm:^4.3.5"

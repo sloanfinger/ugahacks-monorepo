@@ -5,7 +5,7 @@
   --rule: #dedfe5;
 }
 .gallery-wrap {
-  width: min(1164px, 90%);
+  width: min(1280px, 90%);
   margin: auto;
 }
 .gallery-bar {
@@ -110,8 +110,8 @@
 }
 .covers {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
 }
 .cover {
   display: flex;
@@ -135,7 +135,7 @@
   border-bottom: 1px solid #0000000a;
 }
 .caption {
-  padding: 26px 26px 22px;
+  padding: 22px;
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -215,9 +215,9 @@
   font-size: 14px;
   font-weight: 600;
 }
-@media (max-width: 970px) {
+@media (max-width: 1060px) {
   .covers {
-    gap: 14px;
+    grid-template-columns: 1fr 1fr;
   }
   .caption {
     padding: 18px;

@@ -1,6 +1,6 @@
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { pages } from "../src/navigation";
+import { designs, pages } from "../src/navigation";
 
 async function check(page: Page, name: string) {
   await page.locator("h1").waitFor();
@@ -42,7 +42,7 @@ test("Choose a starting page and open a phone preview", async ({ page }) => {
   await expect(preview.locator(".site.b")).toBeVisible();
 });
 
-for (const theme of ["a", "b", "c"]) {
+for (const { id: theme } of designs) {
   test(theme + " pages", async ({ page }) => {
     const external: string[] = [];
     page.on("request", (r) => {
@@ -99,7 +99,7 @@ for (const theme of ["a", "b", "c"]) {
 }
 test("Keyboard navigation and narrow screens", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 720 });
-  for (const theme of ["a", "b", "c"]) {
+  for (const { id: theme } of designs) {
     await page.goto("/" + theme + "/dashboard");
     const menu = page.getByRole("button", { name: "Menu" });
     await menu.focus();
@@ -151,4 +151,34 @@ test("Registration edits, sign up and organizer previews", async ({ page }) => {
   await page.getByText("Scanner", { exact: true }).click();
   await page.getByText("Simulate scan").click();
   await expect(page.getByRole("status")).toContainText("checked in");
+});
+
+test("Explore the event archive and switch teams", async ({ page }) => {
+  await page.goto("/b/");
+  await expect(
+    page
+      .locator(".hero")
+      .getByRole("link", { name: "Register for UGAHacks 12" }),
+  ).toBeVisible();
+  await page.getByRole("link", { name: "Learn more about UGAHacks" }).click();
+  await expect(page.locator("#about")).toBeInViewport();
+  const first = page.locator("#events article").first();
+  await expect(first).toContainText("UGAHacks 11");
+  await page.getByRole("button", { name: "Next event" }).click();
+  await expect(first).toContainText("UGAHacks X");
+  await page.getByRole("button", { name: "Previous event" }).click();
+  await expect(first).toContainText("UGAHacks 11");
+  await page.getByRole("button", { name: "UGAHacks 11" }).click();
+  await expect(page.locator("#team")).toContainText("Juno Oak");
+});
+test("Switch layouts while reviewing a registration", async ({ page }) => {
+  await page.goto("/a/register");
+  await page.getByRole("button", { name: "Continue" }).click();
+  await page.getByLabel("Shirt size").selectOption("L");
+  for (const d of designs.slice(1)) {
+    await page.getByLabel("Compare designs").click();
+    await page.getByText(d.id.toUpperCase() + " · " + d.name).click();
+    await expect(page.locator(".site." + d.id)).toBeVisible();
+    await expect(page.getByLabel("Shirt size")).toHaveValue("L");
+  }
 });

@@ -276,6 +276,7 @@ function ActivityRow({
   );
 }
 export function Progress({ entries }: { entries: Reflections }) {
+  const { theme } = useSite();
   const [action, setAction] = useState(false);
   const visible = activities.filter(
     (a) =>
@@ -286,6 +287,26 @@ export function Progress({ entries }: { entries: Reflections }) {
     <div className="wrap page progress">
       <div className="eyebrow">Experiential Learning · 2026 / 27</div>
       <h1>EL progress</h1>
+      {theme === "e" && (
+        <div className="task-jump">
+          <strong>Reflections to finish</strong>
+          {!entries.reflection && (
+            <Go page="reflection">
+              {circuits.name}
+              <ArrowRight size={16} />
+            </Go>
+          )}
+          {!entries.revision && (
+            <Go page="revision">
+              {revision.name}
+              <ArrowRight size={16} />
+            </Go>
+          )}
+          {entries.reflection && entries.revision && (
+            <span>Both submitted</span>
+          )}
+        </div>
+      )}
       <Summary />
       <section className="ledger">
         <div className="between">

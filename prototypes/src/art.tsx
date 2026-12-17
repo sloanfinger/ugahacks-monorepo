@@ -78,18 +78,18 @@ function Sticker() {
       <g transform="rotate(-9 300 200)">
         <path
           d="M78 165 163 145 122 49 232 91 262 9 317 82 434 16 421 111 528 97 474 183 572 236 445 254 477 355 365 308 316 390 260 315 153 371 177 270 54 275 129 218Z"
-          fill="#171621"
+          fill="white"
           transform="translate(6 9)"
         />
         <path
           d="M78 165 163 145 122 49 232 91 262 9 317 82 434 16 421 111 528 97 474 183 572 236 445 254 477 355 365 308 316 390 260 315 153 371 177 270 54 275 129 218Z"
-          fill="#ffdb47"
+          fill="#ff5466"
         />
         <image href="/byte.svg" width="292" x="154" y="78" height="248" />
       </g>
       <g transform="translate(40 57) rotate(-13)">
         <rect width="110" height="68" rx="16" fill="#171621" x="4" y="6" />
-        <rect width="110" height="68" rx="16" fill="#ff8dad" />
+        <rect width="110" height="68" rx="16" fill="#f9f9fd" />
         <path
           d="m33 20-16 14 16 14m44-28 16 14-16 14M62 14 48 54"
           fill="none"
@@ -107,89 +107,208 @@ function Sticker() {
       <path
         d="m40 188 20 9m-16 26 18-7m490-59-16 19m41 11-24 6"
         fill="none"
+        stroke="white"
         strokeWidth="9"
       />
     </svg>
   );
 }
-function Arch() {
-  const id = useId();
+function Tree({ x, y, size = 1 }: { x: number; y: number; size?: number }) {
   return (
-    <svg viewBox="0 0 600 400" aria-hidden="true" fill="currentColor">
-      <defs>
-        <pattern id={id} width="4" height="4" patternUnits="userSpaceOnUse">
-          <path d="M0 1H4" stroke="#f9eedb" strokeWidth=".85" />
-        </pattern>
-      </defs>
-      <circle cx="305" cy="200" r="166" fill="#e46248" />
-      <circle cx="305" cy="200" r="166" fill={"url(#" + id + ")"} />
-      {range(2).map((side) => (
-        <g key={side} transform={side ? "translate(600 40) scale(-1 .9)" : ""}>
-          {range(6).map((i) => (
-            <g
-              key={i}
-              transform={`translate(${i * 29 - 8} ${125 + ((i * 41) % 97)}) scale(${1 - i * 0.09})`}
-            >
-              <path d="M-7 300 0 86-64 27 0 76 14 0 10 98 55 32 9 124 13 300Z" />
-              {range(80).map((n) => (
-                <circle
-                  key={n}
-                  cx={Math.sin(n * 5) * ((n * 17) % 90)}
-                  cy={Math.cos(n * 9) * (n % 60) + 25}
-                  r={(n % 14) + 5}
-                />
-              ))}
-            </g>
-          ))}
-          <path d="M0 278h115l28 31 63 16 36 45H0Z" />
-          {range(18).map((i) => (
-            <path key={i} d={`M${i * 12} 335v-44l3-8 3 8v44Z`} />
-          ))}
-          <path d="M0 300h207v5H0Z" />
-        </g>
-      ))}
-      <path d="M0 330H600V400H0Z" />
-      <path d="M200 152V106Q300-12 400 106V152H384V112Q300 8 216 112V152Z" />
-      <path d="M198 122Q300 98 402 122V139Q300 116 198 139Z" />
+    <g transform={`translate(${x} ${y}) scale(${size})`}>
+      <path fill="#834337" d="M-2 0v-20h4V0z" />
       <path
-        d="M208 124Q300 105 392 124"
-        fill="none"
-        stroke="#f7edd8"
-        strokeDasharray="2 4"
-        strokeWidth="5"
+        fill="#11463a"
+        d="M-15-10v-11h3v-6h4v-6h5v-3h7v4h5v5h4v8h3v9h-4v3H-9v-3Z"
       />
       <path
-        d="M214 96Q300-12 386 96M220 119 257 65 300 118 343 65 380 120M254 119 300 43 346 119M207 154H393"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="4"
+        fill="#319957"
+        d="M-14-13v-8h3v-6h4v-5h5v-3h5v4h5v5h4v10H6v4H-4v3h-5v-4Z"
       />
-      {[209, 300, 391].map((x) => (
-        <g key={x} transform={"translate(" + x + " 0)"}>
-          <path d="M-19 141H19V154H14V165H10L13 306H17V318H20V340H-20V318H-17V306H-13L-10 165H-14V154H-19Z" />
-          <path
-            d="M-6 168-9 302M-2 168-4 302M-15 150H15M-15 314H15"
-            stroke="#f7edd8"
-            strokeWidth="1.7"
-          />
-        </g>
-      ))}
-      {range(6).map((i) => (
+      <path fill="#8ed453" d="M-11-18v-8h5v-5h5v-3h4v5h4v4H2v4h-6v-2h-3v5Z" />
+      <path fill="#b9e965" d="M-5-29H0v3h-5zm-5 5h3v3h-3z" />
+      <path fill="#175f43" d="M2-19h3v3H2zm5-4h4v3H7zm-16 6h4v3h-4z" />
+    </g>
+  );
+}
+function Hall() {
+  return (
+    <g>
+      <path
+        fill="#193a46"
+        d="M0 0v-29h5v-4h5v-3h6v-3h6v-3h8v-5h2v5h6v3h6v3h6v3h6v4h5V0Z"
+      />
+      <path fill="#d95339" d="M2-2v-24h57v24z" />
+      <path
+        fill="#ffc98a"
+        d="M2-26h57v3H2zM28-40h4v2h6v3h5v3h6v3H12v-3h5v-3h6v-3h5z"
+      />
+      {range(7).map((i) => (
         <path
           key={i}
-          d={`M${184 - i * 24} ${341 + i * 10}h${232 + i * 48}`}
-          stroke="#f7edd8"
-          strokeWidth="3"
+          transform={"translate(" + (4 + i * 8) + " 0)"}
+          fill="#1c4151"
+          d="M0-20h4v6H0zm0 10h4v8H0z"
         />
       ))}
-      <path d="M100 60q14-5 24 5 6-14 20-13-14 4-18 20Zm45-26q8-4 15 2 3-7 12-9-7 4-11 14Zm282 36q16-5 26 7 5-12 19-13-10 4-18 20Z" />
+      {range(4).map((i) => (
+        <path
+          key={i}
+          transform={"translate(" + (16 + i * 9) + " 0)"}
+          fill="#fffada"
+          d="M0-24h3v23H0zm-1-2h5v4h-5z"
+        />
+      ))}
+      <path fill="#fffada" d="M13-3h36v3H13z" />
+      <path fill="#e53a37" d="M31-47v-5h11v5z" />
+    </g>
+  );
+}
+function PixelByte() {
+  return (
+    <g>
+      <path
+        fill="#163544"
+        d="M-12-1v-9h-4v-6h-3v-19h3v-2h6v3h4v4h12v-4h4v-3h6v2h3v19h-3v6h-4v9H5v-3H-5v3Z"
+      />
+      <path
+        fill="#fff9e7"
+        d="M-10-3v-9h-4v-6h-3v-16h6v3h4v3H7v-3h4v-3h6v16h-3v6h-4v9H7v-3H-7v3Z"
+      />
+      <path fill="#536174" d="M-17-33h5v3h4v3h7v8h-3v3h-10v-3h-3Z" />
+      <path fill="#ff9a99" d="M-15-31h3v3h2v2h-5Zm30 0h-3v3h-2v2h5Z" />
+      <path
+        fill="#132739"
+        d="M-10-22h3v5h-3Zm17 0h3v5H7Zm-10 4h6v2H1v2h4v2H1v-1h-2v1h-4v-2h4v-2h-2Zm-8 8H11v2h-22Z"
+      />
+      <path fill="#e72c39" d="M-8-8H8v2H-8z" />
+    </g>
+  );
+}
+export function Campus({ wide = false }: { wide?: boolean }) {
+  return (
+    <svg
+      className="campus"
+      viewBox={wide ? "0 0 360 124" : "90 0 180 120"}
+      shapeRendering="crispEdges"
+      aria-hidden="true"
+    >
+      <path fill="#9edfff" d="M0 0H360V124H0Z" />
+      {[
+        [6, 16],
+        [82, 38],
+        [120, 12],
+        [217, 26],
+        [282, 9],
+        [325, 38],
+      ].map(([x, y], i) => (
+        <path
+          key={i}
+          transform={`translate(${x} ${y})`}
+          fill="#fffeef"
+          d="M0 11h4V7h7V3h4V0h10v4h4v4h7v3h4v3H0Z"
+        />
+      ))}
+      <path
+        fill="#76bbbe"
+        d="M0 57h25v6h20v-9h33v8h19v-8h9v-8h7v8h13v12h12v-7h12v-6h13v11h32v-7h13v-7h22v8h27v-7h18v10h50v-9h35v67H0Z"
+      />
+      <g transform="translate(25 95) scale(1.38)">
+        <Hall />
+      </g>
+      <g transform="translate(259 95) scale(1.23)">
+        <Hall />
+      </g>
+      <g transform="translate(149 92)">
+        <Hall />
+      </g>
+      <path fill="#309550" d="M0 82H360V124H0Z" />
+      <path fill="#90d34b" d="M0 94H360V124H0Z" />
+      {range(18).map((i) => (
+        <Tree
+          key={i}
+          x={i < 9 ? i * 18 : 360 - (i - 9) * 18}
+          y={94 + (i % 3) * 4}
+          size={i === 3 || i === 13 ? 0.55 : 1 + (i % 4) * 0.14}
+        />
+      ))}
+      <path fill="#ffe6a4" d="M0 106h360v8H0z" />
+      {range(58).map((i) => (
+        <path
+          key={i}
+          transform={`translate(${(i * 49) % 360} ${((i * 17) % 8) + (i % 2 ? 115 : 96)})`}
+          fill={i % 3 ? "#479a44" : "#fff8be"}
+          d="M0 0h1v1h1v-2h1v3H0z"
+        />
+      ))}
+      <path fill="#206f48" d="M163 106h34v3h-34z" />
+      <g transform="translate(180 108)">
+        <PixelByte />
+      </g>
+    </svg>
+  );
+}
+function Keys() {
+  return (
+    <svg
+      viewBox="0 0 600 400"
+      aria-hidden="true"
+      stroke="#171717"
+      strokeWidth="4"
+      strokeLinejoin="round"
+    >
+      {["U", "G", "A"].map((letter, i) => (
+        <g
+          key={letter}
+          transform={`translate(${138 + i * 162} ${253 - i * 75})`}
+        >
+          <path fill="#171717" d="M-105 47 0-9 109 43 112 63 6 121-105 72Z" />
+          <path fill="#bbbcb7" d="M-86-11-105 38v17L1 108 106 53V38L86-11Z" />
+          <path fill="#747573" d="M0 38 86-11 106 38V53L1 108Z" />
+          <path
+            fill={i === 1 ? "#181818" : "#fffef3"}
+            d="M-85-22 0-65 86-22V-6Q86-1 80 3L7 43Q0 46-7 43L-80 4Q-86 0-86-6Z"
+          />
+          <path
+            fill={i === 1 ? "#3c3c3b" : "#fffef3"}
+            d="M-78-27-6-67Q0-70 6-67L80-30Q94-22 80-15L7 25Q0 28-7 25L-79-12Q-94-20-78-27Z"
+          />
+          <text
+            y="18"
+            x="0"
+            transform="matrix(.94 -.51 .9 .47 0 -19)"
+            stroke="none"
+            fill={i === 1 ? "#fffef3" : "#171717"}
+            fontFamily="Geist, sans-serif"
+            fontSize="68"
+            fontWeight="850"
+            textAnchor="middle"
+          >
+            {letter}
+          </text>
+        </g>
+      ))}
+      <path
+        fill="none"
+        stroke="#fffdf4"
+        strokeWidth="6"
+        d="M65 121 204 49l-17 53m17-53-65-9M535 273l-139 72 17-53m-17 53 65 9"
+      />
     </svg>
   );
 }
 export function Art({ theme }: { theme: string }) {
   return (
     <div className={"art art-" + theme} aria-hidden="true">
-      {theme === "a" ? <Orbit /> : theme === "b" ? <Sticker /> : <Arch />}
+      {theme === "a" ? (
+        <Orbit />
+      ) : theme === "b" ? (
+        <Sticker />
+      ) : theme === "d" ? (
+        <Campus />
+      ) : (
+        <Keys />
+      )}
     </div>
   );
 }
