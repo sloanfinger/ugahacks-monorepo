@@ -1,85 +1,163 @@
 .b {
-  --background: #101010;
-  --foreground: #fff;
-  --primary: #ba0c2f;
-  --primary-foreground: white;
-  --card: #1c1c1c;
-  --muted: #303030;
-  --muted-foreground: #c9c9c9;
-  --border: #424242;
-  --input: #8b8b8b;
-  --ring: white;
-  --accent: #fff;
-  --highlight: #731128;
   --font: Space;
   --heading: Space;
   --weight: 700;
-  --line: 2px;
-  --radius: 10px;
-}
-.b .site-header,
-.b #about,
-.b #team {
-  background: var(--card);
+  --radius: 17px;
+  --dots: radial-gradient(#ffffff19 1px, transparent 1.3px) 50% 50% / 19px 19px;
 }
 .b [data-slot]:not(.menu),
-.b .compare summary {
-  border: 2px solid var(--foreground);
-  box-shadow: 3px 3px var(--foreground);
+.b .compare summary,
+.b .roster-select select {
+  border-radius: 99px;
 }
-.b [data-slot]:not(.menu):hover {
-  transform: translate(1px, 1px);
+.b [data-slot].border {
+  border-color: transparent;
+  background: var(--muted);
 }
-
-.b .panel {
-  border-color: var(--input);
-  box-shadow: 4px 4px var(--border);
+.b [data-slot]:hover {
+  filter: brightness(1.18);
 }
-.b .overview {
-  box-shadow: 4px 4px var(--primary);
+.b [data-slot]:active {
+  transform: scale(0.98);
 }
-.b .event-card {
+.b .hero {
+  background:
+    radial-gradient(ellipse at 21% 60%, #ba0c2f26, transparent 48%), var(--dots);
+}
+.b .campus-laptop {
+  position: relative;
+  isolation: isolate;
+}
+.b .campus-laptop:before,
+.b .campus-laptop:after {
+  content: "";
+  position: absolute;
+  inset: 24% 3%;
+  border: 1.5px dashed #ba0c2f;
+  border-radius: 50%;
+  transform: rotate(-30deg);
+  z-index: -1;
+}
+.b .campus-laptop:after {
+  transform: rotate(23deg);
+  opacity: 0.65;
+}
+.keycaps {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.art-b .keycaps {
+  width: 100%;
+  height: 96%;
+  inset: 2% 0;
+}
+.b .typed {
+  transform: rotate(-3deg);
+}
+.b .typed span {
+  border-radius: 0.13em;
+}
+.b .typed span:after {
+  width: 0.35em;
+  height: 0.08em;
+  vertical-align: baseline;
+}
+.b .hero h1 {
+  letter-spacing: -0.049em;
+}
+.b .about-byte {
+  transform: rotate(3deg);
+}
+.b .landing h2,
+.b .page > h1,
+.b .split h1 {
+  width: fit-content;
+}
+.b :is(#about, #team) h2:after,
+.b .page > h1:after,
+.b .split h1:after {
+  content: "";
+  display: inline-block;
+  width: 0.39em;
+  aspect-ratio: 1;
+  margin: 0 0 0.28em 0.18em;
   background: var(--primary);
-}
-.b .event-card p {
-  color: white;
-}
-.b .event-card [data-slot] {
-  background: white;
-  color: var(--primary);
-  box-shadow: 3px 3px #141414;
-}
-.b .status.revision,
-.b .status.reflection,
-.b .filter [aria-pressed="true"] {
-  background: var(--primary);
-  color: white;
-}
-.b .meter {
-  background: #eee;
-}
-.b .meter b {
-  background: repeating-linear-gradient(
-    125deg,
-    transparent,
-    transparent 4px,
-    #565656 4px,
-    #565656 7px
+  clip-path: polygon(
+    37% 0,
+    63% 0,
+    63% 26%,
+    74% 26%,
+    74% 37%,
+    100% 37%,
+    100% 63%,
+    74% 63%,
+    74% 74%,
+    63% 74%,
+    63% 100%,
+    37% 100%,
+    37% 74%,
+    26% 74%,
+    26% 63%,
+    0 63%,
+    0 37%,
+    26% 37%,
+    26% 26%,
+    37% 26%
   );
 }
-.b .bar nav a[aria-current="page"]:not([href*="#"]) {
-  text-decoration-color: var(--primary);
-  text-decoration-thickness: 3px;
+.b .timeline button[aria-pressed="true"] .event-mark {
+  transform: translateY(-5px) rotate(-9deg);
 }
-.b .steps [aria-current] {
-  border-color: var(--primary);
+.b .team-group svg {
+  border-radius: 26%;
+}
+.b .team-group li:nth-child(even) svg {
+  transform: rotate(4deg);
+}
+.b .team-group li:nth-child(odd) svg {
+  transform: rotate(-4deg);
+}
+.b .event-card {
+  background: var(--dots), var(--primary);
+}
+.b .panel,
+.b .recap {
+  border-radius: 24px;
+}
+.b .pass,
+.b .confirmation,
+.b .conditions {
+  background:
+    linear-gradient(168deg, transparent 2%, var(--card) 48%), var(--dots),
+    var(--card);
+}
+.b .meter {
+  border-radius: 4px;
+}
+.b .meter i {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--primary) 0 12px,
+    #900622 12px 14px
+  );
+}
+.b .filter,
+.b .filter button {
+  border-radius: 99px;
 }
 .b .auth .art,
 .b .contact .art {
-  background: transparent;
+  background: var(--dots);
+  border-radius: 28px;
 }
-.b .auth .art img,
-.b .contact .art img {
-  width: 100%;
-  height: 100%;
+.art-b {
+  background:
+    radial-gradient(#ffffff33 1px, transparent 1px) center/14px 14px,
+    #ba0c2f;
+}
+.art-b .keycaps {
+  filter: drop-shadow(0 2px 1px #0003);
 }

@@ -1,5 +1,6 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
 import { Outlet } from "@tanstack/react-router";
+import type { EventId } from "./events";
 import type { Reflections } from "./progress";
 
 const sample = {
@@ -57,8 +58,7 @@ function usePageControls() {
     tier: useState(""),
     action: useState(false),
     reflection: useState<string>(),
-    year: useState("UGAHacks 12"),
-    event: useState<number>(),
+    event: useState<EventId>("hacks12"),
   };
 }
 const Controls = createContext<ReturnType<typeof usePageControls> | null>(null);

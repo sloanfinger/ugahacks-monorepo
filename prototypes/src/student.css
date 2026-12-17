@@ -96,7 +96,7 @@
 }
 .steps [aria-current] {
   color: var(--accent);
-  border-color: var(--accent);
+  border-color: var(--primary);
   font-weight: 750;
 }
 .confirmation,
@@ -167,9 +167,19 @@
 .event-card a {
   margin-top: 14px;
 }
-.a .event-card {
-  background:
-    radial-gradient(ellipse at 92% 80%, #591928 0, transparent 58%), var(--card);
+.event-card {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  --accent: var(--primary-foreground);
+  --muted-foreground: var(--primary-foreground);
+  --ring: var(--primary-foreground);
+}
+.event-card [data-slot] {
+  background: var(--primary-foreground);
+  color: var(--primary);
+}
+.event-card p {
+  color: inherit;
 }
 .pass {
   grid-area: 1/2/3/3;
@@ -286,7 +296,7 @@
 }
 .meter {
   height: 13px;
-  background: var(--muted);
+  background: #eee;
   border-radius: var(--radius);
   display: flex;
   overflow: hidden;
@@ -300,8 +310,8 @@
     125deg,
     transparent,
     transparent 4px,
-    var(--input) 4px,
-    var(--input) 7px
+    #565656 4px,
+    #565656 7px
   );
 }
 .tiers {
@@ -367,8 +377,8 @@
   font-size: 14px;
 }
 .filter [aria-pressed="true"] {
-  background: var(--card);
-  box-shadow: 0 1px 3px #0002;
+  background: var(--primary);
+  color: var(--primary-foreground);
 }
 .activity {
   display: grid;
@@ -398,22 +408,14 @@
 }
 .status.revision,
 .status.reflection {
-  background: var(--highlight);
-  color: var(--accent);
+  background: var(--primary);
+  color: var(--primary-foreground);
 }
 .status.counted {
-  background: #d5f4e5;
-  color: #185d45;
-}
-.status.overlap {
-  background: #f8e2b9;
-  color: #653800;
-}
-.a .status.counted {
   background: #14372e;
   color: #8deac9;
 }
-.a .status.overlap {
+.status.overlap {
   background: #3e2e1d;
   color: #ffd185;
 }

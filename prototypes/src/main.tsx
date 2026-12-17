@@ -70,7 +70,7 @@ function Gallery() {
         <div className="gallery-heading">
           <div>
             <h1>Design directions</h1>
-            <p>Compare two themes for UGAHacks and MyByte.</p>
+            <p>Compare three themes for UGAHacks and MyByte.</p>
           </div>
           <div className="start">
             <span>Start on</span> <PageSelect page={page} change={setPage} />
@@ -101,7 +101,10 @@ function Gallery() {
               <Art theme={d.id} />
               <div className="caption">
                 <div className="spec">
-                  <span>Direction {d.id.toUpperCase()}</span>
+                  <span>
+                    Direction {d.id.toUpperCase()}
+                    {d.id === "a" && " · Reference"}
+                  </span>
                   <span className="swatches">
                     {d.colors.map((color) => (
                       <i key={color} style={{ backgroundColor: color }} />
@@ -161,8 +164,11 @@ const compare = createRoute({
   getParentRoute: () => root,
   path: "/compare",
   validateSearch: (input: Record<string, unknown>): Pair & { page?: Page } => {
-    const left = input.left === "b" ? "b" : "a";
-    return { left, right: left === "a" ? "b" : "a", ...gallerySearch(input) };
+    const left = designs.find((d) => d.id === input.left)?.id ?? "a";
+    const right =
+      designs.find((d) => d.id === input.right && d.id !== left)?.id ??
+      (left === "a" ? "b" : "a");
+    return { left, right, ...gallerySearch(input) };
   },
   component: function CompareRoute() {
     const { page = "", ...pair } = compare.useSearch();

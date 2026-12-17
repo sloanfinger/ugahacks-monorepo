@@ -1,0 +1,177 @@
+.h {
+  color-scheme: light;
+  --background: #faf4e7;
+  --foreground: #27201f;
+  --card: #fffdf8;
+  --muted: #f1eadc;
+  --muted-foreground: #625649;
+  --border: #cfc3b2;
+  --input: #897663;
+  --ring: #742038;
+  --accent: var(--primary);
+  --heading: Newsreader;
+  --radius: 5px;
+  --weight: 640;
+  --postmark: repeating-linear-gradient(
+    120deg,
+    var(--primary) 0 15px,
+    transparent 15px 27px,
+    var(--foreground) 27px 42px,
+    transparent 42px 54px
+  );
+}
+.h .site-header,
+.h footer {
+  background: var(--card);
+}
+.h .hero {
+  background:
+    var(--postmark) bottom/100% 7px no-repeat,
+    radial-gradient(#80502116 0.8px, transparent 1px) center / 7px 7px;
+}
+.h .hero h1 {
+  letter-spacing: -0.052em;
+  line-height: 1.09;
+}
+.h .typed {
+  color: var(--primary);
+  font-style: italic;
+  margin: 0;
+  padding: 0;
+}
+.h .typed span {
+  background: transparent;
+  padding: 0;
+}
+.h .typed:after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0.08em;
+  width: 94%;
+  height: 0.13em;
+  border-top: 4px solid;
+  border-radius: 50%;
+  transform: rotate(-4deg);
+}
+.h .campus-laptop {
+  position: relative;
+  width: 87%;
+  margin: 8% 0 8% 3%;
+  background: linear-gradient(#ece5d7, #faf5e7);
+  border: clamp(10px, 1vw, 16px) solid var(--card);
+  box-shadow:
+    0 1px 2px #4c251840,
+    0 14px 32px #4c251822;
+  transform: rotate(-5deg);
+}
+.h .stamp {
+  position: absolute;
+  width: 24%;
+  right: -8%;
+  top: -4%;
+  transform: rotate(16deg);
+  filter: drop-shadow(0 2px 2px #392a1b22);
+}
+.h .stamp img {
+  padding: 13%;
+  background: var(--primary);
+  border: 7px dotted var(--card);
+  outline: 3px solid var(--card);
+}
+.stamp svg {
+  position: absolute;
+  width: 165%;
+  max-width: none;
+  left: -92%;
+  top: 54%;
+  transform: rotate(-23deg);
+  opacity: 0.76;
+  color: #2d2118;
+}
+.stamp text {
+  fill: currentColor;
+  stroke: none;
+  font: bold 13px Geist;
+  text-anchor: middle;
+}
+.art-h {
+  background: #e9dfce;
+}
+.art-h img {
+  width: 80%;
+  transform: rotate(-5deg);
+  box-shadow: 0 5px 14px #3b241b38;
+}
+.h .auth .art,
+.h .contact .art {
+  background: none;
+  overflow: visible;
+}
+.h .event-mark {
+  outline: 1px solid var(--border);
+}
+.h .recap,
+.h .panel {
+  box-shadow: 0 4px 12px #48250b09;
+}
+.h .pass,
+.h .confirmation {
+  background:
+    var(--postmark) top/100% 6px no-repeat,
+    var(--card);
+}
+.h .pass b {
+  border-top: 2px dashed var(--border);
+  padding-top: 18px;
+  width: 100%;
+}
+.h .pass h2 {
+  padding-top: 10px;
+}
+.h .event-card {
+  background: var(--primary);
+}
+.h .event-card h2,
+.h .event-card p {
+  color: white;
+}
+.h .event-card [data-slot] {
+  color: var(--primary);
+}
+.h .status.counted {
+  background: #d5f4e5;
+  color: #185d45;
+}
+.h .status.overlap {
+  background: #f8e2b9;
+  color: #653800;
+}
+.h .team-group {
+  border-top-style: dashed;
+}
+.h .team-group svg {
+  border-radius: 0;
+  outline: 1px solid var(--border);
+  border: 4px solid white;
+  box-shadow: 0 2px 4px #36200415;
+}
+.h .team-group li:nth-child(odd) svg {
+  transform: rotate(-3deg);
+}
+.h .meter {
+  background: #e0d6c4;
+}
+.h .overview,
+.h .conditions {
+  border-top: 4px solid var(--primary);
+}
+.h .qr {
+  border: 1px solid var(--border);
+}
+@media (max-width: 850px) {
+  .h .campus-laptop {
+    width: min(64%, 290px);
+    margin: 34px auto 36px;
+  }
+}

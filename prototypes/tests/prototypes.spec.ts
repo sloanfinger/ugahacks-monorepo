@@ -153,7 +153,9 @@ test("Registration edits, sign up and organizer previews", async ({ page }) => {
   await expect(page.getByRole("status")).toContainText("checked in");
 });
 
-test("Explore the event archive and switch teams", async ({ page }) => {
+test("Each timeline stop selects its own artwork and organizing team", async ({
+  page,
+}) => {
   await page.goto("/b/");
   await expect(
     page
@@ -163,44 +165,9 @@ test("Explore the event archive and switch teams", async ({ page }) => {
   await page.getByRole("link", { name: "Learn more about UGAHacks" }).click();
   await expect(page.locator("#about")).toBeInViewport();
   const events = page.locator("#events");
-  await expect(events.getByRole("img", { name: "UGAHacks 11" })).toBeVisible();
-  if (process.env.CAPTURE) {
-    const folder = "screenshots/" + test.info().project.name + "/";
-    await page.mouse.move(0, 0);
-    await page.evaluate(() => document.fonts.ready);
-    await events.screenshot({ path: folder + "timeline.png" });
-    await page.locator("#team").screenshot({ path: folder + "team.png" });
-  }
-  await page.getByRole("button", { name: "Previous year" }).click();
-  await expect(events.getByRole("img", { name: "UGAHacks X" })).toBeVisible();
-  await page.getByRole("button", { name: "Next year" }).click();
-  const years = events
-    .getByRole("group", { name: "Event year" })
-    .getByRole("button");
-  await expect(years).toHaveCount(11);
-  const names = [];
-  for (const button of await years.all()) {
-    await button.focus();
-    await page.keyboard.press("Enter");
-    await expect(button).toHaveAttribute("aria-pressed", "true");
-    const art = events.locator("article img");
-    names.push(
-      ...(await art.evaluateAll((images) =>
-        images.map((img) => img.getAttribute("alt")),
-      )),
-    );
-    await expect
-      .poll(() =>
-        art.evaluateAll((images) =>
-          images.every(
-            (img) => img instanceof HTMLImageElement && img.naturalWidth > 0,
-          ),
-        ),
-      )
-      .toBe(true);
-  }
-  expect(new Set(names).size).toBe(13);
-  expect(names).toContain("Makeathon II");
+  const banner = events.locator(".recap img");
+  const choice = page.getByLabel("Event for team");
+  await expect(banner).toHaveAttribute("alt", "UGAHacks 12");
   await expect(page.locator("#team h3")).toHaveText([
     "Directors",
     "Advisors",
@@ -209,14 +176,61 @@ test("Explore the event archive and switch teams", async ({ page }) => {
     "Sponsorship",
     "Tech",
   ]);
-  const choice = page.getByLabel("Choose a team");
-  const totals = [40, 38, 38, 39, 26, 22, 32, 24, 15, 9, 6, 4];
-  await expect(choice.locator("option")).toHaveCount(12);
-  for (const [index, total] of totals.entries()) {
-    await choice.selectOption({ index });
-    await expect(page.locator(".team-group li")).toHaveCount(total);
-    await expect(page.locator(".team-group li svg")).toHaveCount(total);
+  if (process.env.CAPTURE) {
+    const folder = "screenshots/" + test.info().project.name + "/";
+    await page.mouse.move(0, 0);
+    await page.evaluate(() => document.fonts.ready);
+    await events.screenshot({ path: folder + "timeline.png" });
+    await page.locator("#team").screenshot({ path: folder + "team.png" });
   }
+  await page.getByRole("button", { name: "Previous event" }).click();
+  await expect(banner).toHaveAttribute("alt", "UGAHacks 11");
+  await expect(choice).toHaveValue("hacks11");
+  await page.getByRole("button", { name: "Next event" }).click();
+  const stops = events
+    .getByRole("group", { name: "Choose an event" })
+    .getByRole("button");
+  await expect(stops).toHaveCount(14);
+  await expect(choice.locator("option")).toHaveCount(14);
+  const totals = [4, 6, 9, 15, 24, 32, 22, 26, 26, 39, 39, 38, 38, 40];
+  const banners = new Set();
+  const marks = new Set();
+  for (const [index, button] of (await stops.all()).entries()) {
+    await button.focus();
+    await page.keyboard.press("Enter");
+    await expect(button).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator(".team-group li")).toHaveCount(
+      totals[index] ?? 0,
+    );
+    await expect(page.locator(".team-group li svg")).toHaveCount(
+      totals[index] ?? 0,
+    );
+    await expect(banner).toHaveAttribute(
+      "src",
+      "/archive/" + (await choice.inputValue()) + ".webp",
+    );
+    await expect
+      .poll(() =>
+        banner.evaluate(
+          (img) => img instanceof HTMLImageElement && img.naturalWidth > 0,
+        ),
+      )
+      .toBe(true);
+    const mark = await button.locator(".event-mark").innerHTML();
+    expect(await page.locator("#team .event-mark").innerHTML()).toBe(mark);
+    marks.add(mark);
+    banners.add(await banner.getAttribute("src"));
+  }
+  expect(marks.size).toBe(14);
+  expect(banners.size).toBe(14);
+  await choice.selectOption("make2");
+  await expect(
+    events.getByRole("button", { name: "Makeathon II, 2023" }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await expect(banner).toHaveAttribute("alt", "Makeathon II");
+  await expect(
+    events.getByRole("link", { name: "Meet the Makeathon II team" }),
+  ).toBeVisible();
 });
 test("Switch themes while reviewing a registration", async ({ page }) => {
   await page.goto("/a/register");
@@ -229,15 +243,27 @@ test("Switch themes while reviewing a registration", async ({ page }) => {
     await expect(page.getByLabel("Shirt size")).toHaveValue("L");
   }
 });
-test("Both themes share the homepage and student layouts", async ({ page }) => {
+test("All themes share the homepage and student layouts", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator(".cover")).toHaveCount(2);
-  for (const theme of ["a", "b"]) {
+  await expect(page.locator(".cover")).toHaveCount(3);
+  for (const { id: theme } of designs) {
     await page.goto("/" + theme + "/");
     await expect(
-      page.locator(".hero > .wrap > :first-child img"),
+      page.locator(".hero > .wrap > :first-child > img"),
     ).toHaveAttribute("src", "/laptop.svg");
     await expect(page.locator(".eyebrow")).toHaveCount(0);
+    await expect(page.locator(".announcement")).toHaveCSS(
+      "background-color",
+      "rgb(186, 12, 47)",
+    );
+    await expect(page.locator(".hero .actions a").last()).toHaveCSS(
+      "box-shadow",
+      "none",
+    );
+    await expect(page.locator(".hero .actions a").last()).toHaveCSS(
+      "border-width",
+      "0px",
+    );
     await page.goto("/" + theme + "/el");
     await expect(page.locator(".overview .meter")).toHaveCount(2);
     await expect(page.locator(".ledger > ul > .activity")).toHaveCount(6);
@@ -265,7 +291,7 @@ test("Byte Club uses Bulldog Red and the original campus laptop", async ({
     "src",
     "/laptop.svg",
   );
-  await expect(page.locator(".campus-laptop .art")).toHaveCount(0);
+  await expect(page.locator(".campus-laptop .keycaps")).toBeVisible();
 });
 
 test("Compare designs side by side in both viewport sizes", async ({
@@ -355,11 +381,40 @@ test("Compare homepage sections and skip navigation with the keyboard", async ({
   await page.getByRole("button", { name: "Phone" }).click();
   await expect(page).toHaveURL(/#events$/);
   await expect(right.locator("#events-title")).toBeInViewport();
-  await left.getByRole("button", { name: "2023" }).click();
+  await left.getByRole("button", { name: "Makeathon II, 2023" }).click();
   await expect(right.getByRole("img", { name: "Makeathon II" })).toBeVisible();
+  await expect(right.getByLabel("Event for team")).toHaveValue("make2");
+  await page.getByLabel("Right design").selectOption("h");
+  await expect(right.locator(".site.h")).toBeVisible();
+  await expect(right.getByLabel("Event for team")).toHaveValue("make2");
   await left.getByText("Skip to content").focus();
   await page.keyboard.press("Enter");
   await expect(left.locator("main")).toBeFocused();
   await expect(right.locator("#events")).toBeInViewport();
   await expect(left.locator("iframe")).toHaveCount(0);
+});
+
+test("Direct timeline links align both previews after the fonts load", async ({
+  page,
+}) => {
+  await page.goto("/compare?left=a&right=b#events");
+  for (const side of [0, 1]) {
+    const section = page.frameLocator("iframe").nth(side).locator("#events");
+    await expect(section).toBeInViewport();
+    await section.evaluate((e) => e.ownerDocument.fonts.ready);
+    await expect
+      .poll(() =>
+        section.evaluate((e) => Math.abs(e.getBoundingClientRect().top)),
+      )
+      .toBeLessThan(2);
+    await expect(
+      section.getByRole("link", { name: "Meet the UGAHacks 12 team" }),
+    ).toBeVisible();
+  }
+  if (process.env.CAPTURE) {
+    await page.mouse.move(0, 0);
+    await page.screenshot({
+      path: "screenshots/" + test.info().project.name + "/compare-timeline.png",
+    });
+  }
 });

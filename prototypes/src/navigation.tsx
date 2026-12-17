@@ -14,15 +14,22 @@ export const designs = [
     id: "a",
     name: "After Hours",
     description:
-      "Raleway headings, coral accents and soft shadows on midnight blue.",
-    colors: ["#101118", "#ff5466", "#f9f9fd"],
+      "The reference design uses Raleway headings and simple charcoal panels.",
+    colors: ["#ba0c2f", "#101010", "#ffffff"],
   },
   {
     id: "b",
     name: "Byte Club",
     description:
-      "Space Grotesk headings, Bulldog Red and white outlines on charcoal.",
+      "Space Grotesk headings, floating keycaps, pixel stars and rounded buttons.",
     colors: ["#ba0c2f", "#101010", "#ffffff"],
+  },
+  {
+    id: "h",
+    name: "Special Delivery",
+    description:
+      "Cream paper, airmail stripes and a ticket-style check-in pass.",
+    colors: ["#ba0c2f", "#faf4e7", "#27201f"],
   },
 ];
 export const pages = {

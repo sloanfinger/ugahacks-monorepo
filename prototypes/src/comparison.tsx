@@ -120,8 +120,18 @@ function PreviewFrame({
   }, [width]);
   useEffect(() => {
     if (!doc) return;
-    if (hash) doc.getElementById(hash)?.scrollIntoView();
-    else doc.defaultView?.scrollTo(0, 0);
+    if (!hash) {
+      doc.defaultView?.scrollTo(0, 0);
+      return;
+    }
+    // Font metrics change where each homepage section starts.
+    let cancelled = false;
+    doc.fonts.ready.then(() => {
+      if (!cancelled) doc.getElementById(hash)?.scrollIntoView();
+    });
+    return () => {
+      cancelled = true;
+    };
   }, [doc, hash, theme, width]);
   return (
     <div className="frame-box">
@@ -184,7 +194,11 @@ export function Comparison({ page, pair }: { page: Page; pair: Pair }) {
                 <select
                   aria-label={side === "left" ? "Left design" : "Right design"}
                   value={theme}
-                  onChange={swap}
+                  onChange={(e) => {
+                    const next = e.target.value;
+                    if (next === left || next === right) swap();
+                    else update({ [side]: next });
+                  }}
                 >
                   {designs.map((d) => (
                     <option key={d.id} value={d.id}>

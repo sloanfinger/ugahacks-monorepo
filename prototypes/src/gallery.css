@@ -5,7 +5,7 @@
   --rule: #dedfe5;
 }
 .gallery-wrap {
-  width: min(1024px, 93%);
+  width: min(1160px, 93%);
   margin: auto;
 }
 .gallery-bar {
@@ -110,7 +110,7 @@
 }
 .covers {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
 .cover {
@@ -132,7 +132,7 @@
   box-shadow: 0 8px 24px #10172b12;
 }
 .cover .art {
-  aspect-ratio: 1.85;
+  aspect-ratio: 1.55;
   border-bottom: 1px solid #0000000a;
 }
 .caption {
@@ -221,13 +221,18 @@
     padding: 18px;
   }
   .gallery-wrap {
-    width: min(1024px, 94%);
+    width: min(1160px, 94%);
   }
   .gallery-heading {
     flex-wrap: wrap;
   }
   .spec {
     font-size: 10px;
+  }
+}
+@media (min-width: 621px) and (max-width: 810px) {
+  .covers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 @media (max-width: 620px) {

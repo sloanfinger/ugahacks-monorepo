@@ -5,8 +5,8 @@ import {
   MapPin,
   Mail,
 } from "lucide-react";
-import { Timeline, Team } from "./archive";
-import { Art } from "./art";
+import { Archive } from "./archive";
+import { Art, Keycaps, Stamp } from "./art";
 import { Button } from "./components/ui/button";
 import { Go, Logo, useSite } from "./navigation";
 
@@ -41,13 +41,21 @@ function Banner() {
   );
 }
 function Hero() {
+  const { theme } = useSite();
   return (
     <>
       <Banner />
       <div className="hero">
         <div className="wrap">
           <div className="campus-laptop">
-            <img src="/laptop.svg" alt="The Georgia campus inside a laptop" />
+            <img
+              width="600"
+              height="600"
+              src="/laptop.svg"
+              alt="The Georgia campus inside a laptop"
+            />
+            {theme === "b" && <Keycaps />}
+            {theme === "h" && <Stamp />}
           </div>
           <div className="hero-copy">
             <h1>
@@ -100,6 +108,8 @@ function About() {
       <img
         className="about-byte"
         src="/laptopbyte.svg"
+        width="2562"
+        height="2246"
         alt="Byte with a sticker-covered laptop"
       />
     </section>
@@ -136,8 +146,7 @@ export function Public() {
           <Hero />
           <div className="wrap landing">
             <About />
-            <Timeline />
-            <Team />
+            <Archive />
           </div>
         </>
       )}

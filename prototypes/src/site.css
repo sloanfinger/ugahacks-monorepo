@@ -1,25 +1,21 @@
-.a,
-.b {
-  --background: #101118;
-  --foreground: #f9f9fd;
-  --primary: #ff5466;
-  --primary-foreground: #1c080e;
-  --card: #191b26;
-  --muted: #292c3b;
-  --muted-foreground: #b8bdce;
-  --border: #363947;
-  --input: #767e96;
-  --ring: #ff8798;
+.site {
+  --primary: #ba0c2f;
+  --primary-foreground: #fff;
+  --background: #101010;
+  --foreground: #fff;
+  --card: #1c1c1c;
+  --muted: #303030;
+  --muted-foreground: #c9c9c9;
+  --border: #424242;
+  --input: #8b8b8b;
+  --ring: #fff;
+  --accent: var(--foreground);
   --radius: 12px;
   --font: Geist;
   --heading: Raleway;
-  --accent: #ff6c7a;
   --weight: 780;
   --line: 1px;
-  --highlight: #34202c;
   color-scheme: dark;
-}
-.site {
   min-height: 100dvh;
   font-family: var(--font), sans-serif;
   background: var(--background);
@@ -112,6 +108,8 @@ footer .wrap,
   color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 6px;
+  text-decoration-color: var(--primary);
+  text-decoration-thickness: 3px;
 }
 .bar .menu {
   display: none;

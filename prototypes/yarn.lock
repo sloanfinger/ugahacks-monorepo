@@ -51,6 +51,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@fontsource-variable/newsreader@npm:^5.3.1":
+  version: 5.3.1
+  resolution: "@fontsource-variable/newsreader@npm:5.3.1"
+  checksum: 10/4f10a9db9fbdd2f96316e194f6f126f1e94d182a93961ab394b02ceeeb4ec0451addcdf3f77365059c88662b8940fda4b3c036cf0cf949fc9e2350dbf5f34b1d
+  languageName: node
+  linkType: hard
+
 "@fontsource-variable/raleway@npm:^5.3.1":
   version: 5.3.1
   resolution: "@fontsource-variable/raleway@npm:5.3.1"
@@ -1173,6 +1180,7 @@ __metadata:
   dependencies:
     "@axe-core/playwright": "npm:^4.14.1"
     "@fontsource-variable/geist": "npm:^5.3.1"
+    "@fontsource-variable/newsreader": "npm:^5.3.1"
     "@fontsource-variable/raleway": "npm:^5.3.1"
     "@fontsource-variable/space-grotesk": "npm:^5.3.1"
     "@playwright/test": "npm:^1.66.0"
