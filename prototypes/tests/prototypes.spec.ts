@@ -1,0 +1,154 @@
+import { test, expect, type Page } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+import { pages } from "../src/navigation";
+
+async function check(page: Page, name: string) {
+  await page.locator("h1").waitFor();
+  await page.evaluate(() => document.fonts.ready);
+  const width = await page.evaluate(() => document.documentElement.scrollWidth);
+  expect.soft(width, name).toBe(page.viewportSize()?.width);
+  if (process.env.CAPTURE) {
+    await page.mouse.move(0, 0);
+    await page.screenshot({
+      path: "screenshots/" + test.info().project.name + "/" + name + ".png",
+      fullPage: true,
+    });
+  }
+  const { violations } = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
+    .analyze();
+  for (const issue of violations) {
+    expect
+      .soft(
+        issue.nodes.map((n) => n.target.join(" ") + " " + n.failureSummary),
+        name + " " + issue.id,
+      )
+      .toEqual([]);
+  }
+}
+
+test("Choose a starting page and open a phone preview", async ({ page }) => {
+  await page.goto("/");
+  await check(page, "index");
+  await page.getByLabel("Page", { exact: true }).selectOption("el");
+  await page.getByRole("button", { name: "Phone" }).click();
+  await page.getByText("After Hours").click();
+  const preview = page.frameLocator("iframe");
+  await expect(
+    preview.getByRole("heading", { name: "EL progress" }),
+  ).toBeVisible();
+  await preview.getByLabel("Compare designs").click();
+  await preview.getByText("B · Byte Club").click();
+  await expect(preview.locator(".site.b")).toBeVisible();
+});
+
+for (const theme of ["a", "b", "c"]) {
+  test(theme + " pages", async ({ page }) => {
+    const external: string[] = [];
+    page.on("request", (r) => {
+      if (!r.url().startsWith("http://127.0.0.1:5198/")) external.push(r.url());
+    });
+    for (const slug of Object.keys(pages)) {
+      await page.goto("/" + theme + "/" + slug);
+      await page.locator(".site." + theme).waitFor();
+      await check(page, theme + "/" + (slug || "home"));
+      if (slug === "register") {
+        for (const step of ["needs", "review"]) {
+          await page.getByRole("button", { name: "Continue" }).click();
+          await check(page, theme + "/register-" + step);
+        }
+        await page
+          .getByRole("button", { name: "Confirm registration" })
+          .click();
+        await page.getByText("Go to dashboard").click();
+        await expect(page.getByText("View confirmation")).toBeVisible();
+      }
+    }
+    expect(external).toEqual([]);
+  });
+  test(theme + " student flows", async ({ page }) => {
+    await page.goto("/" + theme + "/");
+    await page.getByText("MyByte", { exact: true }).first().click();
+    await page.getByRole("button", { name: "Sign in" }).click();
+    await page.getByText("My profile").click();
+    await page.getByLabel("Display name").fill("Sam Demo");
+    await page.getByText("Save changes").click();
+    await page.getByRole("main").getByText("Dashboard").click();
+    await expect(page.getByRole("heading", { name: "Hi, Sam!" })).toBeVisible();
+    await page.getByText("6.75 h counted").click();
+    await page.getByLabel("Preview project tier").selectOption("Advanced");
+    await expect(
+      page.getByText("Total hours met.", { exact: false }),
+    ).toBeVisible();
+    await expect(page.getByText("2.25 / 3 h")).toBeVisible();
+    await expect(page.getByText("1.5 h counted")).toBeVisible();
+    await expect(page.getByText("0.5 h pending")).toBeVisible();
+    await page.getByText("Write", { exact: true }).click();
+    await page.getByRole("textbox").fill("I checked a circuit.");
+    await page.getByText("Submit reflection").click();
+    await page.getByText("Edit", { exact: true }).click();
+    await expect(page.getByRole("textbox")).toHaveValue("I checked a circuit.");
+    await page.getByRole("textbox").fill("I tested a light sensor.");
+    await page.getByText("Update reflection").click();
+    await page.getByText("Revise", { exact: true }).click();
+    await page.getByRole("textbox").fill("I added labels to the bus routes.");
+    await page.getByText("Submit revision").click();
+    await page.getByText("Needs action").click();
+    await expect(page.getByRole("status")).toContainText("caught up");
+  });
+}
+test("Keyboard navigation and narrow screens", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  for (const theme of ["a", "b", "c"]) {
+    await page.goto("/" + theme + "/dashboard");
+    const menu = page.getByRole("button", { name: "Menu" });
+    await menu.focus();
+    await page.keyboard.press("Enter");
+    await page.keyboard.press("Tab");
+    await expect(
+      page.getByRole("navigation").getByText("Dashboard"),
+    ).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(menu).toBeFocused();
+    await page.keyboard.press("Enter");
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Enter");
+    await expect(
+      page.getByRole("heading", { name: "EL progress" }),
+    ).toBeVisible();
+    for (const slug of Object.keys(pages)) {
+      await page.goto("/" + theme + "/" + slug);
+      await page.locator("h1").waitFor();
+      await page.evaluate(() => document.fonts.ready);
+      expect
+        .soft(
+          await page.evaluate(() => document.documentElement.scrollWidth),
+          theme + "/" + slug,
+        )
+        .toBe(320);
+    }
+  }
+});
+test("Registration edits, sign up and organizer previews", async ({ page }) => {
+  await page.goto("/b/sign-up");
+  await page.getByLabel("Display name").fill("Lee Demo");
+  await page.getByRole("button", { name: "Sign up" }).click();
+  await page.getByText("Register now").click();
+  await expect(page.getByLabel("Display name")).toHaveValue("Lee Demo");
+  await page.getByText("Continue").click();
+  await page.getByLabel("Shirt size").selectOption("XL");
+  await page.getByText("Continue").click();
+  await page.getByText("Back", { exact: true }).click();
+  await expect(page.getByLabel("Shirt size")).toHaveValue("XL");
+  await page.getByText("Continue").click();
+  await page.getByText("Confirm registration").click();
+  await page.getByText("Go to dashboard").click();
+  await page.getByText("Attendance", { exact: true }).click();
+  await page.getByText("Import 2 rows").click();
+  await expect(page.getByRole("status")).toContainText("Skipped 2 rows");
+  await page.getByText("Back to dashboard").click();
+  await page.getByText("Scanner", { exact: true }).click();
+  await page.getByText("Simulate scan").click();
+  await expect(page.getByRole("status")).toContainText("checked in");
+});

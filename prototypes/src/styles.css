@@ -1,0 +1,134 @@
+@import "tailwindcss";
+@import "@fontsource/anton/latin-400.css";
+@import "./gallery.css";
+@import "./site.css";
+@import "./student.css";
+@font-face {
+  font-family: Geist;
+  src: url("@fontsource-variable/geist/files/geist-latin-wght-normal.woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Raleway;
+  src: url("@fontsource-variable/raleway/files/raleway-latin-wght-normal.woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Space;
+  src: url("@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: DM;
+  src: url("@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Fraunces;
+  src: url("@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-card: var(--card);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --radius-md: var(--radius);
+}
+body {
+  font-family: Geist, sans-serif;
+  color: #1d1e24;
+}
+a,
+button,
+summary,
+select {
+  cursor: pointer;
+}
+button,
+select,
+input,
+textarea {
+  font: inherit;
+}
+button:disabled {
+  cursor: default;
+}
+:focus-visible {
+  outline: 3px solid var(--ring, #365bdd);
+  outline-offset: 4px;
+}
+main:focus,
+#step:focus {
+  outline: none;
+}
+svg {
+  flex-shrink: 0;
+}
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font:
+    800 22px/1 Geist,
+    sans-serif;
+  letter-spacing: -1.05px;
+  vertical-align: middle;
+}
+.logo img {
+  width: 39px;
+}
+.art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 1.5;
+}
+.art svg {
+  width: 100%;
+}
+.art-a {
+  background: #101118;
+}
+.art-b {
+  background-color: #b6a4fc;
+  background-image:
+    linear-gradient(#7663b555 1px, transparent 1px),
+    linear-gradient(90deg, #7663b555 1px, transparent 1px);
+  background-size: 7% 10.5%;
+  background-position: center;
+}
+.art-c {
+  background: #f8eed9;
+  color: #72222a;
+}
+.art-c:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.145;
+  mix-blend-mode: multiply;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='165' height='165'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.77' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23n)' d='M0 0h165v165H0z'/%3E%3C/svg%3E");
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

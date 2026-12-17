@@ -1,0 +1,229 @@
+import { Link, useNavigate } from "@tanstack/react-router";
+import {
+  createContext,
+  useContext,
+  useState,
+  useRef,
+  type ComponentProps,
+} from "react";
+import { ArrowUpRight, ChevronDown, LayoutGrid, Menu, X } from "lucide-react";
+import { Button } from "./components/ui/button";
+
+export const designs = [
+  {
+    id: "a",
+    name: "After Hours",
+    description:
+      "A dark workspace with red accents, fine lines and Byte at the keyboard.",
+    colors: ["#12131b", "#fc4256", "#eeeef4"],
+  },
+  {
+    id: "b",
+    name: "Byte Club",
+    description:
+      "Oversized type, bold outlines and Byte stickers on a lavender grid.",
+    colors: ["#b5a1fa", "#ffdc47", "#ff8dad"],
+  },
+  {
+    id: "c",
+    name: "The Arch",
+    description:
+      "A campus journal with serif headlines, warm paper and Georgia red.",
+    colors: ["#86212a", "#f8eeda", "#dd694d"],
+  },
+];
+export const pages = {
+  "": "Homepage",
+  contact: "Contact",
+  "sign-in": "Sign in",
+  "sign-up": "Sign up",
+  dashboard: "Dashboard",
+  register: "Registration",
+  confirmation: "Confirmation",
+  profile: "Profile",
+  el: "EL progress",
+  reflection: "Write reflection",
+  revision: "Edit reflection",
+  attendance: "Attendance preview",
+  scanner: "Check-in scanner",
+};
+export type Page = keyof typeof pages;
+export function isPage(key: string): key is Page {
+  return Object.hasOwn(pages, key);
+}
+export const Site = createContext<{ theme: string; page: Page }>({
+  theme: "a",
+  page: "",
+});
+export const useSite = () => useContext(Site);
+export const route = "/$theme/$";
+export const params = (theme: string, page: Page) => ({ theme, _splat: page });
+export function useGo() {
+  const { theme } = useSite();
+  const navigate = useNavigate();
+  return (page: Page) => navigate({ to: route, params: params(theme, page) });
+}
+export function Go({
+  page,
+  children,
+  hash,
+  ...props
+}: { page: Page; hash?: string } & Omit<ComponentProps<"a">, "href">) {
+  const { theme } = useSite();
+  return (
+    <Link to={route} params={params(theme, page)} hash={hash} {...props}>
+      {children}
+    </Link>
+  );
+}
+export function Logo() {
+  return (
+    <span className="logo">
+      <img src="/byte.svg" alt="" />
+      UGAHacks
+    </span>
+  );
+}
+export function PageSelect({
+  page,
+  change,
+}: {
+  page: Page;
+  change: (page: Page) => void;
+}) {
+  return (
+    <div className="page-select">
+      <select
+        aria-label="Page"
+        value={page}
+        onChange={(e) => {
+          if (isPage(e.target.value)) change(e.target.value);
+        }}
+      >
+        {Object.entries(pages).map(([key, name]) => (
+          <option key={key} value={key}>
+            {name}
+          </option>
+        ))}
+      </select>
+      <ChevronDown size={16} />
+    </div>
+  );
+}
+export function Compare() {
+  const { theme, page } = useSite();
+  const go = useGo();
+  return (
+    <details
+      className="compare"
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget))
+          e.currentTarget.open = false;
+      }}
+      onKeyDown={(e) => {
+        if (e.key === "Escape") {
+          e.currentTarget.open = false;
+          e.currentTarget.querySelector("summary")?.focus();
+        }
+      }}
+    >
+      <summary aria-label="Compare designs">
+        <LayoutGrid size={18} />
+        {theme.toUpperCase()}
+      </summary>
+      <div>
+        <PageSelect page={page} change={go} />
+        {designs.map((d) => (
+          <Link key={d.id} to={route} params={params(d.id, page)}>
+            {d.id.toUpperCase()} · {d.name}
+          </Link>
+        ))}
+        {window.top === window.self && (
+          <Link to="/">
+            All directions <ArrowUpRight size={16} />
+          </Link>
+        )}
+      </div>
+    </details>
+  );
+}
+export function Header() {
+  const { page } = useSite();
+  const [open, setOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const internal = !["", "contact", "sign-in", "sign-up"].includes(page);
+  return (
+    <header
+      className={"site-header" + (page === "" ? " front" : "")}
+      onKeyDown={(e) => {
+        if (e.key === "Escape" && open) {
+          setOpen(false);
+          menuButton.current?.focus();
+        }
+      }}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
+      }}
+    >
+      <div className="wrap bar">
+        <Go page="">
+          <Logo />
+        </Go>
+        {internal && (
+          <Go page="dashboard" className="mybyte">
+            MyByte
+          </Go>
+        )}
+        <Button
+          ref={menuButton}
+          className="menu"
+          size="icon"
+          variant="ghost"
+          aria-expanded={open}
+          aria-label="Menu"
+          aria-controls="menu"
+          onClick={() => setOpen(!open)}
+        >
+          {open ? <X /> : <Menu />}
+        </Button>
+        <nav
+          className={open ? "expanded" : ""}
+          onClick={() => setOpen(false)}
+          aria-label="Main"
+          id="menu"
+        >
+          {internal ? (
+            <>
+              <Go page="dashboard">Dashboard</Go>
+              <Go page="el">EL progress</Go>
+              <Go page="profile">Profile</Go>
+              <Go page="sign-in">Sign out</Go>
+            </>
+          ) : (
+            <>
+              <Go page="" hash="about">
+                About
+              </Go>
+              <Go page="" hash="events">
+                Events
+              </Go>
+              <Go page="" hash="team">
+                Team
+              </Go>
+              <Go page="contact">Contact</Go>
+              <Go page="el">EL progress</Go>
+            </>
+          )}
+        </nav>
+        {!internal && (
+          <Button asChild size="sm">
+            <Go page="sign-in">
+              MyByte <ArrowUpRight />
+            </Go>
+          </Button>
+        )}
+        <Compare />
+      </div>
+    </header>
+  );
+}
