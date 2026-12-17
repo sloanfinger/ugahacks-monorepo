@@ -15,9 +15,6 @@
   border-radius: calc(var(--radius) * 1.4);
   padding: 30px;
 }
-.b .panel {
-  box-shadow: 5px 5px var(--border);
-}
 .form,
 .form label,
 .confirmation,
@@ -76,13 +73,6 @@
 .auth h1 {
   margin: 12px 0;
 }
-.b .auth form {
-  padding: 30px;
-  background: var(--card);
-  border: 2px solid;
-  border-radius: 16px;
-  box-shadow: 6px 6px var(--primary);
-}
 .pair {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -108,12 +98,6 @@
   color: var(--accent);
   border-color: var(--accent);
   font-weight: 750;
-}
-.b .steps [aria-current] {
-  background: var(--primary);
-  color: var(--primary-foreground);
-  padding-left: 8px;
-  border-color: var(--foreground);
 }
 .confirmation,
 .pass {
@@ -186,9 +170,6 @@
 .a .event-card {
   background:
     radial-gradient(ellipse at 92% 80%, #591928 0, transparent 58%), var(--card);
-}
-.b .event-card {
-  background: var(--highlight);
 }
 .pass {
   grid-area: 1/2/3/3;
@@ -445,60 +426,6 @@
 .row-note {
   grid-column: 1/-1;
 }
-.b .progress h2 {
-  letter-spacing: 0;
-}
-.b .ring {
-  border: 2px solid;
-  width: 104px;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-}
-.b .ring img {
-  width: 78%;
-  aspect-ratio: 1;
-  padding: 6%;
-  background: var(--card);
-  border: 2px solid;
-  border-radius: 50%;
-}
-.b .meter {
-  border: 2px solid;
-  height: 14px;
-}
-.b .meter i {
-  border-right: 2px solid;
-}
-.b .ledger ul {
-  border: none;
-  display: grid;
-  gap: 14px;
-}
-.b .activity {
-  background: var(--card);
-  border: 2px solid;
-  border-radius: var(--radius);
-  padding: 18px 20px;
-  box-shadow: 3px 3px;
-}
-.b .status {
-  border: 1.5px solid var(--foreground);
-}
-.b .filter {
-  border: 2px solid;
-  padding: 0;
-  overflow: visible;
-  border-radius: 9px;
-}
-.b .filter [aria-pressed="true"] {
-  color: var(--primary-foreground);
-  background: var(--primary);
-}
-.b .filter button {
-  border-radius: 7px;
-}
 @media (max-width: 960px) {
   .progress-layout {
     grid-template-columns: 1.4fr 1fr;
@@ -508,9 +435,6 @@
   }
   .stats > div + div:last-child {
     padding-left: 16px;
-  }
-  .b .ring {
-    width: 72px;
   }
   .event-card img {
     width: 26%;
@@ -552,8 +476,7 @@
     margin-bottom: 22px;
   }
   .panel,
-  .progress .panel,
-  .b .auth form {
+  .progress .panel {
     padding: 20px;
   }
   .pair {
@@ -596,12 +519,6 @@
   .sro h3 {
     font-size: 16px;
   }
-  .b .stats {
-    flex-wrap: wrap;
-  }
-  .b .ring {
-    width: 56px;
-  }
   .ledger {
     margin-top: 32px;
   }
@@ -626,9 +543,6 @@
     border-left: 2px solid var(--input);
     padding-left: 10px;
   }
-  .b .activity {
-    padding: 16px;
-  }
   .filter button {
     padding: 7px 10px;
   }
@@ -639,15 +553,6 @@
 @media (max-width: 390px) {
   .event-card img {
     display: none;
-  }
-  .b .stats {
-    gap: 12px;
-  }
-  .b .stats > div + div:last-child {
-    padding-left: 12px;
-  }
-  .b .activity {
-    padding: 12px;
   }
   .status {
     font-size: 12px;
@@ -660,16 +565,16 @@
     font-size: 32px;
   }
 }
-@media (min-width: 1000px) {
-  .b .dash {
-    grid-template-columns: 1fr 1.65fr;
-  }
-  .b .pass {
-    grid-column: 1;
-  }
+
+.registration-status {
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 15px;
 }
-@media (max-width: 359px) {
-  .b .ring {
-    display: none;
-  }
+.registration-date {
+  margin: -10px 0 28px;
+}
+.form h2 {
+  font-size: 20px;
+  margin-bottom: 6px;
 }

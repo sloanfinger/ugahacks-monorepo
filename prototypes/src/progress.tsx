@@ -103,7 +103,6 @@ const tiers = [
   ["Advanced", 6],
 ] satisfies [string, number][];
 function Summary() {
-  const { theme } = useSite();
   const [tier, setTier] = useControls().tier;
   const target = tiers.find(([name]) => name === tier)?.[1] ?? 12;
   const { counted, pending, sro } = totals;
@@ -126,17 +125,6 @@ function Summary() {
           </select>
         </div>
         <div className="stats">
-          {theme === "b" && (
-            <div
-              className="ring"
-              aria-hidden="true"
-              style={{
-                background: `conic-gradient(var(--primary) ${fraction * 100}%,var(--muted) 0)`,
-              }}
-            >
-              <img src="/byte-12.png" alt="" />
-            </div>
-          )}
           <div>
             <strong>{counted}</strong>
             <span> / {target} h</span>
@@ -148,16 +136,14 @@ function Summary() {
             <p>Pending</p>
           </div>
         </div>
-        {theme !== "b" && (
-          <div className="meter" aria-hidden="true">
-            <i style={{ width: fraction * 100 + "%" }} />
-            <b
-              style={{
-                width: Math.min(1 - fraction, pending / target) * 100 + "%",
-              }}
-            />
-          </div>
-        )}
+        <div className="meter" aria-hidden="true">
+          <i style={{ width: fraction * 100 + "%" }} />
+          <b
+            style={{
+              width: Math.min(1 - fraction, pending / target) * 100 + "%",
+            }}
+          />
+        </div>
         {tier ? (
           <p>
             {tier} project ·{" "}
@@ -227,40 +213,6 @@ function needsAction(activity: Activity, entries: Reflections) {
     !entries[activity.kind]
   );
 }
-function ActivityBoard({
-  items,
-  entries,
-}: {
-  items: Activity[];
-  entries: Reflections;
-}) {
-  const lanes = [
-    { title: "To do", items: items.filter((a) => needsAction(a, entries)) },
-    {
-      title: "In review",
-      items: items.filter(
-        (a) => a.kind !== "counted" && !needsAction(a, entries),
-      ),
-    },
-    { title: "Complete", items: items.filter((a) => a.kind === "counted") },
-  ];
-  return (
-    <div className="lanes">
-      {lanes.map((lane) => (
-        <div key={lane.title} className="lane">
-          <h3>
-            {lane.title} <span>{lane.items.length}</span>
-          </h3>
-          <ul>
-            {lane.items.map((a) => (
-              <ActivityRow key={a.name} activity={a} entries={entries} />
-            ))}
-          </ul>
-        </div>
-      ))}
-    </div>
-  );
-}
 function ActivityRow({
   activity: a,
   entries,
@@ -316,35 +268,13 @@ function ActivityRow({
   );
 }
 export function Progress({ entries }: { entries: Reflections }) {
-  const { theme } = useSite();
   const [action, setAction] = useControls().action;
   const visible = action
     ? activities.filter((a) => needsAction(a, entries))
     : activities;
   return (
     <div className="wrap page progress">
-      <div className="eyebrow">Experiential Learning · 2026 / 27</div>
       <h1>EL progress</h1>
-      {theme === "e" && (
-        <div className="task-jump">
-          <strong>Reflections to finish</strong>
-          {!entries.reflection && (
-            <Go page="reflection">
-              {circuits.name}
-              <ArrowRight size={16} />
-            </Go>
-          )}
-          {!entries.revision && (
-            <Go page="revision">
-              {revision.name}
-              <ArrowRight size={16} />
-            </Go>
-          )}
-          {entries.reflection && entries.revision && (
-            <span>Both submitted</span>
-          )}
-        </div>
-      )}
       <Summary />
       <section className="ledger">
         <div className="between">
@@ -362,15 +292,11 @@ export function Progress({ entries }: { entries: Reflections }) {
           Hours count once attendance is verified and your reflection is
           approved.
         </p>
-        {theme === "g" && !action ? (
-          <ActivityBoard items={visible} entries={entries} />
-        ) : (
-          <ul>
-            {visible.map((a) => (
-              <ActivityRow key={a.name} activity={a} entries={entries} />
-            ))}
-          </ul>
-        )}
+        <ul>
+          {visible.map((a) => (
+            <ActivityRow key={a.name} activity={a} entries={entries} />
+          ))}
+        </ul>
         {!visible.length && (
           <p role="status">
             You're caught up. No reflections need your attention.

@@ -58,7 +58,7 @@ function usePageControls() {
     action: useState(false),
     reflection: useState<string>(),
     year: useState("UGAHacks 12"),
-    event: useState(0),
+    event: useState<number>(),
   };
 }
 const Controls = createContext<ReturnType<typeof usePageControls> | null>(null);

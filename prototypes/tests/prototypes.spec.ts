@@ -162,16 +162,63 @@ test("Explore the event archive and switch teams", async ({ page }) => {
   ).toBeVisible();
   await page.getByRole("link", { name: "Learn more about UGAHacks" }).click();
   await expect(page.locator("#about")).toBeInViewport();
-  const first = page.locator("#events article").first();
-  await expect(first).toContainText("UGAHacks 11");
-  await page.getByRole("button", { name: "Next event" }).click();
-  await expect(first).toContainText("UGAHacks X");
-  await page.getByRole("button", { name: "Previous event" }).click();
-  await expect(first).toContainText("UGAHacks 11");
-  await page.getByRole("button", { name: "UGAHacks 11" }).click();
-  await expect(page.locator("#team")).toContainText("Juno Oak");
+  const events = page.locator("#events");
+  await expect(events.getByRole("img", { name: "UGAHacks 11" })).toBeVisible();
+  if (process.env.CAPTURE) {
+    const folder = "screenshots/" + test.info().project.name + "/";
+    await page.mouse.move(0, 0);
+    await page.evaluate(() => document.fonts.ready);
+    await events.screenshot({ path: folder + "timeline.png" });
+    await page.locator("#team").screenshot({ path: folder + "team.png" });
+  }
+  await page.getByRole("button", { name: "Previous year" }).click();
+  await expect(events.getByRole("img", { name: "UGAHacks X" })).toBeVisible();
+  await page.getByRole("button", { name: "Next year" }).click();
+  const years = events
+    .getByRole("group", { name: "Event year" })
+    .getByRole("button");
+  await expect(years).toHaveCount(11);
+  const names = [];
+  for (const button of await years.all()) {
+    await button.focus();
+    await page.keyboard.press("Enter");
+    await expect(button).toHaveAttribute("aria-pressed", "true");
+    const art = events.locator("article img");
+    names.push(
+      ...(await art.evaluateAll((images) =>
+        images.map((img) => img.getAttribute("alt")),
+      )),
+    );
+    await expect
+      .poll(() =>
+        art.evaluateAll((images) =>
+          images.every(
+            (img) => img instanceof HTMLImageElement && img.naturalWidth > 0,
+          ),
+        ),
+      )
+      .toBe(true);
+  }
+  expect(new Set(names).size).toBe(13);
+  expect(names).toContain("Makeathon II");
+  await expect(page.locator("#team h3")).toHaveText([
+    "Directors",
+    "Advisors",
+    "Marketing",
+    "Logistics + CE",
+    "Sponsorship",
+    "Tech",
+  ]);
+  const choice = page.getByLabel("Choose a team");
+  const totals = [40, 38, 38, 39, 26, 22, 32, 24, 15, 9, 6, 4];
+  await expect(choice.locator("option")).toHaveCount(12);
+  for (const [index, total] of totals.entries()) {
+    await choice.selectOption({ index });
+    await expect(page.locator(".team-group li")).toHaveCount(total);
+    await expect(page.locator(".team-group li svg")).toHaveCount(total);
+  }
 });
-test("Switch layouts while reviewing a registration", async ({ page }) => {
+test("Switch themes while reviewing a registration", async ({ page }) => {
   await page.goto("/a/register");
   await page.getByRole("button", { name: "Continue" }).click();
   await page.getByLabel("Shirt size").selectOption("L");
@@ -182,26 +229,34 @@ test("Switch layouts while reviewing a registration", async ({ page }) => {
     await expect(page.getByLabel("Shirt size")).toHaveValue("L");
   }
 });
-test("Console groups reflections by review status", async ({ page }) => {
-  await page.goto("/g/");
-  await page.getByRole("button", { name: "Next event" }).click();
-  await expect(page.locator("#events")).toContainText("UGAHacks X");
-  await page.goto("/g/el");
-  const todo = page.locator(".lane").filter({ hasText: "To do" });
-  const review = page.locator(".lane").filter({ hasText: "In review" });
-  await expect(todo.locator(".activity")).toHaveCount(2);
-  await todo.getByText("Write", { exact: true }).click();
-  await page.getByRole("textbox").fill("I built a light sensor.");
-  await page.getByText("Submit reflection").click();
-  await expect(todo.locator(".activity")).toHaveCount(1);
-  await expect(review.locator(".activity")).toHaveCount(3);
-  await expect(review).toContainText("Intro to circuits");
-  await expect(page.locator(".stats")).toContainText("6.75");
+test("Both themes share the homepage and student layouts", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator(".cover")).toHaveCount(2);
+  for (const theme of ["a", "b"]) {
+    await page.goto("/" + theme + "/");
+    await expect(
+      page.locator(".hero > .wrap > :first-child img"),
+    ).toHaveAttribute("src", "/laptop.svg");
+    await expect(page.locator(".eyebrow")).toHaveCount(0);
+    await page.goto("/" + theme + "/el");
+    await expect(page.locator(".overview .meter")).toHaveCount(2);
+    await expect(page.locator(".ledger > ul > .activity")).toHaveCount(6);
+    await page.goto("/" + theme + "/register");
+    await expect(page.locator("h1")).toHaveText("Registration");
+    await expect(page.getByText("1. Your details")).toHaveCount(1);
+    await page.getByRole("button", { name: "Continue" }).click();
+    await expect(page.getByText("2. Event needs")).toBeFocused();
+  }
+  for (const retired of ["e", "f", "g"]) {
+    await page.goto("/" + retired + "/");
+    await expect(page.locator(".covers")).toBeVisible();
+  }
 });
 test("Byte Club uses Bulldog Red and the original campus laptop", async ({
   page,
 }) => {
   await page.goto("/b/");
+  await expect(page.locator("h1")).toHaveCSS("font-family", /Space/);
   await expect(page.locator(".announcement")).toHaveCSS(
     "background-color",
     "rgb(186, 12, 47)",
@@ -220,8 +275,8 @@ test("Compare designs side by side in both viewport sizes", async ({
   await page.getByRole("link", { name: "Side by side" }).click();
   const left = page.frameLocator("iframe").first();
   const right = page.frameLocator("iframe").last();
-  await expect(left.locator(".site.b")).toBeVisible();
-  await expect(right.locator(".site.e")).toBeVisible();
+  await expect(left.locator(".site.a")).toBeVisible();
+  await expect(right.locator(".site.b")).toBeVisible();
   const mobile = info.project.name === "mobile";
   await expect(left.locator("body")).toHaveCSS(
     "width",
@@ -237,21 +292,21 @@ test("Compare designs side by side in both viewport sizes", async ({
   await expect(right.getByLabel("Preview project tier")).toHaveValue(
     "Advanced",
   );
-  await page.getByLabel("Right design").selectOption("g");
-  await expect(right.locator(".site.g")).toBeVisible();
+  await page.getByLabel("Right design").selectOption("a");
+  await expect(right.locator(".site.a")).toBeVisible();
   await right.getByText("Needs action").click();
   await expect(left.getByText("Needs action")).toHaveAttribute(
     "aria-pressed",
     "true",
   );
-  await page.getByLabel("Left design").selectOption("g");
+  await page.getByLabel("Left design").selectOption("a");
   await expect(right.locator(".site.b")).toBeVisible();
   await expect(left.getByLabel("Preview project tier")).toHaveValue("Advanced");
   await page.getByRole("button", { name: "Desktop" }).click();
   await expect(left.locator("body")).toHaveCSS("width", "1280px");
   await page.reload();
   await expect(right.locator(".site.b .progress")).toBeVisible();
-  await expect(left.locator(".site.g .progress")).toBeVisible();
+  await expect(left.locator(".site.a .progress")).toBeVisible();
   await expect(left.locator("body")).toHaveCSS("width", "1280px");
   await page.getByLabel("All directions").click();
   await expect(page.getByLabel("Page", { exact: true })).toHaveValue("el");
@@ -271,7 +326,7 @@ test("Navigate and edit a registration side by side", async ({ page }) => {
   await expect(right.getByLabel("Display name")).toHaveValue("Sam Demo");
   await right.getByText("Continue").click();
   await left.getByLabel("Shirt size").selectOption("XL");
-  await page.getByLabel("Right design").selectOption("f");
+  await page.getByLabel("Right design").selectOption("a");
   await expect(right.getByLabel("Shirt size")).toHaveValue("XL");
   await right.getByText("Continue").click();
   await left.getByText("Confirm registration").click();
@@ -292,11 +347,16 @@ test("Compare homepage sections and skip navigation with the keyboard", async ({
   await page.goto("/compare?left=b&right=b&phone=false");
   const left = page.frameLocator("iframe").first();
   const right = page.frameLocator("iframe").last();
-  await expect(right.locator(".site.e")).toBeVisible();
+  await expect(right.locator(".site.a")).toBeVisible();
   await left.getByRole("link", { name: "Events", exact: true }).first().focus();
   await page.keyboard.press("Enter");
   await expect(left.locator("#events")).toBeInViewport();
   await expect(right.locator("#events")).toBeInViewport();
+  await page.getByRole("button", { name: "Phone" }).click();
+  await expect(page).toHaveURL(/#events$/);
+  await expect(right.locator("#events-title")).toBeInViewport();
+  await left.getByRole("button", { name: "2023" }).click();
+  await expect(right.getByRole("img", { name: "Makeathon II" })).toBeVisible();
   await left.getByText("Skip to content").focus();
   await page.keyboard.press("Enter");
   await expect(left.locator("main")).toBeFocused();

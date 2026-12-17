@@ -14,36 +14,15 @@ export const designs = [
     id: "a",
     name: "After Hours",
     description:
-      "A split homepage and a dashboard with a check-in pass on the right.",
+      "Raleway headings, coral accents and soft shadows on midnight blue.",
     colors: ["#101118", "#ff5466", "#f9f9fd"],
   },
   {
     id: "b",
     name: "Byte Club",
     description:
-      "Bulldog Red, the original campus laptop and a grid of activity cards.",
+      "Space Grotesk headings, Bulldog Red and white outlines on charcoal.",
     colors: ["#ba0c2f", "#101010", "#ffffff"],
-  },
-  {
-    id: "e",
-    name: "Keypress",
-    description:
-      "Side navigation, a red event poster and a task list beside your hours.",
-    colors: ["#dc281f", "#181818", "#fafaf5"],
-  },
-  {
-    id: "f",
-    name: "Air Mail",
-    description:
-      "A postcard invitation, a personal check-in pass and a single column of activities.",
-    colors: ["#263553", "#fff9e6", "#af2639"],
-  },
-  {
-    id: "g",
-    name: "Console",
-    description:
-      "An event archive beside registration and a board of activities grouped by status.",
-    colors: ["#243de2", "#dcff67", "#101e47"],
   },
 ];
 export const pages = {
@@ -194,11 +173,6 @@ export function Header() {
         <Go page="">
           <Logo />
         </Go>
-        {internal && (
-          <Go page="dashboard" className="mybyte">
-            MyByte
-          </Go>
-        )}
         <Button
           ref={menuButton}
           className="menu"

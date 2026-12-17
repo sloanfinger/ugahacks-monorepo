@@ -40,7 +40,6 @@ function Auth() {
         }}
       >
         <div>
-          <div className="eyebrow">UGAHacks · MyByte</div>
           <h1>{title}</h1>
           <p>
             Use the sample account. This demo keeps your changes until you
@@ -105,12 +104,11 @@ function Dashboard() {
   const { person, registration } = useData();
   return (
     <div className="wrap page">
-      <div className="eyebrow">MyByte · Dashboard</div>
       <h1>Hi, {person.name.trim().split(" ")[0]}!</h1>
       <div className="dash">
         <section className="panel event-card">
           <div>
-            <div className="eyebrow">
+            <div className="registration-status">
               {registration ? "Registered" : "Registration open"}
             </div>
             <h2>UGAHacks 12</h2>
@@ -237,7 +235,6 @@ function Profile() {
   const [saved, setSaved] = useControls().saved;
   return (
     <div className="wrap page narrow">
-      <div className="eyebrow">MyByte account</div>
       <h1>Profile</h1>
       <form
         className="panel form"
@@ -264,22 +261,26 @@ function Register() {
     step: [step, setStep],
     form: [form, set],
   } = useControls();
-  const heading = useRef<HTMLHeadingElement>(null);
+  const steps = useRef<HTMLOListElement>(null);
   useLayoutEffect(() => {
-    heading.current?.ownerDocument.defaultView?.scrollTo(0, 0);
+    steps.current?.ownerDocument.defaultView?.scrollTo(0, 0);
   }, [step]);
   const go = useGo();
   function move(next: number) {
     setStep(next);
-    heading.current?.focus();
+    steps.current?.querySelectorAll("li")[next]?.focus();
   }
   return (
     <div className="wrap page narrow">
-      <div className="eyebrow">UGAHacks 12 · Feb 5 to 7</div>
       <h1>Registration</h1>
-      <ol className="steps">
+      <p className="registration-date">UGAHacks 12 · Feb 5 to 7, 2027</p>
+      <ol className="steps" ref={steps} aria-label="Registration steps">
         {["Your details", "Event needs", "Review"].map((s, i) => (
-          <li key={s} aria-current={step === i ? "step" : undefined}>
+          <li
+            tabIndex={-1}
+            key={s}
+            aria-current={step === i ? "step" : undefined}
+          >
             {i + 1}. {s}
           </li>
         ))}
@@ -296,9 +297,6 @@ function Register() {
           }
         }}
       >
-        <h2 tabIndex={-1} id="step" ref={heading}>
-          {["Your details", "Event needs", "Review registration"][step]}
-        </h2>
         {step === 0 ? (
           <PersonFields
             value={form.person}
@@ -341,7 +339,7 @@ function Register() {
         ) : (
           <>
             <div>
-              <h3>{form.person.name}</h3>
+              <h2>{form.person.name}</h2>
               <p>{form.person.email}</p>
               <p>{form.person.school}</p>
               <p>
@@ -349,7 +347,7 @@ function Register() {
               </p>
             </div>
             <div>
-              <h3>{form.experience}</h3>
+              <h2>{form.experience}</h2>
               <p>Shirt size: {form.shirt}</p>
               <p>Dietary needs: {form.diet || "None listed"}</p>
             </div>
@@ -381,8 +379,7 @@ function Confirmation() {
       <div className="panel confirmation">
         <CheckCircle2 size={54} />
         <h1>You're registered!</h1>
-        <h2>UGAHacks 12</h2>
-        <p>Feb 5 to 7, 2027 · Tate Student Center</p>
+        <p>UGAHacks 12 · Feb 5 to 7, 2027 · Tate Student Center</p>
         <p>
           {registration
             ? "Your registration is saved for this demo."
@@ -405,7 +402,6 @@ function Organizer() {
   const [done, setDone] = useControls().done;
   return (
     <div className="wrap page narrow">
-      <div className="eyebrow">Organizer preview · Sample data</div>
       <h1>{scan ? "Check-in scanner" : "Attendance"}</h1>
       <section className="panel form">
         <h2>{scan ? "UGAHacks 12" : "Intro to circuits"}</h2>

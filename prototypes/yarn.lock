@@ -44,31 +44,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@fontsource-variable/dm-sans@npm:^5.3.1":
-  version: 5.3.1
-  resolution: "@fontsource-variable/dm-sans@npm:5.3.1"
-  checksum: 10/0942ec8182dfd2a1e235d5acecfd13e6df7e6e766d5b754191ebf9a1735125d9a216b86b5adddfd7cc20a19dfb86c634d11d3ca0e8b44e07e4354e5800cebd2a
-  languageName: node
-  linkType: hard
-
 "@fontsource-variable/geist@npm:^5.3.1":
   version: 5.3.1
   resolution: "@fontsource-variable/geist@npm:5.3.1"
   checksum: 10/3de1206b9aad7a8e0f1d3b5c2ec89bf08e37e12b4a97fd9d81d07f15466a67055044f3d3bbc0498a789009d3ca1982606bb2aec1fb40e50d1f7a756ae7e27dd8
-  languageName: node
-  linkType: hard
-
-"@fontsource-variable/ibm-plex-sans@npm:^5.3.1":
-  version: 5.3.1
-  resolution: "@fontsource-variable/ibm-plex-sans@npm:5.3.1"
-  checksum: 10/db520ed2c7204c298d954b2fe9e50c14fa8d685ab216a1c0aaf0f8fc7b25458dc1131ed43c8d35a50bc0792f7935bd27098f61a6b5b22176ea0bfdc893fc19e8
-  languageName: node
-  linkType: hard
-
-"@fontsource-variable/newsreader@npm:^5.3.1":
-  version: 5.3.1
-  resolution: "@fontsource-variable/newsreader@npm:5.3.1"
-  checksum: 10/4f10a9db9fbdd2f96316e194f6f126f1e94d182a93961ab394b02ceeeb4ec0451addcdf3f77365059c88662b8940fda4b3c036cf0cf949fc9e2350dbf5f34b1d
   languageName: node
   linkType: hard
 
@@ -83,20 +62,6 @@ __metadata:
   version: 5.3.1
   resolution: "@fontsource-variable/space-grotesk@npm:5.3.1"
   checksum: 10/a83869e63202e431b49dff2b9e5bbef6bdcec61c28e7e0701124e73dc5a1f3a4bf1823b51a09a8513f6f1a883d5c1fc0455f7ac748866d96aa677cb5c7a3cb40
-  languageName: node
-  linkType: hard
-
-"@fontsource/anton@npm:^5.3.1":
-  version: 5.3.1
-  resolution: "@fontsource/anton@npm:5.3.1"
-  checksum: 10/9afa25e602856c4c80a6e4a72945dcc6cfb8a32db28b3da7321850c36d435ffb75fb460b230f78b88e6803164446428507f7a9c427109f5488e899281b6872b9
-  languageName: node
-  linkType: hard
-
-"@fontsource/ibm-plex-mono@npm:^5.3.2":
-  version: 5.3.2
-  resolution: "@fontsource/ibm-plex-mono@npm:5.3.2"
-  checksum: 10/6792b89da518a2212a9e0c8b669773732654a989b3cc2532b629042fa53ba1bf3175954b205d3e5a685a30e5ca7045a2d259f048fca4773547ebdc4d3ab2290d
   languageName: node
   linkType: hard
 
@@ -1207,14 +1172,9 @@ __metadata:
   resolution: "ugahacks-prototypes@workspace:."
   dependencies:
     "@axe-core/playwright": "npm:^4.14.1"
-    "@fontsource-variable/dm-sans": "npm:^5.3.1"
     "@fontsource-variable/geist": "npm:^5.3.1"
-    "@fontsource-variable/ibm-plex-sans": "npm:^5.3.1"
-    "@fontsource-variable/newsreader": "npm:^5.3.1"
     "@fontsource-variable/raleway": "npm:^5.3.1"
     "@fontsource-variable/space-grotesk": "npm:^5.3.1"
-    "@fontsource/anton": "npm:^5.3.1"
-    "@fontsource/ibm-plex-mono": "npm:^5.3.2"
     "@playwright/test": "npm:^1.66.0"
     "@radix-ui/react-slot": "npm:^1.5.3"
     "@tailwindcss/vite": "npm:^4.3.5"

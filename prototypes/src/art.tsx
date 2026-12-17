@@ -65,70 +65,11 @@ function Orbit() {
     </svg>
   );
 }
-function Keys() {
-  return (
-    <svg
-      viewBox="0 0 600 400"
-      aria-hidden="true"
-      stroke="#171717"
-      strokeWidth="4"
-      strokeLinejoin="round"
-    >
-      {["U", "G", "A"].map((letter, i) => (
-        <g
-          key={letter}
-          transform={`translate(${138 + i * 162} ${253 - i * 75})`}
-        >
-          <path fill="#171717" d="M-105 47 0-9 109 43 112 63 6 121-105 72Z" />
-          <path fill="#bbbcb7" d="M-86-11-105 38v17L1 108 106 53V38L86-11Z" />
-          <path fill="#747573" d="M0 38 86-11 106 38V53L1 108Z" />
-          <path
-            fill={i === 1 ? "#181818" : "#fffef3"}
-            d="M-85-22 0-65 86-22V-6Q86-1 80 3L7 43Q0 46-7 43L-80 4Q-86 0-86-6Z"
-          />
-          <path
-            fill={i === 1 ? "#3c3c3b" : "#fffef3"}
-            d="M-78-27-6-67Q0-70 6-67L80-30Q94-22 80-15L7 25Q0 28-7 25L-79-12Q-94-20-78-27Z"
-          />
-          <text
-            y="18"
-            x="0"
-            transform="matrix(.94 -.51 .9 .47 0 -19)"
-            stroke="none"
-            fill={i === 1 ? "#fffef3" : "#171717"}
-            fontFamily="Geist, sans-serif"
-            fontSize="68"
-            fontWeight="850"
-            textAnchor="middle"
-          >
-            {letter}
-          </text>
-        </g>
-      ))}
-      <path
-        fill="none"
-        stroke="#fffdf4"
-        strokeWidth="6"
-        d="M65 121 204 49l-17 53m17-53-65-9M535 273l-139 72 17-53m-17 53 65 9"
-      />
-    </svg>
-  );
-}
 export function Art({ theme }: { theme: string }) {
   return (
     <div className={"art art-" + theme} aria-hidden="true">
       {theme === "a" && <Orbit />}
       {theme === "b" && <img src="/laptop.svg" alt="" />}
-      {theme === "e" && <Keys />}
-      {theme === "f" && <img src="/postcard.png" alt="" />}
-      {theme === "g" && (
-        <div className="console-type">
-          <span>
-            UGA<span>_</span>
-          </span>
-          <span>HACKS</span>
-        </div>
-      )}
     </div>
   );
 }

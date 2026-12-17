@@ -10,14 +10,9 @@
     "test": "yarn build && playwright test"
   },
   "dependencies": {
-    "@fontsource-variable/dm-sans": "^5.3.1",
     "@fontsource-variable/geist": "^5.3.1",
-    "@fontsource-variable/ibm-plex-sans": "^5.3.1",
-    "@fontsource-variable/newsreader": "^5.3.1",
     "@fontsource-variable/raleway": "^5.3.1",
     "@fontsource-variable/space-grotesk": "^5.3.1",
-    "@fontsource/anton": "^5.3.1",
-    "@fontsource/ibm-plex-mono": "^5.3.2",
     "@radix-ui/react-slot": "^1.5.3",
     "@tanstack/react-router": "^1.171.0",
     "class-variance-authority": "^0.7.1",

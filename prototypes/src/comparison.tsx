@@ -149,7 +149,10 @@ export function Comparison({ page, pair }: { page: Page; pair: Pair }) {
   const { left, right, phone = false } = pair;
   const navigate = useNavigate({ from: "/compare" });
   function update(change: Partial<Pair & { page: Page }>) {
-    navigate({ search: { ...pair, page: page || undefined, ...change } });
+    navigate({
+      search: { ...pair, page: page || undefined, ...change },
+      hash: change.page === undefined ? true : undefined,
+    });
   }
   const swap = () => update({ left: right, right: left });
   useEffect(() => {
@@ -181,11 +184,7 @@ export function Comparison({ page, pair }: { page: Page; pair: Pair }) {
                 <select
                   aria-label={side === "left" ? "Left design" : "Right design"}
                   value={theme}
-                  onChange={(e) => {
-                    const next = e.target.value;
-                    if (next === left || next === right) swap();
-                    else update({ [side]: next });
-                  }}
+                  onChange={swap}
                 >
                   {designs.map((d) => (
                     <option key={d.id} value={d.id}>

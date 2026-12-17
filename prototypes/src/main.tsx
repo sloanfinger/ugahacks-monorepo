@@ -70,7 +70,7 @@ function Gallery() {
         <div className="gallery-heading">
           <div>
             <h1>Design directions</h1>
-            <p>Compare five prototypes for the UGAHacks site and MyByte.</p>
+            <p>Compare two themes for UGAHacks and MyByte.</p>
           </div>
           <div className="start">
             <span>Start on</span> <PageSelect page={page} change={setPage} />
@@ -78,8 +78,8 @@ function Gallery() {
               className="pair-link"
               to="/compare"
               search={{
-                left: "b",
-                right: "e",
+                left: "a",
+                right: "b",
                 page: page || undefined,
                 phone,
               }}
@@ -161,11 +161,8 @@ const compare = createRoute({
   getParentRoute: () => root,
   path: "/compare",
   validateSearch: (input: Record<string, unknown>): Pair & { page?: Page } => {
-    const left = designs.find((d) => d.id === input.left)?.id ?? "b";
-    const right =
-      designs.find((d) => d.id === input.right && d.id !== left)?.id ??
-      (left === "e" ? "b" : "e");
-    return { left, right, ...gallerySearch(input) };
+    const left = input.left === "b" ? "b" : "a";
+    return { left, right: left === "a" ? "b" : "a", ...gallerySearch(input) };
   },
   component: function CompareRoute() {
     const { page = "", ...pair } = compare.useSearch();
