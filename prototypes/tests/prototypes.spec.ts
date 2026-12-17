@@ -212,3 +212,94 @@ test("Byte Club uses Bulldog Red and the original campus laptop", async ({
   );
   await expect(page.locator(".campus-laptop .art")).toHaveCount(0);
 });
+
+test("Compare designs side by side in both viewport sizes", async ({
+  page,
+}, info) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "Side by side" }).click();
+  const left = page.frameLocator("iframe").first();
+  const right = page.frameLocator("iframe").last();
+  await expect(left.locator(".site.b")).toBeVisible();
+  await expect(right.locator(".site.e")).toBeVisible();
+  const mobile = info.project.name === "mobile";
+  await expect(left.locator("body")).toHaveCSS(
+    "width",
+    mobile ? "390px" : "1280px",
+  );
+  await check(page, "compare");
+  await page.getByRole("button", { name: "Phone" }).click();
+  await page.getByLabel("Page", { exact: true }).selectOption("el");
+  await expect(right.getByLabel("Preview project tier")).toBeVisible();
+  await expect(left.locator("body")).toHaveCSS("width", "390px");
+  await check(page, "compare-el");
+  await left.getByLabel("Preview project tier").selectOption("Advanced");
+  await expect(right.getByLabel("Preview project tier")).toHaveValue(
+    "Advanced",
+  );
+  await page.getByLabel("Right design").selectOption("g");
+  await expect(right.locator(".site.g")).toBeVisible();
+  await right.getByText("Needs action").click();
+  await expect(left.getByText("Needs action")).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await page.getByLabel("Left design").selectOption("g");
+  await expect(right.locator(".site.b")).toBeVisible();
+  await expect(left.getByLabel("Preview project tier")).toHaveValue("Advanced");
+  await page.getByRole("button", { name: "Desktop" }).click();
+  await expect(left.locator("body")).toHaveCSS("width", "1280px");
+  await page.reload();
+  await expect(right.locator(".site.b .progress")).toBeVisible();
+  await expect(left.locator(".site.g .progress")).toBeVisible();
+  await expect(left.locator("body")).toHaveCSS("width", "1280px");
+  await page.getByLabel("All directions").click();
+  await expect(page.getByLabel("Page", { exact: true })).toHaveValue("el");
+  await expect(page.getByRole("button", { name: "Desktop" })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+});
+
+test("Navigate and edit a registration side by side", async ({ page }) => {
+  await page.goto("/?page=register&phone=true");
+  await page.getByRole("link", { name: "Side by side" }).focus();
+  await page.keyboard.press("Enter");
+  const left = page.frameLocator("iframe").first();
+  const right = page.frameLocator("iframe").last();
+  await left.getByLabel("Display name").fill("Sam Demo");
+  await expect(right.getByLabel("Display name")).toHaveValue("Sam Demo");
+  await right.getByText("Continue").click();
+  await left.getByLabel("Shirt size").selectOption("XL");
+  await page.getByLabel("Right design").selectOption("f");
+  await expect(right.getByLabel("Shirt size")).toHaveValue("XL");
+  await right.getByText("Continue").click();
+  await left.getByText("Confirm registration").click();
+  await right.getByText("Go to dashboard").click();
+  await expect(left.getByText("View confirmation")).toBeVisible();
+  await expect(page.getByLabel("Page", { exact: true })).toHaveValue(
+    "dashboard",
+  );
+  await page.setViewportSize({ width: 320, height: 720 });
+  await expect
+    .poll(() => page.evaluate(() => document.documentElement.scrollWidth))
+    .toBe(320);
+});
+
+test("Compare homepage sections and skip navigation with the keyboard", async ({
+  page,
+}) => {
+  await page.goto("/compare?left=b&right=b&phone=false");
+  const left = page.frameLocator("iframe").first();
+  const right = page.frameLocator("iframe").last();
+  await expect(right.locator(".site.e")).toBeVisible();
+  await left.getByRole("link", { name: "Events", exact: true }).first().focus();
+  await page.keyboard.press("Enter");
+  await expect(left.locator("#events")).toBeInViewport();
+  await expect(right.locator("#events")).toBeInViewport();
+  await left.getByText("Skip to content").focus();
+  await page.keyboard.press("Enter");
+  await expect(left.locator("main")).toBeFocused();
+  await expect(right.locator("#events")).toBeInViewport();
+  await expect(left.locator("iframe")).toHaveCount(0);
+});

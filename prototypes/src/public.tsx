@@ -7,7 +7,7 @@ import {
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
-import { useState } from "react";
+import { useControls } from "./demo";
 import { Art } from "./art";
 import { Button } from "./components/ui/button";
 import { Go, Logo, useSite } from "./navigation";
@@ -53,7 +53,7 @@ const teams = [
   },
 ];
 function Team() {
-  const [year, setYear] = useState("UGAHacks 12");
+  const [year, setYear] = useControls().year;
   const team = teams.find((t) => t.year === year);
   return (
     <section id="team">
@@ -85,7 +85,7 @@ function Team() {
 }
 function History() {
   const { theme } = useSite();
-  const [start, select] = useState(0);
+  const [start, select] = useControls().event;
   const ordered = history.slice(start).concat(history.slice(0, start));
   return (
     <section id="events">

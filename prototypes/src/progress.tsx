@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useControls } from "./demo";
 import {
   Check,
   Clock3,
@@ -104,7 +104,7 @@ const tiers = [
 ] satisfies [string, number][];
 function Summary() {
   const { theme } = useSite();
-  const [tier, setTier] = useState("");
+  const [tier, setTier] = useControls().tier;
   const target = tiers.find(([name]) => name === tier)?.[1] ?? 12;
   const { counted, pending, sro } = totals;
   const fraction = Math.min(counted / target, 1);
@@ -317,7 +317,7 @@ function ActivityRow({
 }
 export function Progress({ entries }: { entries: Reflections }) {
   const { theme } = useSite();
-  const [action, setAction] = useState(false);
+  const [action, setAction] = useControls().action;
   const visible = action
     ? activities.filter((a) => needsAction(a, entries))
     : activities;
@@ -396,12 +396,13 @@ export function Reflection({
   const a = page === "revision" ? revision : circuits;
   const entry = entries[a.kind];
   const editing = !!entry || a.kind === "revision";
-  const [value, setValue] = useState(
-    entry ||
+  const [draft, setValue] = useControls().reflection;
+  const value =
+    draft ??
+    (entry ||
       (editing
         ? "I built a paper prototype of a campus bus tracker. We tested the route picker with two students and changed the layout after the first test."
-        : ""),
-  );
+        : ""));
   return (
     <div className="wrap page narrow">
       <Go page="el">Back to EL progress</Go>

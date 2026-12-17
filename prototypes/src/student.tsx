@@ -1,5 +1,5 @@
-import { createContext, useContext, useState } from "react";
-import { Outlet } from "@tanstack/react-router";
+import { useLayoutEffect, useRef } from "react";
+import { useControls, useData, type Person } from "./demo";
 import {
   ArrowRight,
   Check,
@@ -17,51 +17,14 @@ import { QRCodeSVG } from "qrcode.react";
 import { Button } from "./components/ui/button";
 import { Go, useGo, useSite } from "./navigation";
 import { Art } from "./art";
-import { Progress, Reflection, totals, type Reflections } from "./progress";
+import { Progress, Reflection, totals } from "./progress";
 
-const sample = {
-  name: "Alex River",
-  email: "alex@example.com",
-  school: "University of Georgia",
-  major: "Computer Science",
-  year: "Second year",
-};
-type Person = typeof sample;
-type Registration = {
-  person: Person;
-  shirt: string;
-  diet: string;
-  experience: string;
-};
-function useDemo() {
-  const [person, setPerson] = useState(sample);
-  const [registration, register] = useState<Registration>();
-  const [entries, save] = useState<Reflections>({
-    reflection: "",
-    revision: "",
-  });
-  return { person, setPerson, entries, save, registration, register };
-}
-const Data = createContext<ReturnType<typeof useDemo> | null>(null);
-export function Demo() {
-  const state = useDemo();
-  return (
-    <Data.Provider value={state}>
-      <Outlet />
-    </Data.Provider>
-  );
-}
-function useData() {
-  const data = useContext(Data);
-  if (!data) throw Error("Missing demo provider");
-  return data;
-}
 function Auth() {
   const { page, theme } = useSite();
   const { person, setPerson } = useData();
   const signup = page === "sign-up";
   const go = useGo();
-  const [name, setName] = useState(person.name);
+  const [name, setName] = useControls().name;
   const title = signup ? "Sign up" : "Sign in";
   return (
     <div className="wrap split auth">
@@ -269,9 +232,9 @@ function PersonFields({
   );
 }
 function Profile() {
-  const { person, setPerson } = useData();
-  const [draft, change] = useState(person);
-  const [saved, setSaved] = useState(false);
+  const { setPerson } = useData();
+  const [draft, change] = useControls().profile;
+  const [saved, setSaved] = useControls().saved;
   return (
     <div className="wrap page narrow">
       <div className="eyebrow">MyByte account</div>
@@ -296,18 +259,19 @@ function Profile() {
   );
 }
 function Register() {
-  const { person, setPerson, register, registration } = useData();
-  const [step, setStep] = useState(0);
-  const [form, set] = useState<Registration>(
-    registration
-      ? { ...registration, person }
-      : { person, shirt: "M", diet: "", experience: "My first hackathon" },
-  );
+  const { setPerson, register } = useData();
+  const {
+    step: [step, setStep],
+    form: [form, set],
+  } = useControls();
+  const heading = useRef<HTMLHeadingElement>(null);
+  useLayoutEffect(() => {
+    heading.current?.ownerDocument.defaultView?.scrollTo(0, 0);
+  }, [step]);
   const go = useGo();
   function move(next: number) {
     setStep(next);
-    window.scrollTo(0, 0);
-    document.getElementById("step")?.focus();
+    heading.current?.focus();
   }
   return (
     <div className="wrap page narrow">
@@ -332,7 +296,7 @@ function Register() {
           }
         }}
       >
-        <h2 tabIndex={-1} id="step">
+        <h2 tabIndex={-1} id="step" ref={heading}>
           {["Your details", "Event needs", "Review registration"][step]}
         </h2>
         {step === 0 ? (
@@ -438,7 +402,7 @@ function Confirmation() {
 function Organizer() {
   const { page } = useSite();
   const scan = page === "scanner";
-  const [done, setDone] = useState(false);
+  const [done, setDone] = useControls().done;
   return (
     <div className="wrap page narrow">
       <div className="eyebrow">Organizer preview · Sample data</div>

@@ -65,7 +65,9 @@ export type Page = keyof typeof pages;
 export function isPage(key: string): key is Page {
   return Object.hasOwn(pages, key);
 }
-export const Site = createContext<{ theme: string; page: Page }>({
+export type Pair = { left: string; right: string; phone?: boolean };
+export type SiteView = { theme: string; page: Page; pair?: Pair };
+export const Site = createContext<SiteView>({
   theme: "a",
   page: "",
 });
@@ -73,9 +75,12 @@ export const useSite = () => useContext(Site);
 export const route = "/$theme/$";
 export const params = (theme: string, page: Page) => ({ theme, _splat: page });
 export function useGo() {
-  const { theme } = useSite();
+  const { theme, pair } = useSite();
   const navigate = useNavigate();
-  return (page: Page) => navigate({ to: route, params: params(theme, page) });
+  return (page: Page) =>
+    pair
+      ? navigate({ to: "/compare", search: { ...pair, page } })
+      : navigate({ to: route, params: params(theme, page) });
 }
 export function Go({
   page,
@@ -83,7 +88,13 @@ export function Go({
   hash,
   ...props
 }: { page: Page; hash?: string } & Omit<ComponentProps<"a">, "href">) {
-  const { theme } = useSite();
+  const { theme, pair } = useSite();
+  if (pair)
+    return (
+      <Link to="/compare" search={{ ...pair, page }} hash={hash} {...props}>
+        {children}
+      </Link>
+    );
   return (
     <Link to={route} params={params(theme, page)} hash={hash} {...props}>
       {children}
@@ -162,7 +173,7 @@ export function Compare() {
   );
 }
 export function Header() {
-  const { page } = useSite();
+  const { page, pair } = useSite();
   const [open, setOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const internal = !["", "contact", "sign-in", "sign-up"].includes(page);
@@ -236,7 +247,7 @@ export function Header() {
             </Go>
           </Button>
         )}
-        <Compare />
+        {!pair && <Compare />}
       </div>
     </header>
   );

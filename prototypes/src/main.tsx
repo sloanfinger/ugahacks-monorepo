@@ -7,13 +7,11 @@ import {
   RouterProvider,
   redirect,
 } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
-import { ArrowUpRight, Monitor, Smartphone, ArrowLeft } from "lucide-react";
+import { useEffect } from "react";
+import { ArrowUpRight, Columns2, ArrowLeft } from "lucide-react";
 import { Art } from "./art";
 import {
   designs,
-  Header,
-  Site,
   pages,
   isPage,
   Logo,
@@ -21,14 +19,41 @@ import {
   params,
   route,
   type Page,
+  type Pair,
 } from "./navigation";
-import { Student, Demo } from "./student";
-import { Public } from "./public";
+import { Demo, PageControls } from "./demo";
+import { Comparison, Devices, SitePreview } from "./comparison";
 import "./styles.css";
 
+function gallerySearch(input: Record<string, unknown>): {
+  page?: Page;
+  phone?: boolean;
+} {
+  return {
+    page:
+      (typeof input.page === "string" && isPage(input.page) && input.page) ||
+      undefined,
+    phone:
+      typeof input.phone === "boolean"
+        ? input.phone
+        : window.matchMedia("(max-width: 620px)").matches,
+  };
+}
 function Gallery() {
-  const [page, setPage] = useState<Page>("");
-  const [phone, setPhone] = useState(false);
+  const { page = "", phone = false } = index.useSearch();
+  const navigate = index.useNavigate();
+  function setPage(next: Page) {
+    navigate({
+      search: { page: next || undefined, phone },
+      replace: true,
+    });
+  }
+  function setPhone(next: boolean) {
+    navigate({
+      search: { page: page || undefined, phone: next },
+      replace: true,
+    });
+  }
   useEffect(() => {
     document.title = "Design directions | UGAHacks";
   }, []);
@@ -38,24 +63,7 @@ function Gallery() {
         <div className="gallery-wrap">
           <Logo />
           <span className="project">Design review</span>
-          <div role="group" aria-label="Preview size" className="devices">
-            <button
-              aria-label="Desktop"
-              aria-pressed={!phone}
-              onClick={() => setPhone(false)}
-            >
-              <Monitor size={17} />
-              <span>Desktop</span>
-            </button>
-            <button
-              aria-label="Phone"
-              aria-pressed={phone}
-              onClick={() => setPhone(true)}
-            >
-              <Smartphone size={17} />
-              <span>Phone</span>
-            </button>
-          </div>
+          <Devices phone={phone} setPhone={setPhone} />
         </div>
       </div>
       <div className="gallery-wrap">
@@ -65,7 +73,20 @@ function Gallery() {
             <p>Compare five prototypes for the UGAHacks site and MyByte.</p>
           </div>
           <div className="start">
-            Start on <PageSelect page={page} change={setPage} />
+            <span>Start on</span> <PageSelect page={page} change={setPage} />
+            <Link
+              className="pair-link"
+              to="/compare"
+              search={{
+                left: "b",
+                right: "e",
+                page: page || undefined,
+                phone,
+              }}
+            >
+              <Columns2 size={18} />
+              Side by side
+            </Link>
           </div>
         </div>
         <div className="covers">
@@ -124,17 +145,9 @@ function Prototype() {
       </main>
     );
   return (
-    <Site.Provider value={{ theme, page }}>
-      <div className={"site " + theme}>
-        <a className="skip" href="#content">
-          Skip to content
-        </a>
-        <Header key={theme + page} />
-        <main id="content" tabIndex={-1} key={page}>
-          {page === "" || page === "contact" ? <Public /> : <Student />}
-        </main>
-      </div>
-    </Site.Provider>
+    <PageControls key={page}>
+      <SitePreview theme={theme} page={page} />
+    </PageControls>
   );
 }
 const root = createRootRoute({ component: Demo });
@@ -142,6 +155,22 @@ const index = createRoute({
   getParentRoute: () => root,
   path: "/",
   component: Gallery,
+  validateSearch: gallerySearch,
+});
+const compare = createRoute({
+  getParentRoute: () => root,
+  path: "/compare",
+  validateSearch: (input: Record<string, unknown>): Pair & { page?: Page } => {
+    const left = designs.find((d) => d.id === input.left)?.id ?? "b";
+    const right =
+      designs.find((d) => d.id === input.right && d.id !== left)?.id ??
+      (left === "e" ? "b" : "e");
+    return { left, right, ...gallerySearch(input) };
+  },
+  component: function CompareRoute() {
+    const { page = "", ...pair } = compare.useSearch();
+    return <Comparison page={page} pair={pair} />;
+  },
 });
 const prototype = createRoute({
   getParentRoute: () => root,
@@ -158,7 +187,7 @@ const prototype = createRoute({
   },
 });
 const router = createRouter({
-  routeTree: root.addChildren([index, prototype]),
+  routeTree: root.addChildren([index, compare, prototype]),
   scrollRestoration: true,
 });
 declare module "@tanstack/react-router" {
