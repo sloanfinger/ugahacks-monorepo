@@ -16,9 +16,11 @@ for (const arg of process.argv.slice(2)) {
     const path = join(entry.parentPath, entry.name);
     const format = extname(path).slice(1).toLowerCase().replace('jpg', 'jpeg');
     if (!entry.isFile() || !['jpeg', 'png', 'webp'].includes(format)) continue;
-    const image = sharp(path).rotate();
-    if ((await image.metadata()).width <= width) continue;
-    await writeFile(path, await image.resize({ width }).toFormat(format).toBuffer());
+    // EXIF orientations 5 to 8 turn the image a quarter turn, so it shows at its stored height.
+    const { width: stored, height, orientation = 1 } = await sharp(path).metadata();
+    if ((orientation >= 5 ? height : stored) <= width) continue;
+    const image = sharp(path).rotate().resize({ width, withoutEnlargement: true });
+    await writeFile(path, await image.toFormat(format).toBuffer());
     count++;
   }
   console.log(`Resized ${count} images in dist/${folder} to at most ${width}px wide.`);

@@ -1,6 +1,3 @@
-import Image from "next/image";
-import byteBanner from "../../../public/icons/HeroImages/images/byte_banner.png";
-
 export default function Hero() {
   return (
     <>

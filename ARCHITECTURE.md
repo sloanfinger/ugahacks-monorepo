@@ -25,7 +25,7 @@ Folders under `firebase/` and `tools/` appear when their first code lands.
 
 ## CI
 
-- `.github/workflows/ci.yml` installs, lints and builds sites on Node 24. A pull request into `main` checks the sites it changes. A change to the root install, Hosting config or the workflow checks every site. Pushes to `main` and manual runs check every site. UGAHacks 12 is skipped, since it has its own workflow. A separate job always runs the root install.
+- `.github/workflows/ci.yml` installs, lints, builds and tests sites on Node 24. A pull request into `main` checks the sites it changes. A change to the root install, Hosting config or the workflow checks every site. Pushes to `main` and manual runs check every site. UGAHacks 12 is skipped, since it has its own workflow. A separate job always runs the root install.
 - Sites listed in its `KNOWN_BROKEN` already failed before CI existed. Their jobs run, but don't fail the workflow.
 
 ## Firebase

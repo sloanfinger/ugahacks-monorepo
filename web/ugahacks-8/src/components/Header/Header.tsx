@@ -1,7 +1,6 @@
 import Image from "../NextImage";
 import Link from "../NextLink";
 
-import { ppid } from "node:process";
 import { BsFacebook, BsGithub, BsInstagram, BsTwitter } from "react-icons/bs";
 
 const NavLink = (props: HeaderLinkProps) => {
