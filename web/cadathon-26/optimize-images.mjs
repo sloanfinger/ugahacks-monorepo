@@ -28,9 +28,9 @@ export default function optimizeImages() {
         const root = fileURLToPath(dir);
         const urls = new Map();
         for (const file of await listFiles(root)) {
-          for (const match of (await readFile(file, "utf8")).matchAll(
-            IMAGE_URL,
-          )) {
+          // HTML attributes escape & as &amp;, which no file name has.
+          const text = (await readFile(file, "utf8")).replaceAll("&amp;", "&");
+          for (const match of text.matchAll(IMAGE_URL)) {
             urls.set(decodeURI(match[0]), {
               width: Number(match[1]),
               quality: Number(match[2]),

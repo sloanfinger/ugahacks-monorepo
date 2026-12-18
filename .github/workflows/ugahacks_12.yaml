@@ -6,6 +6,10 @@ on:
   pull_request:
     paths:
       - "web/ugahacks-12/**"
+      - "package.json"
+      - "yarn.lock"
+      - ".yarnrc.yml"
+      - ".yarn/releases/**"
       - ".github/workflows/ugahacks_12.yaml"
   workflow_dispatch:
 

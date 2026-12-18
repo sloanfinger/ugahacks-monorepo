@@ -5,6 +5,10 @@ import type { CSSProperties, ImgHTMLAttributes } from "react";
  * at /_img/ files that optimize-images.mjs writes after the build, with the
  * widths, quality, and WebP format the Next image optimizer served. The dev
  * server has no /_img/ files, so it uses the original file.
+ *
+ * optimize-images.mjs only sees URLs in the prerendered HTML. An Image that
+ * first renders in the browser, such as one inside a closed menu or tab,
+ * would point at /_img/ files that don't exist, so pass it `unoptimized`.
  */
 
 type StaticImage = { src: string; width: number; height: number };
@@ -22,6 +26,8 @@ type Props = Omit<
   quality?: number;
   /** Accepted for compatibility. The blur preview is not drawn. */
   placeholder?: "blur" | "empty";
+  /** Serve the original file, as next/image does. */
+  unoptimized?: boolean;
 };
 
 // Next's default deviceSizes and imageSizes.
@@ -80,6 +86,7 @@ export function getImageProps({
   placeholder,
   style,
   loading,
+  unoptimized = false,
   ...rest
 }: Props) {
   void placeholder;
@@ -92,7 +99,9 @@ export function getImageProps({
 
   let srcSet: string | undefined;
   let url = src;
-  if (!import.meta.env.DEV && /\.(png|jpe?g|webp)$/i.test(src)) {
+  // Only files from public/ have a copy in dist to resize.
+  const local = src.startsWith("/") && !src.startsWith("//");
+  if (!import.meta.env.DEV && !unoptimized && local && /\.(png|jpe?g|webp)$/i.test(src)) {
     const { widths, kind } = getWidths(width, sizes);
     srcSet = widths
       .map(
