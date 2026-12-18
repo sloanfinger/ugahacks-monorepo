@@ -29,14 +29,18 @@ test("an unknown page says so", async () => {
   screen.getByRole("heading", { name: "Page not found" });
 });
 
-test("Escape closes the header menu and returns focus to its button", async () => {
+test("Tab goes from the open menu's button through its links, and Escape returns", async () => {
   const { user } = await open("/design");
   const button = screen.getByRole("button", { name: "Menu" });
   expect(button.getAttribute("aria-expanded")).toBe("false");
-  await user.click(button);
-  expect(button.getAttribute("aria-expanded")).toBe("true");
-  await user.tab({ shift: true });
-  expect(document.activeElement).not.toBe(button);
+  button.focus();
+  await user.keyboard("{Enter}");
+  const menu = screen.getByRole("navigation", { name: "Main" });
+  for (const link of within(menu).getAllByRole("link")) {
+    await user.tab();
+    expect(document.activeElement).toBe(link);
+    expect(button.getAttribute("aria-expanded")).toBe("true");
+  }
   await user.keyboard("{Escape}");
   expect(button.getAttribute("aria-expanded")).toBe("false");
   expect(document.activeElement).toBe(button);
@@ -46,8 +50,11 @@ test("leaving the header closes its menu", async () => {
   const { user } = await open("/design");
   const button = screen.getByRole("button", { name: "Menu" });
   await user.click(button);
-  await user.tab();
-  expect(button.getAttribute("aria-expanded")).toBe("false");
+  expect(button.getAttribute("aria-expanded")).toBe("true");
+  screen.getByRole("textbox", { name: "Event name" }).focus();
+  await waitFor(() =>
+    expect(button.getAttribute("aria-expanded")).toBe("false"),
+  );
 });
 
 test("the drawer traps focus, and Escape returns to its button", async () => {
@@ -62,6 +69,19 @@ test("the drawer traps focus, and Escape returns to its button", async () => {
   await user.keyboard("{Escape}");
   await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
   expect(document.activeElement).toBe(trigger);
+});
+
+test("the drawer gives way to the sidebar when the window grows", async () => {
+  const { user } = await open("/design/mybyte/el");
+  await user.click(screen.getByRole("button", { name: "MyByte navigation" }));
+  await screen.findByRole("dialog");
+  const query = Object.assign(window.matchMedia(""), { matches: true });
+  query.dispatchEvent(new Event("change"));
+  await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+  const sidebar = screen.getByRole("navigation", { name: "MyByte" });
+  expect(document.activeElement).toBe(
+    within(sidebar).getByRole("link", { name: "EL progress" }),
+  );
 });
 
 test("a drawer link changes the page, closes the drawer and marks the page", async () => {
@@ -95,11 +115,16 @@ test.each([
   },
 );
 
-test("pressing the active view again keeps it on", async () => {
+test("the view switch changes with a click or an arrow key", async () => {
   const { user } = await open("/design");
   const all = screen.getByRole("radio", { name: "All clubs" });
   await user.click(all);
   expect(all.getAttribute("aria-checked")).toBe("true");
   await user.click(screen.getByRole("radio", { name: "Needs action" }));
   expect(all.getAttribute("aria-checked")).toBe("false");
+  // Radix moves focus just after the key goes down, so hold it as a person would.
+  await user.keyboard("{ArrowLeft>}");
+  await waitFor(() => expect(all.getAttribute("aria-checked")).toBe("true"));
+  await user.keyboard("{/ArrowLeft}");
+  expect(document.activeElement).toBe(all);
 });

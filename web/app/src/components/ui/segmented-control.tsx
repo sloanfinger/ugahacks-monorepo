@@ -1,4 +1,4 @@
-import { ToggleGroup } from "radix-ui";
+import { RadioGroup } from "radix-ui";
 import { cn } from "~/lib/cn";
 
 /** A choice between two to five views of the same content. One is always on. */
@@ -16,14 +16,11 @@ function SegmentedControl<Value extends string>({
   className?: string;
 }) {
   return (
-    <ToggleGroup.Root
-      type="single"
+    <RadioGroup.Root
       data-slot="segmented-control"
       aria-label={label}
       value={value}
       onValueChange={(next) => {
-        // Radix sends "" when the active item is pressed again. Nothing
-        // matches it, so the choice stays.
         const option = options.find((item) => item.value === next);
         if (option) onValueChange(option.value);
       }}
@@ -33,15 +30,16 @@ function SegmentedControl<Value extends string>({
       )}
     >
       {options.map((option) => (
-        <ToggleGroup.Item
+        <RadioGroup.Item
           key={option.value}
           value={option.value}
-          className="min-h-9.5 rounded-sm px-3.5 py-1.5 text-sm font-medium hover:data-[state=off]:bg-card data-[state=on]:bg-primary data-[state=on]:text-primary-foreground"
+          // The underline marks the choice for people who can't tell the red from the gray.
+          className="min-h-9.5 rounded-sm px-3.5 py-1.5 text-sm font-medium decoration-2 underline-offset-4 data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:underline hover:data-[state=unchecked]:bg-card"
         >
           {option.label}
-        </ToggleGroup.Item>
+        </RadioGroup.Item>
       ))}
-    </ToggleGroup.Root>
+    </RadioGroup.Root>
   );
 }
 

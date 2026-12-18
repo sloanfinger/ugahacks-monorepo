@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { LogOutIcon, PanelLeftIcon, XIcon } from "lucide-react";
-import { useId, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Button } from "~/components/ui/button";
 import {
   NativeSelect,
@@ -91,6 +91,9 @@ function Sidebar({ personal, workspace, onSignOut }: MyByteNavigation) {
 
 const title = "font-heading text-2xl font-extrabold tracking-[-0.045em]";
 
+// The same width as --breakpoint-lg in app.css.
+const sidebarShows = "(min-width: 66.3125rem)";
+
 /** A sidebar beside the page at lg, and a drawer below it. Goes under SiteHeader. */
 export function MyByteLayout({
   navigation,
@@ -100,9 +103,17 @@ export function MyByteLayout({
   children: ReactNode;
 }) {
   const [open, setOpen] = useState(false);
+  const sidebar = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const query = window.matchMedia(sidebarShows);
+    const close = () => setOpen(false);
+    query.addEventListener("change", close);
+    return () => query.removeEventListener("change", close);
+  }, [open]);
   return (
     <div className="mx-auto max-w-405 lg:grid lg:min-h-[calc(100dvh-91px)] lg:grid-cols-[15.5rem_minmax(0,1fr)]">
-      <aside className="hidden border-r bg-sidebar lg:block">
+      <aside ref={sidebar} className="hidden border-r bg-sidebar lg:block">
         <div className="sticky top-0 max-h-dvh overflow-y-auto px-4 py-7">
           <p className={`${title} mx-3 mb-4`}>MyByte</p>
           <Sidebar {...navigation} />
@@ -119,6 +130,14 @@ export function MyByteLayout({
           <SheetContent
             aria-describedby={undefined}
             className="px-4 pt-3.5 pb-7"
+            onCloseAutoFocus={(event) => {
+              if (!window.matchMedia(sidebarShows).matches) return;
+              // The button that opened the drawer is hidden now.
+              event.preventDefault();
+              sidebar.current
+                ?.querySelector<HTMLAnchorElement>("a[aria-current=page]")
+                ?.focus();
+            }}
             onClick={(event) => {
               // A link in the drawer changes the page, so the drawer closes.
               if (event.target instanceof Element && event.target.closest("a"))

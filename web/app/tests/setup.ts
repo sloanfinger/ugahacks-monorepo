@@ -5,4 +5,18 @@ import { afterEach, vi } from "vitest";
 window.scrollTo = vi.fn();
 Element.prototype.scrollIntoView = vi.fn();
 
-afterEach(cleanup);
+// jsdom has no matchMedia. Every query starts unmatched and shares this object,
+// so a test can change it.
+const query = Object.assign(new EventTarget(), {
+  matches: false,
+  media: "",
+  onchange: null,
+  addListener() {},
+  removeListener() {},
+});
+window.matchMedia = () => query;
+
+afterEach(() => {
+  cleanup();
+  query.matches = false;
+});

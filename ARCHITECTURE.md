@@ -30,7 +30,7 @@ Folders under `firebase/` and `tools/` appear when their first code lands.
 
 ## Firebase
 
-- Every site is a static build on Firebase Hosting, each as one Hosting target in `firebase.json` named after its folder. The Astro sites build to `web/<site>/dist`. `web/app` has no target yet, so CI checks it but doesn't deploy it.
+- Every site is a static build for Firebase Hosting. A site deploys once `firebase.json` has a Hosting target named after its folder. The Astro sites build to `web/<site>/dist`. `web/app` has no target yet, so CI checks it but doesn't deploy it.
 - Sign-in uses Firebase Auth. MyByte data moves from Firestore to PostgreSQL through SQL Connect.
 - `yarn emulators` starts the Auth and Hosting emulators under the `demo-ugahacks` project ID, which needs no real Firebase project. It needs Node 22 or later. Build a site first, so Hosting has files to serve.
 - CI deploys each checked site that has a Hosting target, with `--only hosting:<target>`, so a site deploy never touches rules or data. A pull request gets a 7-day preview channel `pr-<number>`. A run on `main` deploys the live channel, but only while its commit is still the tip of `main`.

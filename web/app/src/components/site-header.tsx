@@ -42,6 +42,19 @@ export function SiteHeader({
         <Link to="/" className="mr-auto rounded-sm">
           <Logo />
         </Link>
+        {/* Last in the bar, but before the links here, so Tab moves into the open menu. */}
+        <Button
+          ref={menuButton}
+          variant="ghost"
+          size="icon"
+          className="order-last md:hidden [&_svg]:size-5.25"
+          aria-label="Menu"
+          aria-controls="site-menu"
+          aria-expanded={open}
+          onClick={() => setOpen(!open)}
+        >
+          {open ? <XIcon /> : <MenuIcon />}
+        </Button>
         <nav
           id="site-menu"
           aria-label="Main"
@@ -66,18 +79,6 @@ export function SiteHeader({
           ))}
         </nav>
         {action}
-        <Button
-          ref={menuButton}
-          variant="ghost"
-          size="icon"
-          className="md:hidden [&_svg]:size-5.25"
-          aria-label="Menu"
-          aria-controls="site-menu"
-          aria-expanded={open}
-          onClick={() => setOpen(!open)}
-        >
-          {open ? <XIcon /> : <MenuIcon />}
-        </Button>
       </div>
     </header>
   );
