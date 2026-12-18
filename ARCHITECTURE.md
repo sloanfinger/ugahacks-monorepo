@@ -26,7 +26,7 @@ Folders under `firebase/` and `tools/` appear when their first code lands.
 
 ## CI
 
-- `.github/workflows/ci.yml` installs, lints and builds each changed site on Node 24, for pull requests into `main` and pushes to `main`. A change to the root install or to the workflow checks every site except UGAHacks 12, which has its own workflow. A separate job always runs the root install.
+- `.github/workflows/ci.yml` installs, lints and builds sites on Node 24. A pull request into `main` checks the sites it changes. A change to the root install, Hosting config or the workflow checks every site. Pushes to `main` and manual runs check every site. UGAHacks 12 is skipped, since it has its own workflow. A separate job always runs the root install.
 - Sites listed in its `KNOWN_BROKEN` already failed before CI existed. Their jobs run, but don't fail the workflow.
 
 ## Firebase
@@ -34,7 +34,9 @@ Folders under `firebase/` and `tools/` appear when their first code lands.
 - Sites move to Firebase Hosting as they get static builds, each as one Hosting target in `firebase.json`. `ugahacks-org` is the only target so far. The other sites still deploy to Cloud Run through `.github/workflows`.
 - Sign-in uses Firebase Auth. MyByte data moves from Firestore to PostgreSQL through SQL Connect.
 - `yarn emulators` starts the Auth and Hosting emulators under the `demo-ugahacks` project ID, which needs no real Firebase project. It needs Node 22 or later. Build a site first, so Hosting has files to serve.
-- Hosting deploys will run `firebase deploy --only hosting:<target>`, so a site deploy never touches rules or data. No deploy workflow exists yet.
+- CI deploys each checked site that has a Hosting target, with `--only hosting:<target>`, so a site deploy never touches rules or data. A pull request gets a 7-day preview channel `pr-<number>`. A run on `main` deploys the live channel, but only while its commit is still the tip of `main`.
+- A separate `deploy` job deploys the build that the site job saved. Only the deploy job can sign in to Google Cloud, and it never installs or runs site code.
+- Deploys go to the project in the repo variable `FIREBASE_PROJECT`, now the test project `ugahacks-test`. GitHub signs in through Workload Identity Federation, limited to this repo's ID, so no key is stored.
 
 ## History
 
