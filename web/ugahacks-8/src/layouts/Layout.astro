@@ -1,0 +1,30 @@
+---
+import "@fontsource/poppins/400.css";
+import "@fontsource/poppins/600.css";
+import "@fontsource/poppins/700.css";
+import "@fontsource/poppins/900.css";
+import "../styles/bootstrap.css";
+import "../styles/globals.css";
+import "../styles/Splash.css";
+import "../styles/FAQ.css";
+import "../styles/Schedule.css";
+import "../styles/Sponsors.css";
+import "../styles/Tracks.css";
+import "../styles/Footer.css";
+import { SITE_ORIGIN } from "../lib/site";
+const canonical = new URL(Astro.url.pathname.replace(/(.)\/$/, "$1"), SITE_ORIGIN).href;
+---
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta name="viewport" content="width=device-width" />
+    <meta charset="utf-8" />
+    <title>UGAHacks 8</title>
+    <meta name="description" content="UGAHacks 8 Event Site - Create your own adventure! February 3 - 5, 2023" />
+    <link rel="icon" href="/icons/byteGoggleDown.png" />
+    <link rel="canonical" href={canonical} />
+  </head>
+  <body>
+    <div id="__next"><slot /></div>
+  </body>
+</html>
