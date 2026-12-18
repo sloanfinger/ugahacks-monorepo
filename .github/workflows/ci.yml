@@ -1,0 +1,226 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  # Builds every site. On main, it also deploys every site with a Hosting target.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Runs on main build and deploy every site, so the newest run can replace
+# older ones without leaving a change undeployed.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Sites that already failed to build before CI existed. Their jobs still run
+  # and show as failed, but they don't fail the workflow. Remove a site from
+  # this list when its static build lands.
+  KNOWN_BROKEN: makeathon-2 makeathon-8 myugahacks ugahacks-6 ugahacks-7 ugahacks-8
+
+jobs:
+  changes:
+    name: Find changed sites
+    runs-on: ubuntu-latest
+    outputs:
+      sites: ${{ steps.sites.outputs.sites }}
+      deploys: ${{ steps.sites.outputs.deploys }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: sites
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          PROJECT: ${{ vars.FIREBASE_PROJECT }}
+          FORK: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository }}
+        run: |
+          set -euo pipefail
+          all=false
+          declare -A touched=()
+          if [ "$EVENT" != pull_request ]; then
+            all=true
+          else
+            # -z turns off path quoting. --no-renames lists both sides of a move.
+            changed=$(mktemp)
+            git diff -z --name-only --no-renames "$BASE...HEAD" > "$changed"
+            # A change to the root install, Hosting config or this workflow
+            # checks every site.
+            while IFS= read -r -d '' path; do
+              case "$path" in
+                package.json | yarn.lock | .yarnrc.yml | .yarn/releases/* | \
+                firebase.json | .firebaserc | .github/workflows/ci.yml)
+                  all=true ;;
+                web/*/*)
+                  rest=${path#web/}
+                  touched["${rest%%/*}"]=1 ;;
+              esac
+            done < "$changed"
+          fi
+
+          sites=()
+          for dir in web/*/; do
+            site=$(basename "$dir")
+            [ -f "$dir/package.json" ] || continue
+            # UGAHacks 12 has its own workflow, ugahacks_12.yaml.
+            [ "$site" = ugahacks-12 ] && continue
+            if [ "$all" = true ] || [ -n "${touched[$site]:-}" ]; then
+              sites+=("$site")
+            fi
+          done
+
+          # A site deploys when it has a Hosting target, the repo has a Firebase
+          # project set, and the pull request doesn't come from a fork.
+          deploy=false
+          if [ -n "$PROJECT" ] && [ "$FORK" != true ]; then
+            deploy=true
+          fi
+
+          json=$(jq -cn --arg broken "$KNOWN_BROKEN" --arg deploy "$deploy" --slurpfile fb firebase.json '
+            ($broken | split(" ")) as $b
+            | [$ARGS.positional[] | . as $s | {
+                name: $s,
+                allow_failure: ($b | any(. == $s)),
+                public: (if $deploy == "true"
+                  then $fb[0].hosting | map(select(.target == $s)) | first | .public?
+                  else null end)
+              }]
+          ' --args "${sites[@]}")
+          deploys=$(jq -c 'map(select(.public != null))' <<<"$json")
+          echo "sites=$json" >> "$GITHUB_OUTPUT"
+          echo "deploys=$deploys" >> "$GITHUB_OUTPUT"
+          echo "Sites to check: $json"
+          echo "Sites to deploy: $deploys"
+
+  # The site jobs for known-broken sites can't fail the workflow, so the root
+  # install is checked here as well. This also catches a removed site whose
+  # lockfile entries were left behind.
+  install:
+    name: Root install
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: yarn install --immutable
+
+  # Builds run the site's dependencies, so this job gets no Google credentials.
+  site:
+    name: ${{ matrix.site.name }}
+    needs: changes
+    if: needs.changes.outputs.sites != '[]'
+    runs-on: ubuntu-latest
+    continue-on-error: ${{ matrix.site.allow_failure }}
+    strategy:
+      fail-fast: false
+      matrix:
+        site: ${{ fromJson(needs.changes.outputs.sites) }}
+    defaults:
+      run:
+        working-directory: web/${{ matrix.site.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      # Runs at the root for root workspaces, or in the folder for the sites
+      # that are their own Yarn projects. The committed Yarn release is used.
+      - name: Install
+        run: yarn install --immutable
+      - name: Lint
+        run: |
+          if node -e 'process.exit(require("./package.json").scripts?.lint ? 0 : 1)'; then
+            yarn run lint
+          else
+            echo "No lint script."
+          fi
+      - name: Build
+        run: yarn run build
+      - name: Save build for deploy
+        if: matrix.site.public
+        uses: actions/upload-artifact@v4
+        with:
+          name: hosting-${{ matrix.site.name }}
+          path: ${{ matrix.site.public }}
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 1
+
+  # Deploys the saved build without installing or running the site's code.
+  deploy:
+    name: Deploy ${{ matrix.site.name }}
+    needs: [changes, site]
+    if: ${{ !cancelled() && needs.changes.outputs.deploys != '[]' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    strategy:
+      fail-fast: false
+      matrix:
+        site: ${{ fromJson(needs.changes.outputs.deploys) }}
+    env:
+      SITE: ${{ matrix.site.name }}
+      PROJECT: ${{ vars.FIREBASE_PROJECT }}
+    steps:
+      - uses: actions/checkout@v4
+      # A re-run of an older run would put old files live. Only the run for
+      # the current tip of main deploys the live channel.
+      - name: Check that this commit is the tip of main
+        id: tip
+        if: github.event_name != 'pull_request'
+        run: |
+          tip=$(git ls-remote origin refs/heads/main | cut -f1)
+          if [ "$GITHUB_REF" != refs/heads/main ]; then
+            echo "Not on main. Nothing to deploy."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          elif [ "$tip" != "$GITHUB_SHA" ]; then
+            echo "main is now at $tip. The run for that commit deploys it."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/download-artifact@v4
+        if: steps.tip.outputs.skip != 'true'
+        with:
+          name: hosting-${{ matrix.site.name }}
+          path: ${{ matrix.site.public }}
+      - uses: actions/setup-node@v4
+        if: steps.tip.outputs.skip != 'true'
+        with:
+          node-version: 24
+      - name: Find the Firebase CLI version
+        id: cli
+        if: steps.tip.outputs.skip != 'true'
+        run: node -p '"firebase=firebase-tools@" + require("./package.json").devDependencies["firebase-tools"]' >> "$GITHUB_OUTPUT"
+      - name: Sign in to Google Cloud
+        if: steps.tip.outputs.skip != 'true'
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SERVICE_ACCOUNT }}
+      - name: Deploy preview channel
+        if: github.event_name == 'pull_request'
+        env:
+          FIREBASE: ${{ steps.cli.outputs.firebase }}
+          CHANNEL: pr-${{ github.event.pull_request.number }}
+        run: |
+          if ! npx --yes "$FIREBASE" hosting:channel:deploy "$CHANNEL" --only "$SITE" \
+            --project "$PROJECT" --expires 7d --no-authorized-domains --json > "$RUNNER_TEMP/deploy.json"; then
+            cat "$RUNNER_TEMP/deploy.json"
+            exit 1
+          fi
+          url=$(jq -r --arg s "$SITE" '.result[$s].url' "$RUNNER_TEMP/deploy.json")
+          echo "Preview of $SITE: $url" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Deploy live channel
+        if: github.event_name != 'pull_request' && steps.tip.outputs.skip != 'true'
+        env:
+          FIREBASE: ${{ steps.cli.outputs.firebase }}
+        run: |
+          npx --yes "$FIREBASE" deploy --only "hosting:$SITE" --project "$PROJECT" \
+            --non-interactive --message "$GITHUB_SHA"
