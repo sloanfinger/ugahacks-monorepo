@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "~/components/Image";
 import {
   SPONSOR_CHALLENGES,
   SPONSOR_PLACEHOLDER_SLOTS,

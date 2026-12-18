@@ -1,7 +1,5 @@
-"use client";
-
 import type confetti from "canvas-confetti";
-import Image from "next/image";
+import Image from "~/components/Image";
 import {
   PropsWithChildren,
   useCallback,
@@ -224,7 +222,7 @@ function carScreenFraction(progress: number, startFraction: number) {
  * responsive layout. A car sprite glides along the path as the user scrolls,
  * pinned near CAR_SCREEN_Y on descents and easing across horizontal runs.
  *
- * Children may be server components; only the overlay itself is client-side.
+ * Children hydrate in the same island; only the overlay itself is client-only.
  * The overlay is pointer-events-none and rendered after first measurement, so
  * SSR output is unaffected.
  */

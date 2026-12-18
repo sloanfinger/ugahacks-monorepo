@@ -1,5 +1,3 @@
-"use client";
-
 import { useRef, useState, useSyncExternalStore } from "react";
 import { RiArrowLeftSLine, RiArrowRightSLine } from "react-icons/ri";
 import Checkers from "./Checkers";

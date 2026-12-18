@@ -15,7 +15,9 @@
         "ugahacks-8": ["ugahacks-8"],
         "makeathon-2": ["makeathon-2"],
         "makeathon-3": ["makeathon-3"],
-        "makeathon-8": ["makeathon-8"]
+        "makeathon-8": ["makeathon-8"],
+        "ugahacks-12": ["ugahacks-12"],
+        "cadathon-26": ["cadathon-26"]
       }
     },
     "ugahacks-test": {

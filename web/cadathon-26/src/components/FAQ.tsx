@@ -1,7 +1,5 @@
-"use client";
-
 import * as Accordion from "@radix-ui/react-accordion";
-import Image from "next/image";
+import Image from "~/components/Image";
 import { ReactNode, useState } from "react";
 import { RiArrowDownSLine } from "react-icons/ri";
 import pitStop from "~/assets/pit-stop.svg";

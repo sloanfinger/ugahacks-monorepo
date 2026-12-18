@@ -1,0 +1,86 @@
+---
+import "@fontsource-variable/orbitron";
+import "@fontsource/barlow-condensed/400.css";
+import "@fontsource/barlow-condensed/600.css";
+import "@fontsource/barlow-condensed/700.css";
+import "@fontsource-variable/zalando-sans-expanded";
+import "@fontsource-variable/inter";
+import "../styles/globals.css";
+import PageBackdrop from "~/components/PageBackdrop";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "~/lib/site";
+
+interface Props {
+  // The 404 page keeps the layout, like the Next not-found page did.
+  notFound?: boolean;
+}
+const { notFound = false } = Astro.props;
+const title = `${SITE_NAME} | Drive Design Forward`;
+const keywords = [
+  "UGAHacks",
+  "CADathon",
+  "hackathon",
+  "CAD",
+  "design competition",
+  "University of Georgia",
+  "Athens GA",
+  "engineering",
+];
+const ogImage = new URL("/opengraph-image.jpg", SITE_URL).href;
+---
+
+<!doctype html>
+<html lang="en" class="h-full bg-black antialiased">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {notFound && <meta name="robots" content="noindex" />}
+    <title>{notFound ? "404: This page could not be found." : title}</title>
+    <meta name="description" content={SITE_DESCRIPTION} />
+    <meta name="application-name" content={SITE_NAME} />
+    <link rel="author" href="https://ugahacks.com" />
+    <meta name="author" content="UGAHacks" />
+    <meta name="keywords" content={keywords.join(",")} />
+    <meta name="creator" content="UGAHacks" />
+    {
+      !notFound && (
+        <>
+          <meta name="robots" content="index, follow" />
+          <meta
+            name="googlebot"
+            content="index, follow, max-image-preview:large"
+          />
+          <link rel="canonical" href={SITE_URL} />
+        </>
+      )
+    }
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={SITE_DESCRIPTION} />
+    <meta property="og:url" content={SITE_URL} />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={SITE_DESCRIPTION} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:type" content="image/jpeg" />
+    <meta name="twitter:image:width" content="1200" />
+    <meta name="twitter:image:height" content="630" />
+    <link rel="icon" href="/icon.png" sizes="512x512" type="image/png" />
+    <link
+      rel="apple-touch-icon"
+      href="/apple-icon.png"
+      sizes="180x180"
+      type="image/png"
+    />
+    <slot name="head" />
+  </head>
+  <body class="mx-auto flex min-h-full max-w-360 flex-col">
+    <PageBackdrop />
+    <slot />
+  </body>
+</html>

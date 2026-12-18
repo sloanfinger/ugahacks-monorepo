@@ -68,8 +68,6 @@ jobs:
           for dir in web/*/; do
             site=$(basename "$dir")
             [ -f "$dir/package.json" ] || continue
-            # UGAHacks 12 has its own workflow, ugahacks_12.yaml.
-            [ "$site" = ugahacks-12 ] && continue
             if [ "$all" = true ] || [ -n "${touched[$site]:-}" ]; then
               sites+=("$site")
             fi
@@ -130,8 +128,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      # Runs at the root for root workspaces, or in the folder for the sites
-      # that are their own Yarn projects. The committed Yarn release is used.
+      # Every site is a root workspace, so this is the root install, with the
+      # committed Yarn release.
       - name: Install
         run: yarn install --immutable
       - name: Lint

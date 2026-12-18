@@ -1,4 +1,4 @@
-import { getImageProps } from "next/image";
+import { getImageProps } from "~/components/Image";
 import type { CSSProperties } from "react";
 import bg from "~/assets/bg.webp";
 
@@ -9,7 +9,7 @@ import bg from "~/assets/bg.webp";
  * optimizer by hand: getImageProps yields the exact srcSet <Image> would
  * have rendered, remapped below into a CSS image-set(). Quality sits well
  * under the default 75 because the photo is always behind a dark scrim and
- * the grain texture; 50 must stay listed in next.config's images.qualities.
+ * the grain texture. optimize-images.mjs writes each quality the page uses.
  */
 const {
   props: { srcSet },

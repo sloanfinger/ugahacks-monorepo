@@ -1,5 +1,3 @@
-"use client";
-
 import { useState } from "react";
 import { RiImageLine } from "react-icons/ri";
 
@@ -17,7 +15,7 @@ import { RiImageLine } from "react-icons/ri";
  * against Figma before a real photo drops in.
  *
  * Only the play/embed toggle needs interactivity, so this is the one
- * client boundary; <About /> itself stays a server component.
+ * island; <About /> itself stays static HTML.
  */
 export default function AboutMedia({ videoUrl }: { videoUrl: string | null }) {
   const [isPlaying, setIsPlaying] = useState(false);

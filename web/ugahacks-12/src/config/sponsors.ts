@@ -1,4 +1,4 @@
-import type { StaticImageData } from "next/image";
+import type { ImageMetadata } from "astro";
 import cox from "~/assets/sponsors/cox.png";
 import jackrabbit from "~/assets/sponsors/jackrabbit.png";
 import ncrVoyix from "~/assets/sponsors/ncr-voyix.png";
@@ -7,7 +7,7 @@ import tractian from "~/assets/sponsors/tractian.png";
 
 export type Sponsor = {
   name: string;
-  logo?: StaticImageData;
+  logo?: ImageMetadata;
   url?: string;
   /** Kept out of the grid until the sponsorship team confirms the deal. */
   hidden?: boolean;

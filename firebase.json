@@ -135,6 +135,20 @@
           ]
         }
       ]
+    },
+    {
+      "target": "ugahacks-12",
+      "public": "web/ugahacks-12/dist",
+      "cleanUrls": true,
+      "trailingSlash": false,
+      "ignore": ["firebase.json", "**/.*"]
+    },
+    {
+      "target": "cadathon-26",
+      "public": "web/cadathon-26/dist",
+      "cleanUrls": true,
+      "trailingSlash": false,
+      "ignore": ["firebase.json", "**/.*"]
     }
   ],
   "emulators": {

@@ -1,6 +1,4 @@
-"use client";
-
-import Image from "next/image";
+import Image from "~/components/Image";
 import byteLogo from "~/assets/recap-video/byte-logo.png";
 import cardboardTexture from "~/assets/recap-video/cardboard-texture.svg";
 import { RECAP_YT_VIDEO_ID } from "~/config/site";

@@ -2,34 +2,43 @@
   "name": "ugahacks-12",
   "version": "0.1.0",
   "private": true,
-  "packageManager": "yarn@4.18.0",
+  "type": "module",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "lint": "eslint .",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "test": "node --test tests/static-output.test.mjs"
   },
   "dependencies": {
-    "@radix-ui/react-accordion": "catalog:",
-    "next": "catalog:",
-    "react": "catalog:",
-    "react-dom": "catalog:",
-    "react-icons": "catalog:"
+    "@astrojs/react": "7.1.1",
+    "@fontsource/courier-prime": "5.3.1",
+    "@fontsource/oswald": "5.3.1",
+    "@radix-ui/react-accordion": "1.2.20",
+    "astro": "7.4.2",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "react-icons": "5.7.0"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "catalog:",
-    "@types/node": "catalog:",
-    "@types/react": "catalog:",
-    "@types/react-dom": "catalog:",
-    "babel-plugin-react-compiler": "catalog:",
-    "eslint": "catalog:",
-    "eslint-config-next": "catalog:",
-    "prettier": "catalog:",
-    "prettier-plugin-tailwindcss": "catalog:",
-    "tailwindcss": "catalog:",
-    "tailwindcss-palette-generator": "catalog:",
-    "typescript": "catalog:"
+    "@tailwindcss/vite": "4.3.3",
+    "@types/node": "20.19.43",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.4",
+    "eslint": "9.39.5",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "oxc-transform-react": "0.156.0",
+    "prettier": "3.9.6",
+    "prettier-plugin-tailwindcss": "0.8.1",
+    "sharp": "0.35.6",
+    "tailwindcss": "4.3.3",
+    "tailwindcss-palette-generator": "2.4.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.72.0"
+  },
+  "installConfig": {
+    "hoistingLimits": "workspaces"
   }
 }
