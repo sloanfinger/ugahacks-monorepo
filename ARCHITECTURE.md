@@ -24,6 +24,11 @@ Folders under `firebase/` and `tools/` appear when their first code lands.
 - Dependency build scripts are off in the root workspaces, which is Yarn 4.18's default.
 - The Next 11 sites build only on Node 16. They move to Astro instead of being upgraded.
 
+## CI
+
+- `.github/workflows/ci.yml` installs, lints and builds each changed site on Node 24, for pull requests into `main` and pushes to `main`. A change to the root install or to the workflow checks every site except UGAHacks 12, which has its own workflow. A separate job always runs the root install.
+- Sites listed in its `KNOWN_BROKEN` already failed before CI existed. Their jobs run, but don't fail the workflow.
+
 ## Firebase
 
 - Sites move to Firebase Hosting as they get static builds, each as one Hosting target in `firebase.json`. `ugahacks-org` is the only target so far. The other sites still deploy to Cloud Run through `.github/workflows`.
