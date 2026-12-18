@@ -41,7 +41,7 @@
       ],
       "headers": [
         {
-          "source": "/api/**",
+          "source": "/api/hello",
           "headers": [
             { "key": "Content-Type", "value": "application/json; charset=utf-8" }
           ]
@@ -60,7 +60,7 @@
       ],
       "headers": [
         {
-          "source": "/api/**",
+          "regex": "^/api/(andrei|brandin|bryan|calla|genki|hello|jeffery|mathew|neal|pranay)$",
           "headers": [
             { "key": "Content-Type", "value": "application/json; charset=utf-8" }
           ]
@@ -81,7 +81,7 @@
       ],
       "headers": [
         {
-          "source": "/api/**",
+          "source": "/api/hello",
           "headers": [
             { "key": "Content-Type", "value": "application/json; charset=utf-8" }
           ]
