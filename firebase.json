@@ -96,7 +96,7 @@
       "ignore": ["firebase.json", "**/.*"],
       "headers": [
         {
-          "source": "/api/**",
+          "regex": "^/api/(alex|byte|dhruv|hannah|justin|kasra|max|nikita|shawn|vansh)$",
           "headers": [
             { "key": "Content-Type", "value": "text/plain;charset=UTF-8" }
           ]
@@ -129,7 +129,7 @@
       ],
       "headers": [
         {
-          "source": "/api/**",
+          "source": "/api/hello",
           "headers": [
             { "key": "Content-Type", "value": "application/json; charset=utf-8" }
           ]
