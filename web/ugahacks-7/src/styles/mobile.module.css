@@ -62,6 +62,7 @@
   border-style: solid;
   padding: 4%;
   font-size: 1.6em;
+  border-width: .25em;
 } 
 .borderlink {
   border: #E83151;
