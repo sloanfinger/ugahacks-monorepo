@@ -1,3 +1,6 @@
+import { KIntro } from "./k";
+import { LIntro } from "./l";
+import { MIntro } from "./m";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -106,6 +109,21 @@ function About() {
     </section>
   );
 }
+function Intro() {
+  const { theme } = useSite();
+  if (theme === "k") return <KIntro />;
+  if (theme === "l") return <LIntro />;
+  if (theme === "m") return <MIntro />;
+  return (
+    <>
+      <Hero />
+      <div className="wrap landing">
+        <About />
+      </div>
+    </>
+  );
+}
+
 export function Public() {
   const { page, theme } = useSite();
   return (
@@ -134,9 +152,8 @@ export function Public() {
         </div>
       ) : (
         <>
-          <Hero />
+          <Intro />
           <div className="wrap landing">
-            <About />
             <Archive />
           </div>
         </>

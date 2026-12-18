@@ -1,0 +1,318 @@
+.site.k {
+  --heading: Georgia, "Times New Roman", serif;
+  --weight: 700;
+  --radius: 2px;
+}
+.k .site-header {
+  border-bottom: 4px double var(--input);
+}
+.k .hero {
+  overflow: visible;
+  padding: 16px 0 30px;
+  border-bottom: 4px double var(--input);
+}
+.k .hero h1 {
+  text-align: center;
+  font-size: min(9.8vw, 126px);
+  letter-spacing: -0.045em;
+  margin: 30px 0 32px;
+  text-wrap: balance;
+}
+.k .hero em {
+  font-weight: 400;
+  font-style: italic;
+}
+.k-lead {
+  display: grid;
+  grid-template-columns: 1.9fr 1fr;
+  gap: clamp(24px, 3vw, 42px);
+  border-top: 1px solid var(--input);
+  padding-top: 30px;
+}
+.k-notice {
+  align-self: center;
+}
+.k-notice h2 {
+  font-size: clamp(34px, 3.6vw, 56px);
+  margin-bottom: 14px;
+}
+.k-notice .event-meta {
+  display: grid;
+  gap: 6px;
+  border-top: 1px solid var(--border);
+  padding-top: 18px;
+  margin: 18px 0;
+}
+.k .hero .actions a {
+  width: 100%;
+  font-size: 16px;
+}
+.k-print {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background:
+    radial-gradient(#1115 1px, transparent 1.1px) 0 0/5px 5px,
+    repeating-conic-gradient(
+      from -5deg at 50% 90%,
+      #fff1 0deg 10deg,
+      transparent 10deg 20deg
+    ),
+    #ba0c2f;
+}
+.k-lead .k-print {
+  min-height: min(27vw, 365px);
+}
+.k-print svg {
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  inset: auto 0 0;
+  margin: auto;
+}
+.art-k .k-print {
+  height: 100%;
+}
+.art-k .k-print svg {
+  width: 120%;
+  left: -10%;
+}
+.k #about {
+  background: none;
+  padding: 32px 0 44px;
+  border-bottom: 4px double var(--input);
+  grid-template-columns: repeat(3, 1fr);
+  align-items: start;
+  gap: 24px 0;
+}
+.k #about h2 {
+  grid-column: 1/-1;
+  font-size: clamp(32px, 3vw, 42px);
+}
+.k #about > :nth-child(2)::first-letter {
+  float: left;
+  font: bold 4.3em/0.84 var(--heading);
+  padding: 3px 6px 0 0;
+  margin-right: 4px;
+  color: white;
+}
+.k #about p {
+  font: 400 19px/1.45 var(--heading);
+  color: #eee;
+}
+.k #about > p {
+  padding-right: 28px;
+}
+.k #about > :nth-child(n + 3) {
+  border-left: 1px solid var(--border);
+  padding-left: 28px;
+}
+.k #about a {
+  margin-top: 12px;
+  border-bottom: 2px solid var(--primary);
+}
+.k .landing section {
+  padding-block: 44px;
+}
+.k .recap {
+  border: none;
+  background: none;
+  border-top: 3px solid var(--primary);
+}
+.k .event-copy {
+  padding: 18px 0;
+}
+.k .recap:only-child .event-copy {
+  padding-left: 24px;
+}
+.k .recap h3,
+.k .activity h3 {
+  font-family: var(--heading);
+}
+.k .page > h1 {
+  border-bottom: 4px double var(--input);
+  padding-bottom: 20px;
+}
+.k .panel:where(:not(.confirmation)) {
+  border: none;
+  padding: 0;
+}
+.k .panel:where(:not(.event-card, .confirmation)) {
+  background: none;
+}
+.k .dash .event-card {
+  padding: 26px;
+}
+.k .stats strong {
+  font-family: var(--heading);
+}
+.k .pass h2,
+.k .quick h2,
+.k .progress h2 {
+  font-size: clamp(26px, 2.1vw, 32px);
+}
+.k .pass {
+  justify-content: start;
+}
+.k .status {
+  border-radius: 0;
+}
+.k :is(.reminder, .notice, .conditions > p) {
+  background: var(--card);
+  border-left: 3px solid var(--primary);
+}
+@media (min-width: 1000px) {
+  .k .dash {
+    grid-template-columns: 1.2fr 1fr 1.1fr;
+    gap: 32px;
+  }
+  .k .dash .event-card {
+    display: block;
+  }
+  .k .event-card h2 {
+    font-size: 39px;
+  }
+  .k .event-card img {
+    position: absolute;
+    bottom: -12px;
+    right: 15px;
+  }
+  .k .pass {
+    grid-area: auto;
+  }
+  .k .quick {
+    padding-left: 28px;
+    border-left: 1px solid var(--border);
+  }
+  .k .progress {
+    display: grid;
+    grid-template-columns: 1fr 1.35fr;
+    column-gap: 32px;
+    align-items: start;
+  }
+  .k .progress > h1 {
+    grid-column: 1/-1;
+  }
+  .k .progress-layout {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .k .conditions {
+    border-top: 4px double var(--input);
+    padding-top: 24px;
+  }
+  .k .ledger {
+    margin-top: 0;
+    border-left: 1px solid var(--border);
+    padding-left: 32px;
+  }
+  .k .activity {
+    grid-template-columns: 1fr auto;
+    gap: 9px;
+  }
+  .k .activity h3 {
+    font-size: 23px;
+  }
+  .k .activity .hours {
+    display: flex;
+    gap: 16px;
+  }
+  .k .activity > div:nth-child(4) {
+    justify-self: end;
+  }
+}
+@media (max-width: 850px) {
+  .k-edition {
+    max-width: 600px;
+  }
+  .k .hero h1 {
+    font-size: min(14vw, 85px);
+    margin: 10px 0 20px;
+  }
+  .k-lead {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding-top: 20px;
+  }
+  .k-lead .k-print {
+    aspect-ratio: 1.9;
+  }
+  .k-notice .event-meta {
+    display: flex;
+    gap: 6px 12px;
+    padding-top: 12px;
+    margin: 12px 0 18px;
+  }
+  .k #about {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .k #about > :nth-child(n + 2),
+  .k .recap:only-child .event-copy {
+    border-left: none;
+    padding-inline: 0;
+  }
+  .k .hero .actions a {
+    max-width: none;
+  }
+}
+@media (min-width: 851px) and (max-width: 970px) {
+  .k .hero .actions a {
+    font-size: 14px;
+  }
+  .k-lead .k-print svg {
+    width: 112%;
+    left: -6%;
+  }
+}
+@media (min-width: 1000px) {
+  .k .narrow:has(> form) {
+    display: grid;
+    max-width: 1080px;
+    grid-template-columns: 4fr 6fr;
+    grid-template-rows: auto auto 1fr;
+    gap: 0 48px;
+    align-items: start;
+  }
+  .k .narrow:has(> form) h1 {
+    text-wrap: balance;
+    margin-top: 0;
+    font-size: clamp(48px, 5vw, 60px);
+  }
+  .k .narrow > form.panel {
+    grid-area: 1 / 2 / 4;
+    border-left: 1px solid var(--border);
+    padding-left: 48px;
+  }
+  .k .steps {
+    grid-template-columns: 1fr;
+  }
+  .k .steps li {
+    border-left: 4px solid var(--border);
+    padding-left: 16px;
+    border-bottom: none;
+    font: 24px/1.25 var(--heading);
+  }
+  .k .steps [aria-current] {
+    border-color: var(--primary);
+    font-weight: bold;
+  }
+  .k .event-card img {
+    width: min(31%, calc(100% - 235px));
+  }
+}
+@media (max-width: 790px) {
+  .k .pass,
+  .k .conditions {
+    padding-top: 24px;
+    border-top: 4px double var(--input);
+  }
+  .k .pass {
+    padding-bottom: 24px;
+    border-bottom: 4px double var(--input);
+  }
+  .k .activity h3 {
+    font-size: 20px;
+  }
+}

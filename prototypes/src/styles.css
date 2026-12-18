@@ -4,8 +4,9 @@
 @import "./student.css";
 @import "./landing.css";
 @import "./club.css";
-@import "./post.css";
-@import "./accents.css";
+@import "./k.css";
+@import "./l.css";
+@import "./m.css";
 @font-face {
   font-family: Geist;
   src: url("@fontsource-variable/geist/files/geist-latin-wght-normal.woff2");

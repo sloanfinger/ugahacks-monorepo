@@ -32,7 +32,7 @@ test("Choose a starting page and open a phone preview", async ({ page }) => {
   await check(page, "index");
   await page.getByLabel("Page", { exact: true }).selectOption("el");
   await page.getByRole("button", { name: "Phone" }).click();
-  await page.getByText("After Hours").click();
+  await page.getByRole("heading", { name: "After Hours" }).click();
   const preview = page.frameLocator("iframe");
   await expect(
     preview.getByRole("heading", { name: "EL progress" }),
@@ -121,6 +121,10 @@ test("Keyboard navigation and narrow screens", async ({ page }) => {
       await page.goto("/" + theme + "/" + slug);
       await page.locator("h1").waitFor();
       await page.evaluate(() => document.fonts.ready);
+      if (!slug) {
+        const logo = page.locator(".front .logo");
+        expect(await logo.evaluate((el) => el.clientHeight)).toBeLessThan(30);
+      }
       expect
         .soft(
           await page.evaluate(() => document.documentElement.scrollWidth),
@@ -153,7 +157,7 @@ test("Registration edits, sign up and organizer previews", async ({ page }) => {
   await expect(page.getByRole("status")).toContainText("checked in");
 });
 
-test("Each year shows all event profiles and links to their teams", async ({
+test("Each academic year has one roster and all its event profiles", async ({
   page,
 }) => {
   await page.goto("/b/");
@@ -166,8 +170,8 @@ test("Each year shows all event profiles and links to their teams", async ({
   await expect(page.locator("#about")).toBeInViewport();
   const events = page.locator("#events");
   const profiles = events.getByRole("article");
-  const choice = page.getByLabel("Event for team");
-  await expect(profiles.locator("h3")).toHaveText(["UGAHacks 11", "CADathon"]);
+  const choice = page.getByLabel("Team by academic year");
+  await expect(profiles.locator("h3")).toHaveText(["CADathon", "UGAHacks 12"]);
   await expect(page.locator("#team h3")).toHaveText([
     "Directors",
     "Advisors",
@@ -183,27 +187,42 @@ test("Each year shows all event profiles and links to their teams", async ({
     await events.screenshot({ path: folder + "timeline.png" });
     await page.locator("#team").screenshot({ path: folder + "team.png" });
   }
-  await page.getByRole("button", { name: "Previous year" }).click();
-  await expect(profiles.locator("h3")).toHaveText("UGAHacks X");
-  await expect(choice).toHaveValue("hacksx");
-  await page.getByRole("button", { name: "Next year" }).click();
-  await expect(choice).toHaveValue("cadathon");
+  await expect(profiles.locator(".event-title span")).toHaveText([
+    "Fall 2026",
+    "Spring 2027",
+  ]);
+  await expect(choice.locator("option:checked")).toHaveText("2026/27 team");
+  await page.getByRole("button", { name: "Previous academic year" }).click();
+  await expect(profiles.locator("h3")).toHaveText(["UGAHacks 11"]);
+  await expect(choice.locator("option:checked")).toHaveText("2025/26 team");
+  await page.getByRole("button", { name: "Next academic year" }).click();
+  await expect(choice.locator("option:checked")).toHaveText("2026/27 team");
   const stops = events
-    .getByRole("group", { name: "Choose a year" })
+    .getByRole("group", { name: "Choose an academic year" })
     .getByRole("button");
   await expect(stops).toHaveCount(12);
-  await expect(choice.locator("option")).toHaveCount(16);
-  const totals = [4, 6, 9, 15, 24, 32, 22, 26, 26, 39, 39, 38, 38, 38, 40, 40];
+  await expect(choice.locator("option")).toHaveCount(12);
+  const totals = [4, 6, 9, 15, 24, 32, 22, 26, 39, 38, 38, 40];
   const banners = new Set();
   const marks = new Set();
-  for (const button of await stops.all()) {
+  for (const [i, button] of (await stops.all()).entries()) {
     await button.focus();
     await page.keyboard.press("Enter");
     await expect(button).toHaveAttribute("aria-pressed", "true");
-    const year = Number(await button.locator(".year").innerText());
-    const count = [2022, 2023, 2024, 2026].includes(year) ? 2 : 1;
+    const year = await button.locator(".year").innerText();
+    const count = ["2022/23", "2023/24", "2024/25", "2026/27"].includes(year)
+      ? 2
+      : 1;
     await expect(profiles).toHaveCount(count);
     await expect(button.locator(".event-mark")).toHaveCount(count);
+    await expect(choice.locator("option:checked")).toHaveText(year + " team");
+    await expect(page.locator(".team-group li svg")).toHaveCount(
+      totals[i] ?? 0,
+    );
+    await events
+      .getByRole("link", { name: "Meet the " + year + " team" })
+      .click();
+    await expect(page.locator("#team-title")).toBeInViewport();
     for (const [index, profile] of (await profiles.all()).entries()) {
       const banner = profile.locator(".event-art > img");
       await expect(profile.locator("p")).toBeVisible();
@@ -219,31 +238,23 @@ test("Each year shows all event profiles and links to their teams", async ({
           ),
         )
         .toBe(true);
-      await profile.getByRole("link").click();
-      await expect(page.locator("#team-title")).toBeInViewport();
-      await expect(banner).toHaveAttribute(
-        "src",
-        "/archive/" + (await choice.inputValue()) + ".webp",
-      );
-      await expect(page.locator(".team-group li svg")).toHaveCount(
-        totals[banners.size] ?? 0,
-      );
       const mark = await button.locator(".event-mark").nth(index).innerHTML();
-      expect(await page.locator("#team .event-mark").innerHTML()).toBe(mark);
+      expect(
+        await page.locator("#team .event-mark").nth(index).innerHTML(),
+      ).toBe(mark);
       marks.add(mark);
       banners.add(await banner.getAttribute("src"));
     }
   }
   expect(marks.size).toBe(16);
   expect(banners.size).toBe(16);
-  await choice.selectOption("make2");
-  await expect(events.getByRole("button", { name: /^2023,/ })).toHaveAttribute(
-    "aria-pressed",
-    "true",
-  );
+  await choice.selectOption({ label: "2023/24 team" });
+  await expect(
+    events.getByRole("button", { name: /^2023\/24,/ }),
+  ).toHaveAttribute("aria-pressed", "true");
   await expect(profiles.locator("h3")).toHaveText([
-    "UGAHacks 8",
     "Makeathon II",
+    "UGAHacks 9",
   ]);
 });
 test("Switch themes while reviewing a registration", async ({ page }) => {
@@ -257,14 +268,16 @@ test("Switch themes while reviewing a registration", async ({ page }) => {
     await expect(page.getByLabel("Shirt size")).toHaveValue("L");
   }
 });
-test("All themes share the homepage and student layouts", async ({ page }) => {
+test("All designs keep the dark theme, MLH badge and student flows", async ({
+  page,
+}) => {
   await page.goto("/");
   await expect(page.locator(".cover")).toHaveCount(5);
   for (const { id: theme } of designs) {
     await page.goto("/" + theme + "/");
-    await expect(
-      page.locator(".hero > .wrap > :first-child > img"),
-    ).toHaveAttribute("src", "/laptop.svg");
+    await expect(page.locator("main h1")).toHaveCount(1);
+    await expect(page.locator("#about")).toBeVisible();
+    await expect(page.locator("#about a[href$='/el']")).toBeVisible();
     const badge = page.getByRole("link", {
       name: /Major League Hacking official 2027/,
     });
@@ -279,34 +292,60 @@ test("All themes share the homepage and student layouts", async ({ page }) => {
       "background-color",
       "rgb(16, 16, 16)",
     );
-    await expect(page.locator("h1")).toHaveCSS("font-family", /Raleway/);
+    await expect
+      .poll(() =>
+        page
+          .locator(".site")
+          .evaluate((el) =>
+            getComputedStyle(el).getPropertyValue("--primary").trim(),
+          ),
+      )
+      .toBe("#ba0c2f");
     await expect(page.locator(".eyebrow")).toHaveCount(0);
-    await expect(page.locator(".announcement")).toHaveCSS(
-      "background-color",
-      "rgb(186, 12, 47)",
-    );
-    await expect(page.locator(".hero .actions a").last()).toHaveCSS(
-      "box-shadow",
-      "none",
-    );
-    await expect(page.locator(".hero .actions a").last()).toHaveCSS(
-      "border-width",
-      "0px",
-    );
-    await page.goto("/" + theme + "/el");
+    if (theme === "a" || theme === "b") {
+      await expect(
+        page.locator(".hero > .wrap > :first-child > img"),
+      ).toHaveAttribute("src", "/laptop.svg");
+      await expect(page.locator(".announcement")).toHaveCSS(
+        "background-color",
+        "rgb(186, 12, 47)",
+      );
+      await expect(page.locator(".hero .actions a").last()).toHaveCSS(
+        "box-shadow",
+        "none",
+      );
+      await expect(page.locator(".hero .actions a").last()).toHaveCSS(
+        "border-width",
+        "0px",
+      );
+    }
+    await page.locator("#about a[href$='/el']").click();
     await expect(page.locator(".overview .meter")).toHaveCount(2);
     await expect(page.locator(".ledger > ul > .activity")).toHaveCount(6);
-    await page.goto("/" + theme + "/register");
+    await page.goto("/" + theme + "/");
+    await page.locator("main .announcement").click();
     await expect(page.locator("h1")).toHaveText("Registration");
     await expect(page.getByText("1. Your details")).toHaveCount(1);
     await page.getByRole("button", { name: "Continue" }).click();
     await expect(page.getByText("2. Event needs")).toBeFocused();
   }
-  for (const retired of ["e", "f", "g"]) {
+  for (const retired of ["c", "d", "e", "f", "g", "h", "i", "j"]) {
     await page.goto("/" + retired + "/");
     await expect(page.locator(".covers")).toBeVisible();
   }
 });
+test("Byte Arcade counts taps and keyboard jumps with reduced motion", async ({
+  page,
+}) => {
+  await page.goto("/l/");
+  const jump = page.getByRole("button", { name: "Make Byte jump" });
+  await jump.click();
+  await expect(jump).toContainText("1 jump");
+  await jump.press("Enter");
+  await expect(jump).toContainText("2 jumps");
+  await expect(jump.locator("img")).toHaveCSS("animation-name", "none");
+});
+
 test("Byte Club uses Bulldog Red and the original campus laptop", async ({
   page,
 }) => {
@@ -410,12 +449,16 @@ test("Compare homepage sections and skip navigation with the keyboard", async ({
   await page.getByRole("button", { name: "Phone" }).click();
   await expect(page).toHaveURL(/#events$/);
   await expect(right.locator("#events-title")).toBeInViewport();
-  await left.getByRole("button", { name: /^2023,/ }).click();
+  await left.getByRole("button", { name: /^2023\/24,/ }).click();
   await expect(right.getByRole("img", { name: "Makeathon II" })).toBeVisible();
-  await expect(right.getByLabel("Event for team")).toHaveValue("make2");
-  await page.getByLabel("Right design").selectOption("h");
-  await expect(right.locator(".site.h")).toBeVisible();
-  await expect(right.getByLabel("Event for team")).toHaveValue("make2");
+  await expect(
+    right.getByLabel("Team by academic year").locator("option:checked"),
+  ).toHaveText("2023/24 team");
+  await page.getByLabel("Right design").selectOption("k");
+  await expect(right.locator(".site.k")).toBeVisible();
+  await expect(
+    right.getByLabel("Team by academic year").locator("option:checked"),
+  ).toHaveText("2023/24 team");
   await left.getByText("Skip to content").focus();
   await page.keyboard.press("Enter");
   await expect(left.locator("main")).toBeFocused();
@@ -437,7 +480,7 @@ test("Direct timeline links align both previews after the fonts load", async ({
       )
       .toBeLessThan(2);
     await expect(
-      section.getByRole("link", { name: "Meet the CADathon team" }),
+      section.getByRole("link", { name: "Meet the 2026/27 team" }),
     ).toBeVisible();
   }
   if (process.env.CAPTURE) {
@@ -449,19 +492,21 @@ test("Direct timeline links align both previews after the fonts load", async ({
 });
 
 test("Switch teams twice without leaving the comparison", async ({ page }) => {
-  await page.goto("/compare?left=i&right=j&phone=true#events");
+  await page.goto("/compare?left=l&right=m&phone=true#events");
   const left = page.frameLocator("iframe").first();
   const right = page.frameLocator("iframe").last();
-  for (const [name, value] of [
-    ["UGAHacks 11", "hacks11"],
-    ["CADathon", "cadathon"],
-  ] as const) {
+  for (const year of ["2025/26", "2026/27"]) {
     await left
-      .getByRole("link", { name: "Meet the " + name + " team" })
+      .getByRole("button", { name: new RegExp("^" + year + ",") })
+      .click();
+    await left
+      .getByRole("link", { name: "Meet the " + year + " team" })
       .focus();
     await page.keyboard.press("Enter");
     for (const preview of [left, right]) {
-      await expect(preview.getByLabel("Event for team")).toHaveValue(value);
+      await expect(
+        preview.getByLabel("Team by academic year").locator("option:checked"),
+      ).toHaveText(year + " team");
       await expect(preview.locator("#team-title")).toBeInViewport();
     }
   }

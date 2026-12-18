@@ -18,6 +18,7 @@ const webDirectors = [
 ];
 const teams = {
   12: {
+    start: 2026,
     directors: currentDirectors,
     advisors: 5,
     marketing: 5,
@@ -26,6 +27,7 @@ const teams = {
     tech: 4,
   },
   11: {
+    start: 2025,
     directors: currentDirectors,
     advisors: 7,
     marketing: 6,
@@ -34,6 +36,7 @@ const teams = {
     tech: 5,
   },
   10: {
+    start: 2024,
     directors: ["Lead", ...currentDirectors],
     advisors: 6,
     marketing: 5,
@@ -42,6 +45,7 @@ const teams = {
     tech: 6,
   },
   9: {
+    start: 2023,
     directors,
     advisors: 5,
     marketing: 6,
@@ -50,6 +54,7 @@ const teams = {
     tech: 8,
   },
   8: {
+    start: 2022,
     directors,
     advisors: 0,
     marketing: 5,
@@ -58,6 +63,7 @@ const teams = {
     tech: 3,
   },
   7: {
+    start: 2021,
     directors: ["", "", "", ""],
     advisors: 0,
     marketing: 2,
@@ -66,6 +72,7 @@ const teams = {
     tech: 2,
   },
   6: {
+    start: 2020,
     directors: webDirectors,
     advisors: 5,
     marketing: 3,
@@ -74,6 +81,7 @@ const teams = {
     tech: 6,
   },
   5: {
+    start: 2019,
     directors: [...webDirectors, "Sponsorship"],
     advisors: 4,
     marketing: 1,
@@ -82,6 +90,7 @@ const teams = {
     tech: 5,
   },
   4: {
+    start: 2018,
     directors: ["Lead", "", "Marketing", "Logistics", "Sponsorship"],
     advisors: 3,
     marketing: 1,
@@ -90,6 +99,7 @@ const teams = {
     tech: 1,
   },
   3: {
+    start: 2017,
     directors: ["Lead", "", ""],
     advisors: 0,
     marketing: 2,
@@ -98,6 +108,7 @@ const teams = {
     tech: 0,
   },
   2: {
+    start: 2016,
     directors: ["Lead"],
     advisors: 0,
     marketing: 2,
@@ -106,6 +117,7 @@ const teams = {
     tech: 1,
   },
   1: {
+    start: 2015,
     directors: ["Lead"],
     advisors: 0,
     marketing: 1,
@@ -159,7 +171,6 @@ export function roster(number: keyof typeof teams) {
     });
 }
 
-// Fall events use the following spring hackathon's sample roster.
 export const events = [
   {
     id: "hacks1",
@@ -313,4 +324,14 @@ export const events = [
   team: keyof typeof teams;
   story: string;
 }[];
-export type EventId = (typeof events)[number]["id"];
+export const academicYears = [
+  ...new Set(events.map((event) => event.team)),
+].map((team) => {
+  const { start } = teams[team];
+  return {
+    team,
+    start,
+    label: start + "/" + String(start + 1).slice(-2),
+    profiles: events.filter((event) => event.team === team),
+  };
+});

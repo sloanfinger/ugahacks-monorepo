@@ -70,9 +70,7 @@ function Gallery() {
         <div className="gallery-heading">
           <div>
             <h1>Design directions</h1>
-            <p>
-              Compare four sets of accents with A, the original dark design.
-            </p>
+            <p>Compare three new layouts with After Hours and Byte Club.</p>
           </div>
           <div className="start">
             <span>Start on</span> <PageSelect page={page} change={setPage} />
@@ -105,7 +103,11 @@ function Gallery() {
                 <div className="spec">
                   <span>
                     Direction {d.id.toUpperCase()}
-                    {d.id === "a" ? " · Reference" : " · Fun"}
+                    {d.id === "a"
+                      ? " · Reference"
+                      : d.id === "b"
+                        ? ""
+                        : " · New"}
                   </span>
                 </div>
                 <h2>{d.name}</h2>

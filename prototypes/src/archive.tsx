@@ -8,14 +8,9 @@ import { useControls } from "./demo";
 import { Button } from "./components/ui/button";
 import { Portrait } from "./portrait";
 import { Go } from "./navigation";
-import { events, roster } from "./events";
+import { academicYears, events, roster } from "./events";
 
 type ArchiveEvent = (typeof events)[number];
-
-const years = [...new Set(events.map((event) => event.year))].map((year) => ({
-  year,
-  profiles: events.filter((event) => event.year === year),
-}));
 
 function EventMark({ event }: { event: ArchiveEvent }) {
   if (event.mark === "byte2") return <b>II</b>;
@@ -26,18 +21,22 @@ function EventMark({ event }: { event: ArchiveEvent }) {
   return <img className={event.mark} src={src} alt="" />;
 }
 
-export function Archive() {
-  const [id, select] = useControls().event;
-  const index = years.findIndex((group) =>
-    group.profiles.some((event) => event.id === id),
+function Marks({ profiles }: { profiles: ArchiveEvent[] }) {
+  return (
+    <span className="year-marks" aria-hidden="true">
+      {profiles.map((event) => (
+        <span className="event-mark" key={event.id}>
+          <EventMark event={event} />
+        </span>
+      ))}
+    </span>
   );
-  const current = events.find((event) => event.id === id);
-  const group = years[index];
-  if (!current || !group) return null;
-  function chooseYear(index: number) {
-    const latest = years[index]?.profiles.at(-1);
-    if (latest) select(latest.id);
-  }
+}
+
+export function Archive() {
+  const [index, chooseYear] = useControls().academicYear;
+  const group = academicYears[index];
+  if (!group) return null;
   return (
     <>
       <section id="events" aria-labelledby="events-title">
@@ -49,22 +48,26 @@ export function Archive() {
               size="icon"
               disabled={index === 0}
               onClick={() => chooseYear(index - 1)}
-              aria-label="Previous year"
+              aria-label="Previous academic year"
             >
               <ChevronLeft />
             </Button>
             <Button
               variant="outline"
               size="icon"
-              disabled={index === years.length - 1}
+              disabled={index === academicYears.length - 1}
               onClick={() => chooseYear(index + 1)}
-              aria-label="Next year"
+              aria-label="Next academic year"
             >
               <ChevronRight />
             </Button>
           </div>
         </div>
-        <div className="timeline" role="group" aria-label="Choose a year">
+        <div
+          className="timeline"
+          role="group"
+          aria-label="Choose an academic year"
+        >
           <svg
             className="wide-track"
             viewBox="0 0 1200 100"
@@ -81,24 +84,18 @@ export function Archive() {
           >
             <path d="M50 30 H340 C411 30 411 130 340 130 H60 C-11 130 -11 230 60 230 H350" />
           </svg>
-          {years.map(({ year, profiles }, i) => (
+          {academicYears.map(({ label, profiles }, i) => (
             <button
-              key={year}
-              aria-pressed={group.year === year}
+              key={label}
+              aria-pressed={index === i}
               aria-label={
-                year + ", " + profiles.map((event) => event.name).join(", ")
+                label + ", " + profiles.map((event) => event.name).join(", ")
               }
               onClick={() => chooseYear(i)}
               aria-controls="recap team"
             >
-              <span className="year-marks">
-                {profiles.map((event) => (
-                  <span className="event-mark" key={event.id}>
-                    <EventMark event={event} />
-                  </span>
-                ))}
-              </span>
-              <span className="year">{year}</span>
+              <Marks profiles={profiles} />
+              <span className="year">{label}</span>
             </button>
           ))}
         </div>
@@ -127,47 +124,42 @@ export function Archive() {
                 )}
               </div>
               <div className="event-copy">
-                <h3>{profile.name}</h3>
+                <div className="event-title">
+                  <h3>{profile.name}</h3>
+                  <span>
+                    {profile.year === group.start ? "Fall" : "Spring"}{" "}
+                    {profile.year}
+                  </span>
+                </div>
                 <p>{profile.story}</p>
-                <Go page="" hash="team" onClick={() => select(profile.id)}>
-                  Meet the {profile.name} team <ArrowDown size={16} />
-                </Go>
               </div>
             </article>
           ))}
         </div>
+        <Go className="team-link" page="" hash="team">
+          Meet the {group.label} team <ArrowDown size={16} />
+        </Go>
       </section>
       <section id="team" aria-labelledby="team-title">
         <div className="between">
           <h2 id="team-title">Meet the team</h2>
           <label className="roster-select">
-            <span className="event-mark" aria-hidden="true">
-              <EventMark event={current} />
-            </span>
+            <Marks profiles={group.profiles} />
             <select
-              value={id}
-              onChange={(e) => {
-                const match = events.find(
-                  (event) => event.id === e.target.value,
-                );
-                if (match) select(match.id);
-              }}
-              aria-label="Event for team"
+              value={index}
+              onChange={(e) => chooseYear(Number(e.target.value))}
+              aria-label="Team by academic year"
             >
-              {years.map(({ year, profiles }) => (
-                <optgroup key={year} label={String(year)}>
-                  {profiles.map((event) => (
-                    <option key={event.id} value={event.id}>
-                      {event.name} · {event.year}
-                    </option>
-                  ))}
-                </optgroup>
+              {academicYears.map(({ label }, i) => (
+                <option key={label} value={i}>
+                  {label} team
+                </option>
               ))}
             </select>
             <ChevronDown size={17} />
           </label>
         </div>
-        {roster(current.team).map((group) => (
+        {roster(group.team).map((group) => (
           <div className="team-group" key={group.name}>
             <h3>{group.name}</h3>
             <ul>

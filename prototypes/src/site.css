@@ -402,6 +402,15 @@ footer a:first-child {
     z-index: 1;
   }
 }
+@media (max-width: 400px) {
+  .front .logo {
+    font-size: 17px;
+    white-space: nowrap;
+  }
+  .front .compare summary {
+    padding-inline: 6px;
+  }
+}
 @media (max-width: 385px) {
   .front .bar {
     gap: 5px;

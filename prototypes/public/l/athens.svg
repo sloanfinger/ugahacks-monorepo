@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 74" shape-rendering="crispEdges">
+  <defs>
+    <pattern id="lights" width="13" height="9" patternUnits="userSpaceOnUse">
+      <path fill="#e88084" d="M2 1h2v3H2zm8 5h2v2h-2z"/>
+      <path fill="#813a50" d="M6 1h2v3H6zm-4 5h2v2H2z"/>
+    </pattern>
+    <g id="tree">
+      <path fill="#1c1520" d="M10 1h11v3h5v5h4v10h-3v5H16v9h-3v-9H5v-3H1V10h3V5h6z"/>
+      <path fill="#3f1c2f" d="M10 1h11v1h-9v3H6v4H4V5h6zM1 10h3v3H1z"/>
+    </g>
+    <path id="town" d="M0 38h16V26h4v-3h13v3h3v16h12V32h17v6h9v-7h22v9h16V27h3v-5h17v5h4v10h10v-7h8v-5h4v-5h4v-7h1v7h4v5h4v5h8v15h6v-6h25v-8h3v-6h14v6h2v13h8V33h12v7h9v-8h16v7h22v-9h8v-4h8v4h6v12h9V29h18v9h15v36H0z"/>
+  </defs>
+  <path fill="#b63a4b" d="M0 50V25h17V15h16v4h8v6h7V14h6v-4h7v4h4v5h7v5h11v-4h19v5h14v-6h16v3h6v-5h5v-5h10v18h24v-8h17v-5h5v-6h7v6h4v9h10v-8h26v4h12v-9h6v-3h6v3h7v6h13v7h26v-7h8V6h11v9h8v10h17v26z"/>
+  <use href="#town" fill="#542134"/><use href="#town" fill="url(#lights)"/>
+  <path fill="#321929" d="M0 49h13V37h21v8h22v7h24v-6h21v-6h6v-4h4v-3h2v-4h2v4h3v3h5v4h6v5h14v6h20v-7h28v-5h6v-3h3v-4h3v-4h1v4h3v4h4v3h6v5h18v4h15V37h17v11h30V37h14v6h16v10h11V38h17v11h5v25H0z"/>
+  <path fill="#f48789" d="M19 41h2v3h-2zm5 0h2v3h-2zm81 1h2v5h-2zm5 0h2v5h-2zm5 0h2v5h-2zm5 0h2v5h-2zm18 6h3v2h-3zm57-6h2v3h-2zm6 0h2v3h-2zm43 10h2v3h-2zm61-11h3v3h-3zm35 1h3v3h-3z"/>
+  <use href="#tree" x="-9" y="33"/><use href="#tree" x="10" y="42"/><use href="#tree" x="26" y="36"/><use href="#tree" x="47" y="47"/><use href="#tree" x="72" y="42"/><use href="#tree" x="92" y="47"/><use href="#tree" x="131" y="50"/><use href="#tree" x="146" y="46"/><use href="#tree" x="168" y="50"/><use href="#tree" x="208" y="48"/><use href="#tree" x="228" y="42"/><use href="#tree" x="251" y="45"/><use href="#tree" x="291" y="43"/><use href="#tree" x="317" y="39"/><use href="#tree" x="342" y="33"/>
+  <path fill="#121214" d="M0 59h21v4h16v-6h10v3h6v3h39v-4h18v-4h9v3h7v4h23v-3h10v3h19v-3h12v-3h12v3h9v3h20v-3h10v3h18v-5h20v-3h13v8h23v-5h6v-3h12v5h27v15H0z"/>
+</svg>

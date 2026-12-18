@@ -22,21 +22,21 @@ export const designs = [
     description: "Floating keycaps, pixel stars and segmented progress bars.",
   },
   {
-    id: "h",
-    name: "Special Delivery",
+    id: "k",
+    name: "Campus Press",
     description:
-      "An Athens postmark, airmail stripes and a ticket for check-in.",
+      "A newspaper front page with detective Byte and a three-column dashboard.",
   },
   {
-    id: "i",
-    name: "Pit Crew",
-    description: "A CADathon race car, track markings and checkered flags.",
+    id: "l",
+    name: "Byte Arcade",
+    description: "A game menu, pixel art and a score display for EL hours.",
   },
   {
-    id: "j",
-    name: "Stargazer",
+    id: "m",
+    name: "Open Studio",
     description:
-      "Astronaut Byte from UGAHacks 5, orbital paths and constellations.",
+      "A dotted canvas, illustrator Byte and a board of activity cards.",
   },
 ];
 export const pages = {

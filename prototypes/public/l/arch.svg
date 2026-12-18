@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 95 74" shape-rendering="crispEdges">
+  <defs>
+    <g id="column">
+      <path fill="#0e0d11" d="M0 0h11v4H9v39h2v5H0v-5h2V4H0z"/>
+      <path fill="#60525a" d="M0 0h11v1H0zM2 5h2v37H2zM0 43h11v1H0z"/>
+      <path fill="#322f38" d="M5 5h1v37H5zM1 45h8v2H1z"/>
+    </g>
+  </defs>
+  <path fill="#0e0d11" d="M5 23h4v-4h3v-4h4v-3h4V9h5V6h6V4h8V2h17v2h8v2h6v3h5v3h4v3h4v4h3v4h4v5h-9v-5h-3v-4h-4v-3h-5v-3h-5v-2h-8V9H39v2h-8v2h-5v3h-5v3h-4v4h-3v5H5z"/>
+  <path fill="#8b6872" d="M9 19h3v1H9zM12 15h4v1h-4zM16 12h4v1h-4zM20 9h5v1h-5zM25 6h6v1h-6zM31 4h8v1h-8zM39 2h17v1H39zM56 4h8v1h-8zM64 6h6v1h-6z"/>
+  <path fill="#0e0d11" d="M4 25h87v4H4zM46 8h3v18h-3zM27 13h2v14h-2zM66 13h2v14h-2zM0 68h95v6H0z"/>
+  <use href="#column" x="4" y="26"/><use href="#column" x="42" y="26"/><use href="#column" x="80" y="26"/>
+  <path fill="#675562" d="M0 68h95v2H0zM0 72h95v1H0z"/>
+</svg>
