@@ -17942,6 +17942,7 @@ __metadata:
     lucide-react: "npm:0.562.0"
     react: "npm:19.2.4"
     react-dom: "npm:19.2.4"
+    sharp: "npm:0.34.5"
     tailwindcss: "npm:4.3.3"
     typescript: "npm:5.9.3"
     typescript-eslint: "npm:8.72.0"
