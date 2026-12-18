@@ -62,3 +62,10 @@ test('every local image, link, script, stylesheet, and CSS asset exists in the a
   for (const url of urls) assert.ok((await stat(join('dist', decodeURIComponent(url)))).isFile(), url);
   assert.ok((await stat('dist/UGAHacks9SponsorshipPacket.pdf')).size > 1000);
 });
+
+test('missing paths get the Next 404 page', async () => {
+  const page = await readFile('dist/404.html', 'utf8');
+  assert.match(page, /<title>404: This page could not be found\.?<\/title>/);
+  assert.ok(page.includes('>404</h1><div style="display:inline-block">'));
+  assert.ok(page.includes('This page could not be found.</h2>'));
+});

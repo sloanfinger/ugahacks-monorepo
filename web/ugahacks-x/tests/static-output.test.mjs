@@ -22,7 +22,7 @@ async function localFile(url, base = new URL('https://artifact.test/')) {
 
 test('the single real route contains event information and all sections before hydration', async () => {
   const htmlFiles = (await files(dist)).filter(path => path.endsWith('.html'));
-  assert.deepEqual(htmlFiles, [join(dist, 'index.html')]);
+  assert.deepEqual(htmlFiles.sort(), [join(dist, '404.html'), join(dist, 'index.html')]);
   for (const text of ['UGA MILLER', 'LEARNING CENTER', 'FEBRUARY', '7-9,', '2025',
     'annual hackathon', '48-hour programming sleepover', 'Organization Page',
     'Sponsorship Packet', 'President', 'Venture Fund']) assert.ok(home.includes(text), text);
@@ -86,8 +86,24 @@ test('every HTML and CSS asset reference resolves, including responsive art and 
       if (!match[1].startsWith('data:')) await localFile(match[1], base);
     }
   }
+  // Astro inlines small page-only CSS, such as the Splash fonts, into the page.
+  for (const [, content] of home.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)) {
+    css += content;
+    for (const match of content.matchAll(/url\(\s*["']?([^\s"')]+)["']?\s*\)/g)) {
+      if (!match[1].startsWith('data:')) await localFile(match[1]);
+    }
+  }
   assert.ok(!css.includes('fonts.googleapis.com'));
   assert.match(css, /Inter Variable/);
   assert.match(css, /Distortion-Dos-Analogue\.otf/);
   assert.match(css, /Vidaloka-Regular\.ttf/);
+});
+
+test('missing paths get the Next 404 page', async () => {
+  const page = await readFile('dist/404.html', 'utf8');
+  assert.match(page, /<title>404: This page could not be found\.?<\/title>/);
+  assert.ok(page.includes('>404</h1><div style="display:inline-block">'));
+  assert.ok(page.includes('This page could not be found.</h2>'));
+  assert.ok(page.includes('name="robots" content="noindex"'));
+  assert.ok(!page.includes('rel="canonical"'));
 });
