@@ -22,7 +22,6 @@ Folders under `firebase/` and `tools/` appear when their first code lands.
 - Yarn 4 workspaces over `web/*`, installed into `node_modules`. Run `yarn install` at the root.
 - `web/ugahacks-12` and `web/cadathon-26` are separate Yarn projects with their own lockfiles and Yarn releases until their events end. Install and build them from their own folders.
 - Dependency build scripts are off in the root workspaces, which is Yarn 4.18's default.
-- The Next 11 sites build only on Node 16. They move to Astro instead of being upgraded.
 
 ## CI
 

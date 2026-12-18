@@ -12,7 +12,10 @@
         "ugahacks-11": ["ugahacks-11"],
         "ugahacks-6": ["ugahacks-6"],
         "ugahacks-7": ["ugahacks-7"],
-        "ugahacks-8": ["ugahacks-8"]
+        "ugahacks-8": ["ugahacks-8"],
+        "makeathon-2": ["makeathon-2"],
+        "makeathon-3": ["makeathon-3"],
+        "makeathon-8": ["makeathon-8"]
       }
     },
     "ugahacks-test": {
