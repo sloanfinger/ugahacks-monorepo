@@ -51,24 +51,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@fontsource-variable/newsreader@npm:^5.3.1":
-  version: 5.3.1
-  resolution: "@fontsource-variable/newsreader@npm:5.3.1"
-  checksum: 10/4f10a9db9fbdd2f96316e194f6f126f1e94d182a93961ab394b02ceeeb4ec0451addcdf3f77365059c88662b8940fda4b3c036cf0cf949fc9e2350dbf5f34b1d
-  languageName: node
-  linkType: hard
-
 "@fontsource-variable/raleway@npm:^5.3.1":
   version: 5.3.1
   resolution: "@fontsource-variable/raleway@npm:5.3.1"
   checksum: 10/04316ee4eb5dc4a4aa8899d101ef3b16ad3d6615dc75ffb67681e9af063a4a5042236cf8afbce26da0a0c759b0f886004cf3932afaca55ed53496b53498550a9
-  languageName: node
-  linkType: hard
-
-"@fontsource-variable/space-grotesk@npm:^5.3.1":
-  version: 5.3.1
-  resolution: "@fontsource-variable/space-grotesk@npm:5.3.1"
-  checksum: 10/a83869e63202e431b49dff2b9e5bbef6bdcec61c28e7e0701124e73dc5a1f3a4bf1823b51a09a8513f6f1a883d5c1fc0455f7ac748866d96aa677cb5c7a3cb40
   languageName: node
   linkType: hard
 
@@ -1180,9 +1166,7 @@ __metadata:
   dependencies:
     "@axe-core/playwright": "npm:^4.14.1"
     "@fontsource-variable/geist": "npm:^5.3.1"
-    "@fontsource-variable/newsreader": "npm:^5.3.1"
     "@fontsource-variable/raleway": "npm:^5.3.1"
-    "@fontsource-variable/space-grotesk": "npm:^5.3.1"
     "@playwright/test": "npm:^1.66.0"
     "@radix-ui/react-slot": "npm:^1.5.3"
     "@tailwindcss/vite": "npm:^4.3.5"

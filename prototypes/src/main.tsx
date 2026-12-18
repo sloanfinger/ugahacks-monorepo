@@ -70,7 +70,9 @@ function Gallery() {
         <div className="gallery-heading">
           <div>
             <h1>Design directions</h1>
-            <p>Compare three themes for UGAHacks and MyByte.</p>
+            <p>
+              Compare four sets of accents with A, the original dark design.
+            </p>
           </div>
           <div className="start">
             <span>Start on</span> <PageSelect page={page} change={setPage} />
@@ -103,12 +105,7 @@ function Gallery() {
                 <div className="spec">
                   <span>
                     Direction {d.id.toUpperCase()}
-                    {d.id === "a" && " · Reference"}
-                  </span>
-                  <span className="swatches">
-                    {d.colors.map((color) => (
-                      <i key={color} style={{ backgroundColor: color }} />
-                    ))}
+                    {d.id === "a" ? " · Reference" : " · Fun"}
                   </span>
                 </div>
                 <h2>{d.name}</h2>

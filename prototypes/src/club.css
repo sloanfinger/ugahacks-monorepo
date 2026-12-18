@@ -1,46 +1,9 @@
 .b {
-  --font: Space;
-  --heading: Space;
-  --weight: 700;
-  --radius: 17px;
   --dots: radial-gradient(#ffffff19 1px, transparent 1.3px) 50% 50% / 19px 19px;
-}
-.b [data-slot]:not(.menu),
-.b .compare summary,
-.b .roster-select select {
-  border-radius: 99px;
-}
-.b [data-slot].border {
-  border-color: transparent;
-  background: var(--muted);
-}
-.b [data-slot]:hover {
-  filter: brightness(1.18);
-}
-.b [data-slot]:active {
-  transform: scale(0.98);
 }
 .b .hero {
   background:
     radial-gradient(ellipse at 21% 60%, #ba0c2f26, transparent 48%), var(--dots);
-}
-.b .campus-laptop {
-  position: relative;
-  isolation: isolate;
-}
-.b .campus-laptop:before,
-.b .campus-laptop:after {
-  content: "";
-  position: absolute;
-  inset: 24% 3%;
-  border: 1.5px dashed #ba0c2f;
-  border-radius: 50%;
-  transform: rotate(-30deg);
-  z-index: -1;
-}
-.b .campus-laptop:after {
-  transform: rotate(23deg);
-  opacity: 0.65;
 }
 .keycaps {
   position: absolute;
@@ -64,9 +27,6 @@
   width: 0.35em;
   height: 0.08em;
   vertical-align: baseline;
-}
-.b .hero h1 {
-  letter-spacing: -0.049em;
 }
 .b .about-byte {
   transform: rotate(3deg);
@@ -108,7 +68,7 @@
     37% 26%
   );
 }
-.b .timeline button[aria-pressed="true"] .event-mark {
+.b .timeline button[aria-pressed="true"] .year-marks {
   transform: translateY(-5px) rotate(-9deg);
 }
 .b .team-group svg {
@@ -122,10 +82,6 @@
 }
 .b .event-card {
   background: var(--dots), var(--primary);
-}
-.b .panel,
-.b .recap {
-  border-radius: 24px;
 }
 .b .pass,
 .b .confirmation,
@@ -144,10 +100,6 @@
     #900622 12px 14px
   );
 }
-.b .filter,
-.b .filter button {
-  border-radius: 99px;
-}
 .b .auth .art,
 .b .contact .art {
   background: var(--dots);
@@ -156,7 +108,7 @@
 .art-b {
   background:
     radial-gradient(#ffffff33 1px, transparent 1px) center/14px 14px,
-    #ba0c2f;
+    #101010;
 }
 .art-b .keycaps {
   filter: drop-shadow(0 2px 1px #0003);

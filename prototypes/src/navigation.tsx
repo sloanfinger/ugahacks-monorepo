@@ -14,22 +14,29 @@ export const designs = [
     id: "a",
     name: "After Hours",
     description:
-      "The reference design uses Raleway headings and simple charcoal panels.",
-    colors: ["#ba0c2f", "#101010", "#ffffff"],
+      "The reference layout with the campus laptop and plain charcoal panels.",
   },
   {
     id: "b",
     name: "Byte Club",
-    description:
-      "Space Grotesk headings, floating keycaps, pixel stars and rounded buttons.",
-    colors: ["#ba0c2f", "#101010", "#ffffff"],
+    description: "Floating keycaps, pixel stars and segmented progress bars.",
   },
   {
     id: "h",
     name: "Special Delivery",
     description:
-      "Cream paper, airmail stripes and a ticket-style check-in pass.",
-    colors: ["#ba0c2f", "#faf4e7", "#27201f"],
+      "An Athens postmark, airmail stripes and a ticket for check-in.",
+  },
+  {
+    id: "i",
+    name: "Pit Crew",
+    description: "A CADathon race car, track markings and checkered flags.",
+  },
+  {
+    id: "j",
+    name: "Stargazer",
+    description:
+      "Astronaut Byte from UGAHacks 5, orbital paths and constellations.",
   },
 ];
 export const pages = {
@@ -229,6 +236,21 @@ export function Header() {
           </Button>
         )}
         {!pair && <Compare />}
+        {page === "" && (
+          <a
+            className="mlh"
+            href="https://mlh.io/na"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <img
+              src="/mlh-trust-badge-2027-white.svg"
+              alt="Major League Hacking official 2027 season"
+              width="393"
+              height="688"
+            />
+          </a>
+        )}
       </div>
     </header>
   );

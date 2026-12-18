@@ -6,7 +6,7 @@ import {
   Mail,
 } from "lucide-react";
 import { Archive } from "./archive";
-import { Art, Keycaps, Stamp } from "./art";
+import { Art, Laptop } from "./art";
 import { Button } from "./components/ui/button";
 import { Go, Logo, useSite } from "./navigation";
 
@@ -47,16 +47,7 @@ function Hero() {
       <Banner />
       <div className="hero">
         <div className="wrap">
-          <div className="campus-laptop">
-            <img
-              width="600"
-              height="600"
-              src="/laptop.svg"
-              alt="The Georgia campus inside a laptop"
-            />
-            {theme === "b" && <Keycaps />}
-            {theme === "h" && <Stamp />}
-          </div>
+          <Laptop theme={theme} />
           <div className="hero-copy">
             <h1>
               Boot up your dreams.

@@ -143,7 +143,7 @@ footer .wrap > div b {
 }
 .timeline {
   display: grid;
-  grid-template-columns: repeat(14, minmax(0, 1fr));
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   position: relative;
   margin: 46px 0 42px;
 }
@@ -166,7 +166,7 @@ footer .wrap > div b {
   display: flex;
   flex-direction: column;
   align-items: center;
-  height: 135px;
+  height: 114px;
   padding-top: calc(50px - var(--badge) / 2);
   font-size: clamp(12px, 1.08vw, 14px);
   font-weight: 660;
@@ -174,11 +174,24 @@ footer .wrap > div b {
   border-radius: var(--radius);
   --badge: clamp(48px, 4.7vw, 62px);
 }
-.timeline button small {
-  color: var(--muted-foreground);
-  font-size: 12px;
-  font-weight: 480;
-  margin-top: 1px;
+.year-marks {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--badge);
+  margin-bottom: 10px;
+  transition: transform 0.16s;
+}
+.year-marks:has(:nth-child(2)) .event-mark {
+  width: calc(0.73 * var(--badge));
+}
+.year-marks .event-mark + .event-mark {
+  margin-left: calc(-0.18 * var(--badge));
+  box-shadow: -2px 0 0 var(--background);
+}
+.year {
+  padding: 2px 9px;
+  border-radius: 20px;
 }
 .timeline button:nth-of-type(4n + 2) {
   top: -24px;
@@ -216,68 +229,124 @@ footer .wrap > div b {
   left: -28%;
   top: -55%;
 }
-.timeline .event-mark {
-  margin-bottom: 11px;
-  transition: transform 0.16s;
-}
-.timeline button:hover .event-mark {
+.timeline button:hover .year-marks,
+.timeline [aria-pressed="true"] .year-marks {
   transform: translateY(-4px);
 }
 .timeline [aria-pressed="true"] .event-mark {
-  outline: 4px solid var(--primary);
-  outline-offset: 3px;
-  transform: translateY(-4px);
+  box-shadow: 0 0 0 3px var(--primary);
 }
-.timeline [aria-pressed="true"] small {
+.timeline [aria-pressed="true"] .year {
   background: var(--primary);
   color: var(--primary-foreground);
-  padding: 1px 8px;
-  border-radius: 20px;
-  font-weight: 700;
+}
+.recaps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
 }
 .recap {
-  position: relative;
   display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  align-items: center;
+  grid-template-rows: clamp(148px, 15vw, 184px) 1fr;
   background: var(--card);
   border-radius: calc(1.5 * var(--radius));
   overflow: hidden;
   border: var(--line) solid var(--border);
 }
-.recap > img {
-  width: 100%;
-  height: 100%;
-  min-height: 0;
-  object-fit: contain;
-  background: #101010;
+.recap:only-child {
+  grid-column: 1/-1;
+  grid-template-columns: 1.15fr 1fr;
+  grid-template-rows: auto;
+  min-height: 234px;
+}
+.event-art {
+  position: relative;
+  container-type: inline-size;
+}
+.event-art > img {
   position: absolute;
   inset: 0;
-  grid-area: 1 / 1 / 2 / 2;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #101010;
 }
-.recap img.hacks12 {
+.hacks12 > img,
+.cadathon > img,
+.make3 > img {
   object-fit: cover;
+}
+.hacks12 > img {
   object-position: 50% 57%;
 }
-.recap > div {
-  padding: 26px 32px;
-  grid-column: 2;
-  min-height: 224px;
+.make3 > img {
+  background: #fff0c9;
+  object-position: 50% 36%;
+}
+.race-logo {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: auto auto;
+  place-content: center;
+  align-items: center;
+  column-gap: 3cqw;
+  background: #10101050;
+  color: white;
+  font:
+    900 11.5cqw/1 Geist,
+    sans-serif;
+  letter-spacing: -0.055em;
+  -webkit-text-stroke: 0.075em black;
+  paint-order: stroke fill;
+}
+.race-logo > img {
+  width: 20cqw;
+  grid-row: span 2;
+}
+.race-logo > div {
   display: flex;
-  align-items: start;
-  justify-content: center;
+  align-items: center;
+}
+.race-logo span {
+  writing-mode: sideways-lr;
+  font-size: 0.31em;
+  letter-spacing: 0.04em;
+}
+.race-logo div img {
+  width: 9cqw;
+  margin-left: 1cqw;
+}
+.race-logo b {
+  text-transform: uppercase;
+  font-size: 3.75cqw;
+  font-style: italic;
+  text-align: center;
+  color: #ffaacd;
+  letter-spacing: 0.08em;
+  -webkit-text-stroke: 0.12em black;
+}
+.event-copy {
+  display: flex;
   flex-direction: column;
+  justify-content: center;
+  align-items: start;
+  padding: 26px 30px;
 }
 .recap h3 {
   font-size: clamp(24px, 2.2vw, 32px);
   margin-bottom: 10px;
 }
-.recap p {
+.landing .recap p {
   font-size: 16px;
+  max-width: none;
 }
 .recap a {
   font-size: 15px;
-  margin-top: 16px;
+  padding-top: 18px;
+}
+.recap:not(:only-child) a {
+  margin-top: auto;
 }
 #team .between {
   margin-bottom: 35px;
@@ -409,8 +478,8 @@ footer .wrap > div b {
     height: 100%;
   }
   .timeline button {
-    --badge: 50px;
-    height: 112px;
+    --badge: clamp(44px, 12vw, 54px);
+    height: 104px;
     padding-top: 8px;
     font-size: 13px;
   }
@@ -429,23 +498,16 @@ footer .wrap > div b {
   .timeline button:nth-of-type(8) {
     grid-area: 2/1;
   }
-  .timeline button:nth-of-type(13) {
-    grid-area: 4/4;
+  .recaps {
+    grid-template-columns: 1fr;
   }
-  .timeline button:nth-of-type(14) {
-    grid-area: 4/3;
+  .recap,
+  .recap:only-child {
+    grid-template-columns: 1fr;
+    grid-template-rows: clamp(118px, 34vw, 195px) auto;
   }
-  .recap {
-    display: block;
-  }
-  .recap > div {
+  .event-copy {
     padding: 22px;
-    min-height: 0;
-  }
-  .recap > img {
-    position: static;
-    height: auto;
-    aspect-ratio: 3;
   }
   .team-group ul {
     grid-template-columns: repeat(3, 1fr);
@@ -479,7 +541,7 @@ footer .wrap > div b {
 }
 @media (min-width: 851px) and (max-width: 1080px) {
   .timeline {
-    grid-template-columns: repeat(7, 1fr);
+    grid-template-columns: repeat(6, 1fr);
     row-gap: 16px;
     margin: 25px 0;
   }
@@ -493,30 +555,27 @@ footer .wrap > div b {
     content: "";
     position: absolute;
     inset: 49px 1% auto 7%;
-    height: 151px;
+    height: 130px;
     border: 3px dashed var(--primary);
     border-left: none;
     border-radius: 0 45px 45px 0;
   }
-  .timeline button:nth-of-type(8) {
-    grid-area: 2/7;
-  }
-  .timeline button:nth-of-type(9) {
+  .timeline button:nth-of-type(7) {
     grid-area: 2/6;
   }
-  .timeline button:nth-of-type(10) {
+  .timeline button:nth-of-type(8) {
     grid-area: 2/5;
   }
-  .timeline button:nth-of-type(11) {
+  .timeline button:nth-of-type(9) {
     grid-area: 2/4;
   }
-  .timeline button:nth-of-type(12) {
+  .timeline button:nth-of-type(10) {
     grid-area: 2/3;
   }
-  .timeline button:nth-of-type(13) {
+  .timeline button:nth-of-type(11) {
     grid-area: 2/2;
   }
-  .timeline button:nth-of-type(14) {
+  .timeline button:nth-of-type(12) {
     grid-area: 2/1;
   }
 }

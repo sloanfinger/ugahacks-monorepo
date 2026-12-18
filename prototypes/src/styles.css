@@ -5,19 +5,7 @@
 @import "./landing.css";
 @import "./club.css";
 @import "./post.css";
-@font-face {
-  font-family: Newsreader;
-  src: url("@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2");
-  font-weight: 200 800;
-  font-display: swap;
-}
-@font-face {
-  font-family: Newsreader;
-  src: url("@fontsource-variable/newsreader/files/newsreader-latin-wght-italic.woff2");
-  font-weight: 200 800;
-  font-style: italic;
-  font-display: swap;
-}
+@import "./accents.css";
 @font-face {
   font-family: Geist;
   src: url("@fontsource-variable/geist/files/geist-latin-wght-normal.woff2");
@@ -28,12 +16,6 @@
   font-family: Raleway;
   src: url("@fontsource-variable/raleway/files/raleway-latin-wght-normal.woff2");
   font-weight: 100 900;
-  font-display: swap;
-}
-@font-face {
-  font-family: Space;
-  src: url("@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2");
-  font-weight: 300 700;
   font-display: swap;
 }
 @theme inline {
@@ -111,11 +93,14 @@ svg {
   height: 84%;
   object-fit: contain;
 }
-.art-b img {
+.campus-laptop {
+  position: relative;
+  isolation: isolate;
+}
+.art .campus-laptop {
   position: absolute;
-  width: 73%;
-  height: 109%;
-  object-fit: contain;
+  width: 65%;
+  margin: auto;
 }
 @media (prefers-reduced-motion: reduce) {
   *,

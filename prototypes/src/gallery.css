@@ -1,15 +1,18 @@
 .gallery {
   min-height: 100dvh;
-  background: #f7f8fa;
-  --soft: #60646f;
-  --rule: #dedfe5;
+  color-scheme: dark;
+  color: white;
+  --ring: white;
+  background: #101010;
+  --soft: #c9c9c9;
+  --rule: #424242;
 }
 .gallery-wrap {
   width: min(1160px, 93%);
   margin: auto;
 }
 .gallery-bar {
-  background: white;
+  background: #1c1c1c;
   border-bottom: 1px solid var(--rule);
 }
 .gallery-bar .gallery-wrap,
@@ -37,7 +40,7 @@
 .devices {
   margin-left: auto;
   padding: 4px;
-  background: #f1f2f5;
+  background: #303030;
   border-radius: 11px;
   gap: 3px;
 }
@@ -52,15 +55,15 @@
   min-width: 44px;
 }
 .devices [aria-pressed="true"] {
-  background: white;
-  color: #17191e;
+  background: #ba0c2f;
+  color: white;
   box-shadow:
     0 1px 4px #15192420,
     0 0 0 1px #00000008;
 }
 .devices button:hover,
 .page-select:hover {
-  color: black;
+  color: white;
 }
 .gallery-heading {
   justify-content: space-between;
@@ -87,13 +90,13 @@
 }
 .page-select {
   position: relative;
-  color: #22252c;
-  background: white;
+  color: white;
+  background: #1c1c1c;
   border-radius: 10px;
   box-shadow: 0 1px 2px #00000008;
 }
 .page-select select {
-  border: 1px solid #cfd1d8;
+  border: 1px solid #777;
   width: 100%;
   font-size: 14px;
   font-weight: 550;
@@ -116,7 +119,7 @@
 .cover {
   display: flex;
   flex-direction: column;
-  background: white;
+  background: #1c1c1c;
   border: 1px solid var(--rule);
   border-radius: 19px;
   overflow: hidden;
@@ -154,16 +157,6 @@
   text-transform: uppercase;
   color: var(--soft);
 }
-.swatches {
-  display: flex;
-  gap: 5px;
-}
-.swatches i {
-  border: 1px solid #00000010;
-  border-radius: 50%;
-  width: 16px;
-  height: 16px;
-}
 .caption h2 {
   font-size: 26px;
   font-weight: 650;
@@ -178,7 +171,7 @@
   margin-bottom: 25px;
 }
 .open {
-  border-top: 1px solid #e5e6eb;
+  border-top: 1px solid var(--rule);
   padding-top: 18px;
   margin-top: auto;
   font-weight: 600;
@@ -201,7 +194,8 @@
   align-content: center;
   gap: 14px;
   min-height: 100dvh;
-  background: #edeef1;
+  color: white;
+  background: #101010;
 }
 .phone iframe {
   border: 7px solid #171821;
@@ -209,12 +203,26 @@
   width: min(100%, 404px);
   height: min(89dvh, 858px);
   box-shadow: 0 16px 48px #0002;
-  background: white;
+  background: #1c1c1c;
 }
 .phone > a {
   gap: 8px;
   font-size: 14px;
   font-weight: 600;
+}
+@media (min-width: 1161px) {
+  .gallery-wrap {
+    width: min(94%, 1400px);
+  }
+  .covers {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .caption {
+    padding: 18px;
+  }
+  .caption h2 {
+    font-size: clamp(21px, 1.84vw, 26px);
+  }
 }
 @media (max-width: 1160px) {
   .caption {
@@ -292,19 +300,19 @@
 }
 .pair-link {
   color: white;
-  background: #1d1e24;
+  background: #ba0c2f;
   border-radius: 10px;
   padding: 0 16px;
 }
 .pair-link:hover {
-  background: #363841;
+  background: #a50a29;
 }
 .comparison {
   display: grid;
   grid-template-rows: auto 1fr;
   height: 100dvh;
   min-height: 360px;
-  background: #edeff3;
+  background: #101010;
 }
 .comparison .gallery-wrap {
   width: 100%;
@@ -344,9 +352,9 @@
 .swap {
   width: 40px;
   min-height: 40px;
-  border: 1px solid #cfd1d8;
+  border: 1px solid #777;
   border-radius: 10px;
-  background: white;
+  background: #1c1c1c;
 }
 .pair-choice a:hover,
 .swap:hover {
@@ -371,7 +379,7 @@
   box-shadow:
     0 1px 3px #1519241c,
     0 0 0 1px #15192412;
-  background: white;
+  background: #1c1c1c;
 }
 .frame-box iframe {
   position: absolute;
@@ -384,7 +392,7 @@
   column-gap: 48px;
 }
 .comparison[data-phone="true"] .frame-box {
-  border: 7px solid #191b24;
+  border: 7px solid #424242;
   border-radius: 28px;
   box-shadow: 0 10px 24px #15192420;
 }

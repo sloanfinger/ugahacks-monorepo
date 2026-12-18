@@ -159,16 +159,14 @@ export function roster(number: keyof typeof teams) {
     });
 }
 
-// A fall Makeathon and the following hackathon share an organizing team.
+// Fall events use the following spring hackathon's sample roster.
 export const events = [
   {
     id: "hacks1",
     year: 2015,
     name: "UGAHacks 1",
-    label: "Hacks 1",
     mark: "byte1",
     team: 1,
-    title: "The first sleepover",
     story:
       "Two roommates organized the first UGAHacks at the Lamar Dodd School of Art. Fewer than 100 hackers built 36 projects.",
   },
@@ -176,10 +174,8 @@ export const events = [
     id: "hacks2",
     year: 2016,
     name: "UGAHacks 2",
-    label: "Hacks 2",
     mark: "byte2",
     team: 2,
-    title: "A move downtown",
     story:
       "UGAHacks moved downtown to Thinc Studios. Students worked on beanbags, attended workshops and submitted 24 projects.",
   },
@@ -187,10 +183,8 @@ export const events = [
     id: "hacks3",
     year: 2018,
     name: "UGAHacks 3",
-    label: "Hacks 3",
     mark: "byte3",
     team: 3,
-    title: "Back at Thinc Studios",
     story:
       "At Thinc Studios, 150 hackers worked around shared tables and submitted 26 projects.",
   },
@@ -198,10 +192,8 @@ export const events = [
     id: "hacks4",
     year: 2019,
     name: "UGAHacks 4",
-    label: "Hacks 4",
     mark: "byte4",
     team: 4,
-    title: "A return to Lamar Dodd",
     story:
       "The hackathon returned to the Lamar Dodd School of Art, where 450 students built more than 50 projects.",
   },
@@ -209,10 +201,8 @@ export const events = [
     id: "hacks5",
     year: 2020,
     name: "UGAHacks 5",
-    label: "Hacks 5",
     mark: "byte5",
     team: 5,
-    title: "Byte in space",
     story:
       "The Miller Learning Center became our new home. Our space theme brought 500 hackers and more than 70 projects to campus.",
   },
@@ -220,10 +210,8 @@ export const events = [
     id: "hacks6",
     year: 2021,
     name: "UGAHacks 6",
-    label: "Hacks 6",
     mark: "byte6",
     team: 6,
-    title: "Our first virtual weekend",
     story:
       "Our first online hackathon brought together 411 participants for live workshops, fireside chats and project demos.",
   },
@@ -231,21 +219,17 @@ export const events = [
     id: "hacks7",
     year: 2022,
     name: "UGAHacks 7",
-    label: "Hacks 7",
     mark: "byte7",
     team: 7,
-    title: "Byte goes 8-bit",
     story:
-      "Our first hybrid hackathon brought 800 students together online and at the Miller Learning Center.",
+      "Our first hybrid hackathon took its theme from 8-bit games. It brought 800 students together online and at the Miller Learning Center.",
   },
   {
     id: "make8",
     year: 2022,
     name: "Makeathon",
-    label: "Make I",
     mark: "byte-make",
     team: 8,
-    title: "Designing for sustainability",
     story:
       "At our first Makeathon, 200 makers spent 24 hours designing software and 3D models around sustainability at the Driftmier Engineering Center.",
   },
@@ -253,10 +237,8 @@ export const events = [
     id: "hacks8",
     year: 2023,
     name: "UGAHacks 8",
-    label: "Hacks 8",
     mark: "byte8",
     team: 8,
-    title: "A weekend of travel",
     story:
       "More than 600 travelers joined our adventure weekend. Hackers at the Miller Learning Center submitted 126 projects.",
   },
@@ -264,10 +246,8 @@ export const events = [
     id: "make2",
     year: 2023,
     name: "Makeathon II",
-    label: "Make II",
     mark: "byte-make2",
     team: 9,
-    title: "Ocean conservation",
     story:
       "Makers used 3D printing and recycled materials to build projects about ocean conservation in 24 hours.",
   },
@@ -275,21 +255,26 @@ export const events = [
     id: "hacks9",
     year: 2024,
     name: "UGAHacks 9",
-    label: "Hacks 9",
     mark: "byte9",
     team: 9,
-    title: "A superhero weekend",
     story:
-      "Students submitted 112 projects after 48 hours of workshops and hacking at the Miller Learning Center.",
+      "Our superhero weekend at the Miller Learning Center included 48 hours of workshops and hacking. Students submitted 112 projects.",
+  },
+  {
+    id: "make3",
+    year: 2024,
+    name: "Makeathon III · Make Week",
+    mark: "byte-make3",
+    team: 10,
+    story:
+      "Students built craft stick bridges and watched one-pound robots compete. Other Make Week workshops covered Arduino, GitHub Pages and 3D printing at the UGA Makerspace.",
   },
   {
     id: "hacksx",
     year: 2025,
     name: "UGAHacks X",
-    label: "Hacks X",
     mark: "bytex",
     team: 10,
-    title: "Ten years of UGAHacks",
     story:
       "We celebrated our tenth hackathon with rock and roll, 12 sponsors and 150 project submissions.",
   },
@@ -297,32 +282,35 @@ export const events = [
     id: "hacks11",
     year: 2026,
     name: "UGAHacks 11",
-    label: "Hacks 11",
     mark: "byte11",
     team: 11,
-    title: "A weekend of magic",
     story:
-      "More than 500 hackers from 16 schools built 151 projects at the Miller Learning Center.",
+      "More than 500 hackers from 16 schools spent a weekend at the Miller Learning Center. They built 151 projects for our magic-themed hackathon.",
+  },
+  {
+    id: "cadathon",
+    year: 2026,
+    name: "CADathon",
+    mark: "byte-cad",
+    team: 12,
+    story:
+      "On October 24 and 25, teams of up to four took on engineering challenges at Driftmier Engineering Center. They had 36 hours to build 3D models with computer-aided design software.",
   },
   {
     id: "hacks12",
     year: 2027,
     name: "UGAHacks 12",
-    label: "Hacks 12",
     mark: "byte12",
     team: 12,
-    title: "Join us in Athens",
     story:
       "UGAHacks 12 runs February 5 to 7, 2027 at Tate Student Center. Join us for 36 hours of hacking, workshops and demos.",
   },
 ] as const satisfies readonly {
   id: string;
   name: string;
-  label: string;
   year: number;
   mark: string;
   team: keyof typeof teams;
-  title: string;
   story: string;
 }[];
 export type EventId = (typeof events)[number]["id"];

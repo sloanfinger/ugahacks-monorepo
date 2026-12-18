@@ -58,7 +58,7 @@ function usePageControls() {
     tier: useState(""),
     action: useState(false),
     reflection: useState<string>(),
-    event: useState<EventId>("hacks12"),
+    event: useState<EventId>("cadathon"),
   };
 }
 const Controls = createContext<ReturnType<typeof usePageControls> | null>(null);

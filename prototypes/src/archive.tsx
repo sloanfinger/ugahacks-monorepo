@@ -12,6 +12,11 @@ import { events, roster } from "./events";
 
 type ArchiveEvent = (typeof events)[number];
 
+const years = [...new Set(events.map((event) => event.year))].map((year) => ({
+  year,
+  profiles: events.filter((event) => event.year === year),
+}));
+
 function EventMark({ event }: { event: ArchiveEvent }) {
   if (event.mark === "byte2") return <b>II</b>;
   const src =
@@ -23,11 +28,16 @@ function EventMark({ event }: { event: ArchiveEvent }) {
 
 export function Archive() {
   const [id, select] = useControls().event;
-  const index = events.findIndex((event) => event.id === id);
-  const current = events[index];
-  if (!current) return null;
-  const previous = events[index - 1];
-  const next = events[index + 1];
+  const index = years.findIndex((group) =>
+    group.profiles.some((event) => event.id === id),
+  );
+  const current = events.find((event) => event.id === id);
+  const group = years[index];
+  if (!current || !group) return null;
+  function chooseYear(index: number) {
+    const latest = years[index]?.profiles.at(-1);
+    if (latest) select(latest.id);
+  }
   return (
     <>
       <section id="events" aria-labelledby="events-title">
@@ -37,75 +47,95 @@ export function Archive() {
             <Button
               variant="outline"
               size="icon"
-              disabled={!previous}
-              onClick={() => previous && select(previous.id)}
-              aria-label="Previous event"
+              disabled={index === 0}
+              onClick={() => chooseYear(index - 1)}
+              aria-label="Previous year"
             >
               <ChevronLeft />
             </Button>
             <Button
               variant="outline"
               size="icon"
-              disabled={!next}
-              onClick={() => next && select(next.id)}
-              aria-label="Next event"
+              disabled={index === years.length - 1}
+              onClick={() => chooseYear(index + 1)}
+              aria-label="Next year"
             >
               <ChevronRight />
             </Button>
           </div>
         </div>
-        <div className="timeline" role="group" aria-label="Choose an event">
+        <div className="timeline" role="group" aria-label="Choose a year">
           <svg
             className="wide-track"
-            viewBox="0 0 1400 100"
+            viewBox="0 0 1200 100"
             preserveAspectRatio="none"
             aria-hidden="true"
           >
-            <path d="M50 50 C100 50 100 26 150 26 S300 74 350 74 S500 26 550 26 S700 74 750 74 S900 26 950 26 S1100 74 1150 74 S1300 26 1350 26" />
+            <path d="M50 50 C100 50 100 26 150 26 S300 74 350 74 S500 26 550 26 S700 74 750 74 S900 26 950 26 S1100 74 1150 74" />
           </svg>
           <svg
             className="small-track"
-            viewBox="0 0 400 400"
+            viewBox="0 0 400 300"
             preserveAspectRatio="none"
             aria-hidden="true"
           >
-            <path d="M50 30 H340 C411 30 411 130 340 130 H60 C-11 130 -11 230 60 230 H340 C411 230 411 330 340 330 H250" />
+            <path d="M50 30 H340 C411 30 411 130 340 130 H60 C-11 130 -11 230 60 230 H350" />
           </svg>
-          {events.map((event) => (
+          {years.map(({ year, profiles }, i) => (
             <button
-              key={event.id}
-              aria-pressed={id === event.id}
-              aria-label={event.name + ", " + event.year}
-              onClick={() => select(event.id)}
+              key={year}
+              aria-pressed={group.year === year}
+              aria-label={
+                year + ", " + profiles.map((event) => event.name).join(", ")
+              }
+              onClick={() => chooseYear(i)}
               aria-controls="recap team"
             >
-              <span className="event-mark">
-                <EventMark event={event} />
+              <span className="year-marks">
+                {profiles.map((event) => (
+                  <span className="event-mark" key={event.id}>
+                    <EventMark event={event} />
+                  </span>
+                ))}
               </span>
-              {event.label}
-              <small>{event.year}</small>
+              <span className="year">{year}</span>
             </button>
           ))}
         </div>
-        <article
-          className="recap"
+        <div
+          className="recaps"
           id="recap"
           aria-live="polite"
           aria-atomic="true"
         >
-          <img
-            className={current.id}
-            src={"/archive/" + current.id + ".webp"}
-            alt={current.name}
-          />
-          <div>
-            <h3>{current.title}</h3>
-            <p>{current.story}</p>
-            <Go page="" hash="team">
-              Meet the {current.name} team <ArrowDown size={16} />
-            </Go>
-          </div>
-        </article>
+          {group.profiles.map((profile) => (
+            <article key={profile.id} className="recap">
+              <div className={"event-art " + profile.id}>
+                <img
+                  src={"/archive/" + profile.id + ".webp"}
+                  alt={profile.name}
+                />
+                {profile.id === "cadathon" && (
+                  <div className="race-logo" aria-hidden="true">
+                    <EventMark event={profile} />
+                    <div>
+                      <span>UGA</span>HACKS
+                      <img src="/archive/cd-flag.png" alt="" />
+                    </div>
+                    <b>Drive Design Forward</b>
+                  </div>
+                )}
+              </div>
+              <div className="event-copy">
+                <h3>{profile.name}</h3>
+                <p>{profile.story}</p>
+                <Go page="" hash="team" onClick={() => select(profile.id)}>
+                  Meet the {profile.name} team <ArrowDown size={16} />
+                </Go>
+              </div>
+            </article>
+          ))}
+        </div>
       </section>
       <section id="team" aria-labelledby="team-title">
         <div className="between">
@@ -124,10 +154,14 @@ export function Archive() {
               }}
               aria-label="Event for team"
             >
-              {events.map((event) => (
-                <option key={event.id} value={event.id}>
-                  {event.name} · {event.year}
-                </option>
+              {years.map(({ year, profiles }) => (
+                <optgroup key={year} label={String(year)}>
+                  {profiles.map((event) => (
+                    <option key={event.id} value={event.id}>
+                      {event.name} · {event.year}
+                    </option>
+                  ))}
+                </optgroup>
               ))}
             </select>
             <ChevronDown size={17} />

@@ -136,14 +136,12 @@ summary::-webkit-details-marker {
   right: 0;
   top: calc(100% + 8px);
   border-radius: 12px;
-  background: white;
-  color: #202029;
+  background: var(--card);
+  color: var(--foreground);
   box-shadow: 0 6px 35px #0003;
   padding: 12px;
   width: 220px;
-  border: 1px solid #ddd;
-  color-scheme: light;
-  --ring: #345fcc;
+  border: 1px solid var(--border);
 }
 .compare a {
   padding: 10px 8px;
@@ -151,7 +149,7 @@ summary::-webkit-details-marker {
   font: 500 15px Geist;
 }
 .compare a:last-child {
-  border-top: 1px solid #ddd;
+  border-top: 1px solid var(--border);
 }
 .skip {
   position: absolute;
@@ -372,5 +370,46 @@ footer a:first-child {
   .bar .menu {
     min-width: 32px;
     width: 32px;
+  }
+}
+.mlh {
+  order: 6;
+  position: relative;
+  flex: 0 0 clamp(56px, 5.6vw, 78px);
+  align-self: stretch;
+}
+.mlh img {
+  position: absolute;
+  top: 0;
+  width: 100%;
+}
+@media (max-width: 1050px) {
+  .front .bar {
+    gap: 12px;
+  }
+  .front nav {
+    gap: 16px;
+  }
+}
+@media (max-width: 850px) {
+  .front .bar {
+    gap: 8px;
+  }
+  .mlh {
+    flex-basis: 48px;
+  }
+  .bar nav.expanded {
+    z-index: 1;
+  }
+}
+@media (max-width: 385px) {
+  .front .bar {
+    gap: 5px;
+  }
+  .front .logo img {
+    display: none;
+  }
+  .mlh {
+    flex-basis: 40px;
   }
 }

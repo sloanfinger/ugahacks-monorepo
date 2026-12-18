@@ -1,0 +1,120 @@
+.i,
+.art-i {
+  --checks: repeating-conic-gradient(#ffffff16 0 25%, transparent 0 50%) 0 0 /
+    44px 44px;
+  --stripes: repeating-linear-gradient(
+    116deg,
+    var(--primary, #ba0c2f) 0 12px,
+    transparent 12px 19px
+  );
+}
+.i .hero,
+.art-i {
+  background: linear-gradient(125deg, transparent, #101010 57%), var(--checks);
+}
+.track,
+.orbit {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.track svg,
+.orbit svg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: visible;
+}
+.track img:first-of-type {
+  position: absolute;
+  width: 23%;
+  left: 21%;
+  top: 5.5%;
+}
+.track img:last-of-type {
+  position: absolute;
+  width: 22%;
+  right: 5%;
+  bottom: 3%;
+  transform: rotate(8deg);
+}
+.i .typed {
+  transform: skew(-8deg);
+}
+.i :is(.page > h1, .split h1, #about h2, #team h2):before {
+  content: "";
+  display: inline-block;
+  width: 0.72em;
+  height: 0.7em;
+  margin-right: 0.2em;
+  background: var(--stripes);
+}
+.i :is(.pass, .form, .overview, .conditions, .confirmation) {
+  background:
+    linear-gradient(215deg, transparent, #1c1c1c 28%), var(--checks),
+    var(--card);
+}
+.i .meter i {
+  background: var(--stripes), #8c0b24;
+}
+.i .event-card {
+  background: var(--checks), var(--primary);
+}
+.j,
+.art-j {
+  --stars:
+    radial-gradient(1.5px 1.5px at 13% 36%, #fff9, transparent) 0 0 / 83px 74px,
+    radial-gradient(1.5px 1.5px at 63% 54%, #fff9, transparent) 0 0 / 157px 85px,
+    radial-gradient(2px 2px at 78% 89%, #fff6, transparent) 0 0 / 114px 156px;
+}
+.j .hero,
+.art-j {
+  background:
+    var(--stars),
+    radial-gradient(ellipse at 25% 60%, #ba0c2f2b, transparent 55%);
+}
+.orbit img {
+  position: absolute;
+  top: 3%;
+  right: 3%;
+  width: 21%;
+  border: 3px solid white;
+  border-radius: 50%;
+  transform: rotate(16deg);
+}
+.j :is(.page > h1, .split h1, #about h2, #team h2):after {
+  content: "";
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  margin-left: 0.15em;
+  clip-path: polygon(
+    50% 0,
+    62% 38%,
+    95% 50%,
+    62% 62%,
+    50% 100%,
+    38% 62%,
+    5% 50%,
+    38% 38%
+  );
+  background: var(--primary);
+}
+.j :is(.pass, .overview, .conditions, .confirmation, .form) {
+  background:
+    linear-gradient(220deg, transparent, #1c1c1c 48%), var(--stars), var(--card);
+}
+.j .event-card {
+  background: var(--stars), var(--primary);
+}
+.j .meter i {
+  position: relative;
+}
+.j .meter i:after {
+  content: "";
+  position: absolute;
+  inset: 2px 2px 2px auto;
+  aspect-ratio: 1;
+  background: white;
+  border-radius: 100%;
+}

@@ -1,4 +1,9 @@
-import { Link, useLocation, useNavigate } from "@tanstack/react-router";
+import {
+  Link,
+  useLocation,
+  useNavigate,
+  useRouter,
+} from "@tanstack/react-router";
 import {
   ArrowLeft,
   ArrowLeftRight,
@@ -26,9 +31,23 @@ import { Public } from "./public";
 import { PageControls } from "./demo";
 
 export function SitePreview({ theme, page, pair }: SiteView) {
+  const root = useRef<HTMLDivElement>(null);
+  const router = useRouter();
+  // Repeated links to the same section leave the URL unchanged.
+  useEffect(
+    () =>
+      router.subscribe("onBeforeNavigate", ({ fromLocation, toLocation }) => {
+        if (toLocation.hash && fromLocation?.href === toLocation.href) {
+          root.current?.ownerDocument
+            .getElementById(toLocation.hash)
+            ?.scrollIntoView();
+        }
+      }),
+    [router],
+  );
   return (
     <Site.Provider value={{ theme, page, pair }}>
-      <div className={"site " + theme}>
+      <div ref={root} className={"site " + theme}>
         <a
           className="skip"
           href="#content"

@@ -2,13 +2,104 @@ export function Art({ theme }: { theme: string }) {
   return (
     <div className={"art art-" + theme} aria-hidden="true">
       {theme === "a" && <img src="/laptopbyte.svg" alt="" />}
-      {theme === "b" && (
-        <>
-          <img src="/laptop.svg" alt="" />
-          <Keycaps />
-        </>
-      )}
-      {theme === "h" && <img src="/postcard.png" alt="" />}
+      {theme !== "a" && <Laptop theme={theme} decorative />}
+    </div>
+  );
+}
+
+export function Laptop({
+  theme,
+  decorative = false,
+}: {
+  theme: string;
+  decorative?: boolean;
+}) {
+  return (
+    <div className="campus-laptop">
+      <img
+        width="600"
+        height="600"
+        src="/laptop.svg"
+        alt={decorative ? "" : "The Georgia campus inside a laptop"}
+      />
+      {theme === "b" && <Keycaps />}
+      {theme === "h" && <Stamp />}
+      {theme === "i" && <Track />}
+      {theme === "j" && <Orbit />}
+    </div>
+  );
+}
+
+function Track() {
+  const path =
+    "M-85 158C-4 164 5 56 98 56H268Q344 56 384 133L483 334Q538 469 414 469H285C134 469 188 620 -63 591";
+  return (
+    <div className="track" aria-hidden="true">
+      <svg viewBox="0 0 540 540" fill="none">
+        <path d={path} stroke="#303030" strokeWidth="52" />
+        <path
+          d={path}
+          stroke="#fff"
+          strokeOpacity=".68"
+          strokeWidth="3"
+          strokeDasharray="14 13"
+        />
+      </svg>
+      <img src="/archive/racecar.webp" alt="" />
+      <img src="/archive/byte-cad.webp" alt="" />
+    </div>
+  );
+}
+function Orbit() {
+  return (
+    <div className="orbit" aria-hidden="true">
+      <svg viewBox="0 0 540 540" fill="none">
+        <g transform="rotate(-34 270 270)">
+          <ellipse
+            cx="270"
+            cy="270"
+            rx="305"
+            ry="142"
+            stroke="#ffffff77"
+            strokeWidth="1.5"
+          />
+          <ellipse
+            cx="270"
+            cy="270"
+            rx="340"
+            ry="179"
+            stroke="#ba0c2f"
+            strokeWidth="2"
+            strokeDasharray="4 7"
+          />
+          <circle cx="564" cy="308" r="9" fill="#ba0c2f" />
+          <circle cx="71" cy="377" r="7" fill="#fff" />
+        </g>
+        <path
+          d="M24 161 76 72 143 89 174 26"
+          stroke="#ffffff60"
+          strokeWidth="2"
+        />
+        {[
+          [24, 161],
+          [76, 72],
+          [143, 89],
+          [174, 26],
+          [390, 459],
+          [512, 339],
+          [241, 503],
+          [347, 39],
+          [488, 418],
+        ].map(([x, y], i) => (
+          <path
+            key={i}
+            d="M0 -19 Q2 -2 15 0 Q2 2 0 19 Q-2 2 -15 0 Q-2 -2 0 -19"
+            transform={`translate(${x} ${y}) scale(${i % 3 === 1 ? 1.25 : 0.56})`}
+            fill={i % 3 === 1 ? "#e21e43" : "white"}
+          />
+        ))}
+      </svg>
+      <img src="/archive/byte5.webp" alt="" />
     </div>
   );
 }
@@ -49,7 +140,7 @@ function Keycap({ red = false }: { red?: boolean }) {
   );
 }
 
-export function Keycaps() {
+function Keycaps() {
   return (
     <svg className="keycaps" viewBox="0 0 540 500" aria-hidden="true">
       <g transform="translate(88 61) rotate(-14) scale(.45)">
@@ -84,7 +175,7 @@ export function Keycaps() {
   );
 }
 
-export function Stamp() {
+function Stamp() {
   return (
     <div className="stamp" aria-hidden="true">
       <img src="/byte-12.png" alt="" />
