@@ -1,3 +1,4 @@
+import { useLocation } from "@tanstack/react-router";
 import { KIntro } from "./k";
 import { LIntro } from "./l";
 import { MIntro } from "./m";
@@ -127,6 +128,9 @@ function Intro() {
 
 export function Public() {
   const { page, theme } = useSite();
+  const sponsorContact = useLocation({
+    select: (location) => location.hash === "sponsorships",
+  });
   return (
     <>
       {page === "contact" ? (
@@ -140,8 +144,18 @@ export function Public() {
               "MyByte support",
               "Experiential learning",
             ].map((team, i) => (
-              <details key={team} open={i === 0}>
+              <details
+                key={team}
+                id={i === 1 ? "sponsorships" : undefined}
+                open={i === (sponsorContact ? 1 : 0)}
+              >
                 <summary>{team}</summary>
+                {i === 1 && theme === "n" && (
+                  <p>
+                    Tell us which event interests you and whether you want to
+                    sponsor a challenge, lead a workshop or mentor students.
+                  </p>
+                )}
                 <span>
                   <Mail size={18} />
                   {["hello", "partners", "support", "el"][i]}@ugahacks.example
@@ -185,7 +199,13 @@ export function Public() {
           <div>
             <b>Get involved</b>
             <Go page="register">Register for UGAHacks 12</Go>
-            <Go page="contact">Become a sponsor</Go>
+            {theme === "n" ? (
+              <Go page="" hash="sponsors">
+                Become a sponsor
+              </Go>
+            ) : (
+              <Go page="contact">Become a sponsor</Go>
+            )}
           </div>
         </div>
       </footer>

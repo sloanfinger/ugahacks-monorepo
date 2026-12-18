@@ -16,6 +16,7 @@ import {
 import { QRCodeSVG } from "qrcode.react";
 import { Button } from "./components/ui/button";
 import { Go, useGo, useSite } from "./navigation";
+import { venue } from "./events";
 import { Art } from "./art";
 import { Progress, Reflection, totals } from "./progress";
 
@@ -101,6 +102,7 @@ function Pass() {
   );
 }
 function Dashboard() {
+  const { theme } = useSite();
   const { person, registration } = useData();
   return (
     <div className="wrap page">
@@ -118,7 +120,7 @@ function Dashboard() {
             </p>
             <p>
               <MapPin />
-              Tate Student Center
+              {venue(theme)}
             </p>
             <Button asChild>
               <Go page={registration ? "confirmation" : "register"}>
@@ -373,13 +375,14 @@ function Register() {
   );
 }
 function Confirmation() {
+  const { theme } = useSite();
   const { registration } = useData();
   return (
     <div className="wrap page narrow">
       <div className="panel confirmation">
         <CheckCircle2 size={54} />
         <h1>You're registered!</h1>
-        <p>UGAHacks 12 · Feb 5 to 7, 2027 · Tate Student Center</p>
+        <p>UGAHacks 12 · Feb 5 to 7, 2027 · {venue(theme)}</p>
         <p>
           {registration
             ? "Your registration is saved for this demo."

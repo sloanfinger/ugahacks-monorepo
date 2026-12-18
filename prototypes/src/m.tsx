@@ -5,6 +5,7 @@ import {
   CalendarDays,
   MapPin,
 } from "lucide-react";
+import { StudioInvitation, StudioSections } from "./n-home";
 import { useState } from "react";
 import {
   ByteLayer,
@@ -185,9 +186,9 @@ export function MIntro({ collaborative }: { collaborative: boolean }) {
           <div className="m-lettering">
             {collaborative ? <ByteLayer /> : <Illustrator />}
             <h1>
-              Make it <br />
+              {collaborative ? "Boot Up Your" : "Make it"} <br />
               <span>
-                together.
+                {collaborative ? "Dreams." : "together."}
                 <i aria-hidden="true" />
                 <i aria-hidden="true" />
                 {collaborative && <Cursor name="Kai" />}
@@ -195,50 +196,60 @@ export function MIntro({ collaborative }: { collaborative: boolean }) {
             </h1>
             <Sketch collaborative={collaborative} />
           </div>
-          <p>A 36-hour hackathon at the University of Georgia</p>
-          <div className="event-meta">
-            <span>
-              <CalendarDays /> Feb 5 to 7, 2027
-            </span>
-            <span>
-              <MapPin /> Tate Student Center
-            </span>
-          </div>
-          <div className="actions">
-            <Button asChild>
-              <Go className="announcement" page="register">
-                Register for UGAHacks 12 <ArrowUpRight />
-              </Go>
-            </Button>
-            <Go page="" hash="about">
-              Learn more about UGAHacks <ArrowDown size={17} />
-            </Go>
-          </div>
+          {collaborative ? (
+            <StudioInvitation />
+          ) : (
+            <>
+              <p>A 36-hour hackathon at the University of Georgia</p>
+              <div className="event-meta">
+                <span>
+                  <CalendarDays /> Feb 5 to 7, 2027
+                </span>
+                <span>
+                  <MapPin /> Tate Student Center
+                </span>
+              </div>
+              <div className="actions">
+                <Button asChild>
+                  <Go className="announcement" page="register">
+                    Register for UGAHacks 12 <ArrowUpRight />
+                  </Go>
+                </Button>
+                <Go page="" hash="about">
+                  Learn more about UGAHacks <ArrowDown size={17} />
+                </Go>
+              </div>
+            </>
+          )}
         </div>
         {collaborative && (
           <MotionButton paused={paused} onClick={() => setPaused(!paused)} />
         )}
       </div>
-      <section id="about">
-        <div className="wrap">
-          <h2>About UGAHacks</h2>
-          <p>
-            Two roommates organized our first programming sleepover in 2015.
-            Today, our student-run nonprofit brings hundreds of students to
-            Athens, Georgia, each year.
-          </p>
-          <div>
+      {collaborative ? (
+        <StudioSections />
+      ) : (
+        <section id="about">
+          <div className="wrap">
+            <h2>About UGAHacks</h2>
             <p>
-              Meet a mentor, try a workshop and build a project with friends.
-              UGA students can track eligible workshops and club activities in
-              MyByte.
+              Two roommates organized our first programming sleepover in 2015.
+              Today, our student-run nonprofit brings hundreds of students to
+              Athens, Georgia, each year.
             </p>
-            <Go page="el">
-              Explore EL progress <ArrowRight size={16} />
-            </Go>
+            <div>
+              <p>
+                Meet a mentor, try a workshop and build a project with friends.
+                UGA students can track eligible workshops and club activities in
+                MyByte.
+              </p>
+              <Go page="el">
+                Explore EL progress <ArrowRight size={16} />
+              </Go>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
     </>
   );
 }

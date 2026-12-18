@@ -8,6 +8,7 @@
 @import "./l.css";
 @import "./m.css";
 @import "./n.css";
+@import "./n-home.css";
 @font-face {
   font-family: Geist;
   src: url("@fontsource-variable/geist/files/geist-latin-wght-normal.woff2");

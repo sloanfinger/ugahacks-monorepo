@@ -172,7 +172,7 @@ export function Compare() {
   );
 }
 export function Header() {
-  const { page, pair } = useSite();
+  const { page, pair, theme } = useSite();
   const [open, setOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const internal = !["", "contact", "sign-in", "sign-up"].includes(page);
@@ -229,7 +229,13 @@ export function Header() {
               <Go page="" hash="team">
                 Team
               </Go>
-              <Go page="contact">Contact</Go>
+              {theme === "n" ? (
+                <Go page="" hash="sponsors">
+                  Sponsors
+                </Go>
+              ) : (
+                <Go page="contact">Contact</Go>
+              )}
               <Go page="el">EL progress</Go>
             </>
           )}

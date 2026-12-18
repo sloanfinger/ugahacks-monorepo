@@ -335,3 +335,7 @@ export const academicYears = [
     profiles: events.filter((event) => event.team === team),
   };
 });
+
+export function venue(theme: string) {
+  return theme === "n" ? "Miller Learning Center" : "Tate Student Center";
+}

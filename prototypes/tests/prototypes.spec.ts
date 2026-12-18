@@ -356,8 +356,89 @@ test("Shared Studio keeps the original Byte and respects reduced motion", async 
     "100%",
   );
   await expect(
-    shared.getByRole("heading", { name: "Make it together." }),
+    shared.getByRole("heading", { name: "Boot Up Your Dreams." }),
   ).toBeVisible();
+});
+
+test("Shared Studio links students and sponsors to the right next step", async ({
+  page,
+}) => {
+  await page.goto("/n/");
+  const feature = page.getByRole("region", { name: "UGAHacks 12" });
+  await expect(feature).toContainText("Miller Learning Center");
+  await expect(page.locator(".m-canvas")).toContainText(
+    "Create. Inspire. Code.",
+  );
+  await feature.getByRole("link", { name: "Register now" }).click();
+  await page.getByRole("button", { name: "Continue" }).click();
+  await page.getByRole("button", { name: "Continue" }).click();
+  await page.getByRole("button", { name: "Confirm registration" }).click();
+  await expect(page.locator(".confirmation")).toContainText(
+    "Miller Learning Center",
+  );
+  await page.getByText("Go to dashboard").click();
+  await expect(page.locator(".event-card")).toContainText(
+    "Miller Learning Center",
+  );
+
+  await page.goto("/n/");
+  await page.locator(".m-canvas").getByText("Become a sponsor").click();
+  await expect(page.locator("#sponsors-title")).toBeInViewport();
+  await page.getByText("Talk to our sponsorship team").click();
+  const contact = page.locator("#sponsorships");
+  await expect(contact).toBeInViewport();
+  await expect(contact.getByText("partners@ugahacks.example")).toBeVisible();
+});
+
+test("Shared Studio shows the organizers and events for each program", async ({
+  page,
+}) => {
+  await page.goto("/n/");
+  const archive = page.locator("#events");
+  const team = archive.locator("#team");
+  for (const [name, year, count] of [
+    ["UGAHacks 11", "2025/26", 38],
+    ["Make Week", "2024/25", 38],
+    ["CADathon", "2026/27", 40],
+  ] as const) {
+    await page.getByText("Explore " + name).click();
+    await expect(archive.locator("#events-title")).toBeInViewport();
+    await expect(archive.locator(".year-caption strong")).toHaveText(year);
+    await expect(archive.locator(".recaps")).toContainText(name);
+    await expect(team.locator("li")).toHaveCount(count);
+    await archive.getByText(count + " organizers").click();
+    await expect(
+      team.getByRole("heading", { name: "Meet the " + year + " team" }),
+    ).toBeInViewport();
+    await team.getByText("Change year").click();
+    await expect(archive.locator("#events-title")).toBeInViewport();
+  }
+  await expect(archive.locator(".recap h3")).toHaveText([
+    "CADathon",
+    "UGAHacks 12",
+  ]);
+  await archive.getByRole("button", { name: "Previous academic year" }).click();
+  await expect(archive.locator(".recap h3")).toHaveText(["UGAHacks 11"]);
+  await expect(team.locator("#team-title")).toHaveText("Meet the 2025/26 team");
+});
+
+test("Program links in Shared Studio change both academic years", async ({
+  page,
+}) => {
+  await page.goto("/compare?left=m&right=n#about");
+  const m = page.frameLocator("iframe").first();
+  const n = page.frameLocator("iframe").last();
+  await n.getByText("Explore Make Week").click();
+  await expect(
+    m.getByLabel("Team by academic year").locator("option:checked"),
+  ).toHaveText("2024/25 team");
+  for (const preview of [m, n]) {
+    await expect(preview.locator("#events-title")).toBeInViewport();
+    await expect(preview.locator(".recap h3")).toHaveText([
+      "Makeathon III · Make Week",
+      "UGAHacks X",
+    ]);
+  }
 });
 
 test("Shared Studio can pause and resume the entire animation by keyboard", async ({

@@ -1,0 +1,333 @@
+.n .m-canvas {
+  padding-block: clamp(72px, 6vw, 90px) 58px;
+}
+.n .m-canvas h1 {
+  font-size: min(7.2vw, 92px);
+  letter-spacing: -0.045em;
+}
+.n .m-canvas h1 > span {
+  margin-top: 0.22em;
+  font-size: 1.27em;
+  letter-spacing: -0.025em;
+}
+.n .m-canvas .studio-mission {
+  max-width: 52ch;
+  margin: 9px auto 26px;
+  font-size: clamp(16px, 1.5vw, 18px);
+  font-weight: 450;
+  color: var(--muted-foreground);
+}
+.n :is(.case-file, #about, #sponsors) {
+  padding-block: clamp(54px, 6vw, 86px);
+}
+.n :is(.case-file, #about, #sponsors) h2 {
+  font-size: clamp(32px, 3.65vw, 48px);
+  text-wrap: balance;
+}
+.n :is(.case-file, #sponsors) .wrap,
+.n .studio-story {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7%;
+  align-items: center;
+}
+.n .case-file {
+  background: #1c1c1c;
+  border-block: 1px solid var(--border);
+}
+.n .case-art {
+  position: relative;
+  transform: rotate(-3deg);
+  border: 7px solid #fff9e9;
+  box-shadow: 4px 9px 0 #0005;
+}
+.n .case-art:before,
+.n .case-art:after {
+  content: "";
+  position: absolute;
+  top: -5%;
+  left: -8%;
+  width: 32%;
+  height: 12%;
+  background: #eee3c4ce;
+  transform: rotate(-24deg);
+  clip-path: polygon(
+    0 0,
+    99% 0,
+    97% 35%,
+    100% 60%,
+    97% 85%,
+    99% 100%,
+    0% 100%,
+    3% 75%,
+    0 66%,
+    2% 28%
+  );
+}
+.n .case-art:after {
+  inset: auto -8% -5% auto;
+  transform: rotate(-21deg);
+}
+.n .case-art img {
+  aspect-ratio: 1.7;
+  object-fit: cover;
+  object-position: 50% 62%;
+  width: 100%;
+}
+.n .case-file .event-meta {
+  margin-block: 16px 20px;
+  font-size: 15px;
+}
+.n .case-file p + p {
+  margin-top: 12px;
+}
+.n :is(.case-file, #sponsors) [data-slot] {
+  border-radius: 40px;
+  padding: 14px 24px;
+  margin-top: 24px;
+}
+.n #about {
+  display: block;
+  background: var(--background);
+}
+.n .studio-story {
+  grid-template-columns: 0.8fr 1.2fr;
+}
+.n .studio-story p {
+  font-size: 17px;
+}
+.n .programs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5%;
+  margin-block: 40px;
+}
+.n .programs article {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  border-top: 2px solid var(--primary);
+  padding-top: 26px;
+}
+.n .programs img {
+  width: 82px;
+  height: 82px;
+  object-fit: contain;
+  object-position: left;
+  transform: rotate(-5deg);
+}
+.n .programs article:nth-child(2) img {
+  transform: rotate(6deg);
+}
+.n .programs h3 {
+  font:
+    800 28px/1.15 Raleway,
+    sans-serif;
+  margin: 20px 0 10px;
+}
+.n .programs a {
+  margin-top: auto;
+  padding-top: 18px;
+}
+.n .studio-el {
+  border-top: 1px solid var(--border);
+  padding-top: 22px;
+}
+.n #sponsors {
+  background: var(--primary);
+}
+.n #sponsors p {
+  color: white;
+  margin-top: 16px;
+}
+.n #sponsors [data-slot] {
+  background: white;
+  color: #171717;
+}
+.n .sponsor-recap {
+  padding-left: 11%;
+  border-left: 1px solid #ffffff70;
+}
+.n .sponsor-recap h3 {
+  font-size: 20px;
+}
+.n .sponsor-recap dl {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+.n .sponsor-recap dl > div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+.n .sponsor-recap dd {
+  font-weight: 800;
+  line-height: 1.1;
+  font-size: clamp(36px, 4.4vw, 66px);
+  letter-spacing: -0.045em;
+}
+.n .yearbook {
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--primary);
+  background: var(--card);
+  border-radius: 6px 6px 28px 6px;
+  padding: 0 clamp(20px, 3vw, 40px);
+}
+.n .year-caption {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding-block: 22px;
+}
+.n .year-caption strong {
+  font-size: clamp(22px, 2.2vw, 30px);
+  font-weight: 760;
+  letter-spacing: -0.035em;
+}
+.n .year-caption span {
+  color: var(--muted-foreground);
+}
+.n .year-caption a {
+  margin-left: auto;
+}
+.n .recap {
+  background: var(--background);
+}
+.n .recap a {
+  margin-top: 16px;
+}
+.n #events #team {
+  border: 0;
+  padding: 38px 0;
+}
+.n #team-title {
+  font-size: clamp(26px, 2.6vw, 36px);
+}
+.n #team .between {
+  margin-bottom: 22px;
+}
+.n #team .between a {
+  font-size: 14px;
+}
+.n .team-group {
+  grid-template-columns: minmax(150px, 1fr) 5fr;
+  padding-block: 26px;
+}
+.n .team-group:last-child {
+  padding-bottom: 0;
+}
+.n .team-group h3 {
+  font-size: 20px;
+}
+.n .team-group svg {
+  width: 62px;
+  border-radius: 12px;
+}
+.n .contact details p {
+  margin-top: 16px;
+  font-size: 16px;
+}
+@media (max-width: 1040px) {
+  .n .team-group {
+    grid-template-columns: 1fr;
+  }
+  .n .sponsor-recap {
+    padding-left: 7%;
+  }
+}
+@media (max-width: 850px) {
+  .n :is(.case-file, #sponsors) .wrap,
+  .n .studio-story {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .n :is(.case-file, #about, #sponsors) .wrap {
+    max-width: 600px;
+  }
+  .n .case-art {
+    width: 88%;
+    margin: 8px auto 18px;
+  }
+  .n .sponsor-recap {
+    padding: 24px 0 0;
+    border: 0;
+    border-top: 1px solid #ffffff70;
+  }
+  .n .programs {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin: 28px 0;
+  }
+  .n .programs article {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    column-gap: 18px;
+    align-items: center;
+    padding-top: 20px;
+  }
+  .n .programs img {
+    width: 64px;
+    height: 64px;
+  }
+  .n .programs h3 {
+    margin: 0;
+    font-size: 26px;
+  }
+  .n .programs p,
+  .n .programs a {
+    grid-column: 1/-1;
+    padding-top: 12px;
+  }
+}
+@media (max-width: 600px) {
+  .n .m-canvas {
+    padding-block: 25px 54px;
+  }
+  .n .m-canvas h1 {
+    font-size: 13.3vw;
+  }
+  .n .m-canvas .studio-mission {
+    max-width: 36ch;
+    margin-bottom: 22px;
+  }
+  .n .m-canvas .actions {
+    flex-direction: column;
+  }
+  .n .yearbook {
+    margin-inline: -3%;
+    padding-inline: 4%;
+  }
+  .n .year-caption {
+    gap: 12px;
+    font-size: 14px;
+    flex-wrap: wrap;
+  }
+  .n .year-caption strong {
+    font-size: 20px;
+  }
+  .n .year-caption a {
+    gap: 4px;
+  }
+  .n .event-copy {
+    padding: 18px;
+  }
+  .n #events-title {
+    font-size: clamp(23px, 6.7vw, 32px);
+  }
+  .n #events .actions {
+    gap: 6px;
+  }
+  .n #events .actions button {
+    width: 36px;
+    height: 36px;
+  }
+  .n #team .between {
+    gap: 12px;
+  }
+  .n #team-title {
+    font-size: 22px;
+  }
+  .n .sponsor-recap dt {
+    font-size: 14px;
+  }
+}
