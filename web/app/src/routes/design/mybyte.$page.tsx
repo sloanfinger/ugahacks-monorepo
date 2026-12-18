@@ -68,7 +68,7 @@ function MyByteExample() {
               </CardHeader>
               <CardFooter>
                 <Button asChild variant="inverted">
-                  <Link to="/design">
+                  <Link to="/design" activeOptions={{ exact: true }}>
                     Back to the design system
                     <ArrowRightIcon />
                   </Link>

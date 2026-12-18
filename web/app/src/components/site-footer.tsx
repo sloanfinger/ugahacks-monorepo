@@ -23,6 +23,8 @@ export function SiteFooter({ groups }: { groups: readonly FooterGroup[] }) {
             {group.links.map(({ label, link }) => (
               <Link
                 key={label}
+                // Otherwise every link to a section of this page would look current.
+                activeOptions={{ includeHash: link.hash !== undefined }}
                 {...link}
                 className="w-fit text-sm text-muted-foreground underline-offset-5 hover:underline"
               >

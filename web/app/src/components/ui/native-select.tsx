@@ -20,7 +20,7 @@ function NativeSelect({
       <select
         data-slot="native-select"
         data-size={size}
-        className="min-h-13.5 w-full min-w-0 appearance-none truncate rounded-md border border-input bg-card py-2.5 pr-10 pl-4 text-base disabled:cursor-not-allowed aria-invalid:border-destructive data-[size=sm]:min-h-11 data-[size=sm]:py-1.5 data-[size=sm]:pl-3 data-[size=sm]:text-ui data-[size=sm]:font-medium"
+        className="min-h-13.5 w-full min-w-0 appearance-none truncate rounded-md border border-input bg-card py-3.5 pr-10 pl-4 text-base font-[450] text-foreground disabled:cursor-not-allowed aria-invalid:border-destructive data-[size=sm]:min-h-11 data-[size=sm]:py-1.5 data-[size=sm]:pl-3 data-[size=sm]:text-ui data-[size=sm]:font-medium"
         {...props}
       />
       <ChevronDownIcon

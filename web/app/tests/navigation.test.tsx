@@ -78,6 +78,23 @@ test("a drawer link changes the page, closes the drawer and marks the page", asy
   expect(current.map((link) => link.textContent)).toEqual(["EL progress"]);
 });
 
+test.each([
+  ["/design", 0],
+  ["/design#type", 2],
+  ["/design/mybyte/profile", 2],
+])(
+  "at %s, only links to that address are marked current",
+  async (path, count) => {
+    await open(path);
+    const current = screen
+      .getAllByRole("link")
+      .filter((link) => link.hasAttribute("aria-current"));
+    expect(current.map((link) => link.getAttribute("href"))).toEqual(
+      Array(count).fill(path),
+    );
+  },
+);
+
 test("pressing the active view again keeps it on", async () => {
   const { user } = await open("/design");
   const all = screen.getByRole("radio", { name: "All clubs" });
