@@ -366,7 +366,9 @@
   padding: clamp(54px, 6vw, 88px) 0;
 }
 .n #team-title {
-  font-size: clamp(26px, 2.6vw, 36px);
+  font-size: 16px;
+  font-weight: 650;
+  color: var(--muted-foreground);
 }
 .n #team .between {
   flex-direction: column;
@@ -562,9 +564,7 @@
   .n #events-title {
     font-size: clamp(23px, 6.7vw, 32px);
   }
-  .n #team-title {
-    font-size: 22px;
-  }
+
   .n .sponsor-recap dt {
     font-size: 14px;
   }

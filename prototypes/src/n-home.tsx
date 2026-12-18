@@ -144,11 +144,11 @@ function Programs() {
             </p>
           </div>
           <div>
-            <Go page="partners">
+            <Go page="events" hash="partners">
               Browse partner events <ArrowRight size={16} />
             </Go>
-            <Go page="el">
-              Explore EL progress <ArrowRight size={16} />
+            <Go page="el-credit">
+              How EL credit works <ArrowRight size={16} />
             </Go>
           </div>
         </div>

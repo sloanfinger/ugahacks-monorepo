@@ -1,4 +1,5 @@
-import { useLayoutEffect, useRef } from "react";
+import { Management } from "./manage";
+import { useLayoutEffect, useRef, useState } from "react";
 import { useControls, useData, type Person } from "./demo";
 import {
   ArrowRight,
@@ -6,6 +7,7 @@ import {
   CheckCircle2,
   ChevronRight,
   FileSpreadsheet,
+  Download,
   GraduationCap,
   ScanLine,
   UserRound,
@@ -157,17 +159,19 @@ function Dashboard() {
           </Go>
         </section>
       </div>
-      <div className="staff">
-        <span>Organizer previews</span>
-        <Go page="attendance">
-          <FileSpreadsheet />
-          Attendance
-        </Go>
-        <Go page="scanner">
-          <ScanLine />
-          Scanner
-        </Go>
-      </div>
+      {theme !== "n" && (
+        <div className="staff">
+          <span>Organizer previews</span>
+          <Go page="attendance">
+            <FileSpreadsheet />
+            Attendance
+          </Go>
+          <Go page="scanner">
+            <ScanLine />
+            Scanner
+          </Go>
+        </div>
+      )}
     </div>
   );
 }
@@ -403,12 +407,43 @@ function Confirmation() {
 function Organizer() {
   const { page } = useSite();
   const scan = page === "scanner";
-  const [done, setDone] = useControls().done;
+  const {
+    workspace: { org, programs, imports, setImports, checkedIn, setCheckedIn },
+  } = useData();
+  const choices = [
+    {
+      id: org,
+      title: org === "UGAHacks" ? "UGAHacks 12" : "Intro to circuits",
+    },
+    ...programs.filter((p) => p.owner === org && p.published),
+  ];
+  const [event, setEvent] = useState<string>(org);
+  const done = scan ? checkedIn : imports.includes(event);
+  function setDone(value: boolean) {
+    if (scan) setCheckedIn(value);
+    else
+      setImports((list) =>
+        value ? [...list, event] : list.filter((id) => id !== event),
+      );
+  }
   return (
     <div className="wrap page narrow">
       <h1>{scan ? "Check-in scanner" : "Attendance"}</h1>
       <section className="panel form">
-        <h2>{scan ? "UGAHacks 12" : "Intro to circuits"}</h2>
+        {scan ? (
+          <h2>UGAHacks 12</h2>
+        ) : (
+          <label>
+            {org} event
+            <select value={event} onChange={(e) => setEvent(e.target.value)}>
+              {choices.map((item) => (
+                <option key={item.id} value={item.id}>
+                  {item.title}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
         {scan ? (
           <>
             <div className="scan">
@@ -425,7 +460,7 @@ function Organizer() {
           </>
         ) : (
           <>
-            <p>attendance.csv · 4 rows · 2 ready</p>
+            <p>attendance.csv · 4 rows · {done ? "2 imported" : "2 ready"}</p>
             <ul>
               {["alex", "sky", "alex", "pat"].map((name, i) => (
                 <li className="between csv" key={i}>
@@ -450,8 +485,23 @@ function Organizer() {
             <Button onClick={() => setDone(!done)}>
               {done ? "Reset preview" : "Import 2 rows"}
             </Button>
+            {done && (
+              <a
+                download={"attendance-" + event + ".csv"}
+                href={
+                  "data:text/csv;charset=utf-8," +
+                  encodeURIComponent(
+                    "Email,Status\nalex@example.com,Verified\nsky@example.com,Verified",
+                  )
+                }
+              >
+                <Download size={16} />
+                Export verified attendance
+              </a>
+            )}
           </>
         )}
+        {scan && <Go page="attendees">View registrations</Go>}
         <Go page="dashboard">Back to dashboard</Go>
       </section>
     </div>
@@ -459,7 +509,7 @@ function Organizer() {
 }
 export function Student() {
   const { page } = useSite();
-  const { entries, save } = useData();
+  const { entries, save, workspace } = useData();
   switch (page) {
     case "sign-in":
     case "sign-up":
@@ -479,8 +529,8 @@ export function Student() {
       return <Reflection entries={entries} save={save} />;
     case "scanner":
     case "attendance":
-      return <Organizer />;
+      return <Organizer key={workspace.org} />;
     default:
-      return null;
+      return <Management />;
   }
 }

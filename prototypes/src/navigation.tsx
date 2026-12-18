@@ -48,7 +48,8 @@ export const designs = [
 ];
 export const pages = {
   "": "Homepage",
-  partners: "Partner events",
+  events: "Events",
+  "el-credit": "EL credit",
   contact: "Contact",
   "sign-in": "Sign in",
   "sign-up": "Sign up",
@@ -59,6 +60,10 @@ export const pages = {
   el: "EL progress",
   reflection: "Write reflection",
   revision: "Edit reflection",
+  manage: "Manage events",
+  permissions: "Permissions",
+  reviews: "Review reflections",
+  attendees: "Registrations",
   attendance: "Attendance preview",
   scanner: "Check-in scanner",
 };
@@ -173,13 +178,16 @@ export function Compare() {
     </details>
   );
 }
+export function isPortal(page: Page) {
+  return !["", "events", "el-credit", "contact", "sign-in", "sign-up"].includes(
+    page,
+  );
+}
 export function Header() {
   const { page, pair, theme } = useSite();
   const [open, setOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
-  const internal = !["", "partners", "contact", "sign-in", "sign-up"].includes(
-    page,
-  );
+  const internal = isPortal(page);
   const studio = theme === "n";
   const { signedIn, setSignedIn } = useData();
   const studentLinks = (
@@ -238,13 +246,24 @@ export function Header() {
               <Go page="" hash="about">
                 About
               </Go>
-              <Go page="" hash="events">
-                {studio ? "Our events" : "Events"}
-              </Go>
-              {studio && <Go page="partners">Partner events</Go>}
-              <Go page="" hash="team">
-                Team
-              </Go>
+              {studio ? (
+                <>
+                  <Go page="events">Events</Go>
+                  <Go page="" hash="events">
+                    Organizers
+                  </Go>
+                  <Go page="el-credit">EL credit</Go>
+                </>
+              ) : (
+                <>
+                  <Go page="" hash="events">
+                    Events
+                  </Go>
+                  <Go page="" hash="team">
+                    Team
+                  </Go>
+                </>
+              )}
               {studio ? (
                 <Go page="" hash="sponsors">
                   Sponsors
@@ -282,11 +301,6 @@ export function Header() {
           </a>
         )}
       </div>
-      {studio && internal && (
-        <nav aria-label="MyByte" className="student-nav">
-          <div className="wrap">{studentLinks}</div>
-        </nav>
-      )}
     </header>
   );
 }

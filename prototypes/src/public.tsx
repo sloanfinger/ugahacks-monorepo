@@ -1,5 +1,5 @@
 import { useData } from "./demo";
-import { PartnerEvents } from "./partners";
+import { EventsPage, CreditGuide } from "./partners";
 import { useLocation } from "@tanstack/react-router";
 import { KIntro } from "./k";
 import { LIntro } from "./l";
@@ -131,13 +131,20 @@ function Intro() {
 export function Public() {
   const { page, theme } = useSite();
   const { signedIn } = useData();
-  const sponsorContact = useLocation({
-    select: (location) => location.hash === "sponsorships",
+  const contactSection = useLocation({
+    select: (location) =>
+      location.hash === "sponsorships"
+        ? 1
+        : location.hash === "learning"
+          ? 3
+          : 0,
   });
   return (
     <>
-      {page === "partners" ? (
-        <PartnerEvents />
+      {page === "el-credit" ? (
+        <CreditGuide />
+      ) : page === "events" ? (
+        <EventsPage />
       ) : page === "contact" ? (
         <div className="wrap split contact">
           <div>
@@ -151,8 +158,8 @@ export function Public() {
             ].map((team, i) => (
               <details
                 key={team}
-                id={i === 1 ? "sponsorships" : undefined}
-                open={i === (sponsorContact ? 1 : 0)}
+                id={i === 1 ? "sponsorships" : i === 3 ? "learning" : undefined}
+                open={i === contactSection}
               >
                 <summary>{team}</summary>
                 {i === 1 && theme === "n" && (
@@ -188,12 +195,9 @@ export function Public() {
             <Go page="" hash="about">
               About us
             </Go>
-            <Go page="" hash="events">
-              {theme === "n" ? "Our events" : "Events"}
-            </Go>
-            {theme === "n" && <Go page="partners">Partner events</Go>}
-            <Go page="" hash="team">
-              Team
+            <Go page="events">Events</Go>
+            <Go page="" hash={theme === "n" ? "events" : "team"}>
+              Organizers
             </Go>
           </div>
           <div>
@@ -201,6 +205,7 @@ export function Public() {
             <Go page={theme === "n" && signedIn ? "dashboard" : "sign-in"}>
               MyByte
             </Go>
+            <Go page="el-credit">EL credit</Go>
             <Go page="el">EL progress</Go>
             <Go page="contact">Contact us</Go>
           </div>

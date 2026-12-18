@@ -11,7 +11,7 @@ async function check(page: Page, name: string) {
     await page.mouse.move(0, 0);
     await page.screenshot({
       path: "screenshots/" + test.info().project.name + "/" + name + ".png",
-      fullPage: true,
+      fullPage: name !== "n/organizer-nav",
     });
   }
   const { violations } = await new AxeBuilder({ page })
@@ -113,6 +113,9 @@ test("Keyboard navigation and narrow screens", async ({ page }) => {
     await page.keyboard.press("Escape");
     await expect(menu).toBeFocused();
     if (theme === "n") {
+      await page
+        .getByRole("button", { name: "MyByte navigation" })
+        .press("Enter");
       await page
         .getByRole("navigation", { name: "MyByte" })
         .getByText("Dashboard")
@@ -286,7 +289,10 @@ test("All designs keep the dark theme, MLH badge and student flows", async ({
     await page.goto("/" + theme + "/");
     await expect(page.locator("main h1")).toHaveCount(1);
     await expect(page.locator("#about")).toBeVisible();
-    await expect(page.locator("#about a[href$='/el']")).toBeVisible();
+    const aboutLink = page.locator(
+      theme === "n" ? "#about a[href$='/el-credit']" : "#about a[href$='/el']",
+    );
+    await expect(aboutLink).toBeVisible();
     const badge = page.getByRole("link", {
       name: /Major League Hacking official 2027/,
     });
@@ -328,7 +334,8 @@ test("All designs keep the dark theme, MLH badge and student flows", async ({
         "0px",
       );
     }
-    await page.locator("#about a[href$='/el']").click();
+    await aboutLink.click();
+    if (theme === "n") await page.getByText("Check my progress").click();
     await expect(page.locator(".overview .meter")).toHaveCount(2);
     await expect(page.locator(".ledger > ul > .activity")).toHaveCount(6);
     await page.goto("/" + theme + "/");
@@ -419,10 +426,8 @@ test("Shared Studio shows the organizers and events for each program", async ({
     await expect(archive.locator(".recaps")).toContainText(name);
     await expect(team.locator("li")).toHaveCount(count);
     await archive.getByText(count + " organizers").click();
-    await expect(
-      team.getByRole("heading", { name: "Meet the " + year + " team" }),
-    ).toBeInViewport();
-    await team.getByText("Back to events").click();
+    await expect(team.getByText(year + " roster")).toBeInViewport();
+    await team.getByText("Back to timeline").click();
     await expect(archive.locator("#events-title")).toBeInViewport();
   }
   await expect(archive.locator(".recap h3")).toHaveText([
@@ -431,7 +436,7 @@ test("Shared Studio shows the organizers and events for each program", async ({
   ]);
   await archive.getByRole("button", { name: "Previous academic year" }).click();
   await expect(archive.locator(".recap h3")).toHaveText(["UGAHacks 11"]);
-  await expect(team.locator("#team-title")).toHaveText("Meet the 2025–26 team");
+  await expect(team.locator("#team-title")).toHaveText("2025–26 roster");
 });
 
 test("Shared Studio keeps the latest year on the left and the timeline above the roster", async ({
@@ -451,7 +456,7 @@ test("Shared Studio keeps the latest year on the left and the timeline above the
     .getByRole("button", { name: "Previous academic year" })
     .press("Enter");
   const title = page.locator("#team-title");
-  await expect(title).toHaveText("Meet the 2025–26 team");
+  await expect(title).toHaveText("2025–26 roster");
   await expect(title).toBeInViewport();
   expect(
     await title.evaluate((el) => el.getBoundingClientRect().top),
@@ -463,7 +468,7 @@ test("Shared Studio keeps the latest year on the left and the timeline above the
   ).toContainText("Lead director");
   await years.last().press("Enter");
   await expect(years.last()).toBeInViewport({ ratio: 0.98 });
-  await expect(title).toHaveText("Meet the 2015–16 team");
+  await expect(title).toHaveText("2015–16 roster");
   await expect(title).toBeInViewport();
 });
 
@@ -769,22 +774,29 @@ test("Switch teams twice without leaving the comparison", async ({ page }) => {
   }
 });
 
+async function openRail(page: Page) {
+  const nav = page.getByRole("navigation", { name: "MyByte" });
+  if (!(await nav.isVisible()))
+    await page.getByRole("button", { name: "MyByte navigation" }).click();
+  return nav;
+}
+
 test("Shared Studio keeps site navigation in MyByte and distinguishes event hosts", async ({
   page,
 }) => {
   await page.goto("/n/sign-in");
   await page.getByRole("button", { name: "Sign in" }).click();
   const main = page.getByRole("navigation", { name: "Main" });
-  const student = page.getByRole("navigation", { name: "MyByte" });
+  const student = await openRail(page);
   await expect(student.getByText("Dashboard")).toBeVisible();
   await student.getByText("EL progress").click();
   await expect(page.locator("h1")).toHaveText("EL progress");
   const menu = page.getByRole("button", { name: "Menu" });
   if (await menu.isVisible()) await menu.click();
-  await expect(main.getByText("Our events")).toBeVisible();
+  await expect(main.getByText("Organizers")).toBeVisible();
   await expect(main.getByText("EL progress")).toHaveCount(0);
-  await main.getByText("Partner events").click();
-  await expect(page.locator("h1")).toHaveText("Partner events");
+  await main.getByText("Events").click();
+  await expect(page.locator("h1")).toHaveText("Events");
   await expect(page.locator(".partners article")).toHaveCount(4);
   await page.getByRole("button", { name: "UGA clubs" }).click();
   await expect(page.locator(".partners article")).toHaveCount(2);
@@ -794,9 +806,10 @@ test("Shared Studio keeps site navigation in MyByte and distinguishes event host
   await expect(page.getByText(/Wire a sensor/)).toHaveCount(0);
   await page.getByRole("button", { name: /Repair café/ }).press("Enter");
   await expect(page.getByText(/Bring a small/)).toBeVisible();
-  await page.getByText("See our events").click();
+  await page.getByText("Organizer archive").click();
   await expect(page.locator("#events-title")).toBeInViewport();
   await page.locator("header").getByText("MyByte", { exact: true }).click();
+  await openRail(page);
   await expect(student).toBeVisible();
   await student.getByText("Sign out").click();
   await expect(page.locator("h1")).toHaveText("Sign in");
@@ -828,4 +841,121 @@ test("Shared Studio opens organizer profiles with a pointer, touch and keyboard"
   await page.getByRole("button", { name: "Previous academic year" }).click();
   await page.locator(".person").first().press("Enter");
   await expect(page.getByRole("dialog")).toBeVisible();
+});
+
+test("Partner officers publish and withdraw a workshop on the EL calendar", async ({
+  page,
+}) => {
+  await page.goto("/n/manage");
+  await page.getByRole("button", { name: "Edit Build a light sensor" }).click();
+  await check(page, "n/event-editor");
+  await page.getByText("Cancel", { exact: true }).click();
+  await page.getByText("New event").click();
+  await page.getByLabel("Event name").fill("Microcontroller lab");
+  await page.getByLabel("Location or meeting link").fill("Engineering room 2");
+  await page.getByLabel("Public description").fill("Build an alarm.");
+  await page.getByLabel("EL involvement hours").fill("1.35");
+  await page.getByLabel("Visibility").selectOption("public");
+  await page.getByText("Save event").click();
+  await expect(page.getByLabel("EL involvement hours")).toBeVisible();
+  await page.getByLabel("EL involvement hours").fill("1.25");
+  await page.getByText("Save event").click();
+  await expect(page.getByRole("status")).toContainText("public calendar");
+  await page.getByRole("link", { name: "Public calendar" }).click();
+  await page.getByRole("button", { name: "Calendar", exact: true }).click();
+  await check(page, "n/calendar");
+  await page.getByLabel("EL credit only").check();
+  await expect(page.getByText("Portfolio feedback night")).toHaveCount(0);
+  await page.getByRole("button", { name: /day 31,/ }).click();
+  await expect(page.locator(".partners article")).toHaveCount(1);
+  await expect(page.locator(".partners article")).toContainText(
+    "1.25 h EL · SRO",
+  );
+  await page.getByRole("button", { name: "Next month" }).click();
+  await expect(page.getByText(/No events match/)).toBeVisible();
+  await page.goBack();
+  await page.getByRole("button", { name: "Edit Microcontroller lab" }).click();
+  await page.getByLabel("Visibility").selectOption("draft");
+  await page.getByText("Save event").click();
+  await page.getByRole("link", { name: "Public calendar" }).click();
+  await expect(page.locator(".partners article")).toHaveCount(4);
+});
+
+test("Officers have separate permissions and organizers check in a sample pass", async ({
+  page,
+}) => {
+  await page.goto("/n/dashboard");
+  const nav = await openRail(page);
+  if (await page.getByRole("dialog").isVisible()) {
+    await page.keyboard.press("Escape");
+    await expect(
+      page.getByRole("button", { name: "MyByte navigation" }),
+    ).toBeFocused();
+    await openRail(page);
+  }
+  await nav.getByText("Permissions").click();
+  await page.getByLabel("Officer email").fill("lee@example.com");
+  await page.getByLabel("Review reflections").check();
+  await page.getByText("Add officer").click();
+  await expect(page.getByRole("status")).toContainText("Saved permissions");
+  await page.getByLabel("Edit lee@example.com").click();
+  await page.getByLabel("Record attendance").check();
+  await page.getByText("Save permissions").click();
+  await expect(
+    page.getByText("Record attendance · Review reflections"),
+  ).toBeVisible();
+  await openRail(page);
+  await nav.getByLabel("Organization").selectOption("UGAHacks");
+  await expect(page.getByText("lee@example.com")).toHaveCount(0);
+  await nav.getByText("Dashboard").click();
+  await openRail(page);
+  await check(page, "n/organizer-nav");
+  await nav.getByText("Check-in scanner").click();
+  await page.getByText("Simulate scan").click();
+  await page.getByText("View registrations").click();
+  await expect(page.getByText("3 registered · 2 checked in")).toBeVisible();
+  await openRail(page);
+  await nav.getByLabel("Organization").selectOption("Robotics Club");
+  await expect(page.locator("h1")).toHaveText("Manage events");
+  await (await openRail(page)).getByText("Permissions").click();
+  await page.getByLabel("Edit lee@example.com").click();
+  await page.getByText("Remove access").click();
+  await expect(page.getByRole("status")).toContainText("Removed access");
+});
+
+test("Attendance exports follow the selected event and UGAHacks workshops stay separate", async ({
+  page,
+}) => {
+  await page.goto("/n/attendance");
+  const event = page.getByLabel("Robotics Club event");
+  await event.selectOption("sensor");
+  await page.getByText("Import 2 rows").click();
+  const download = page.waitForEvent("download");
+  await page.getByText("Export verified attendance").click();
+  expect((await download).suggestedFilename()).toBe("attendance-sensor.csv");
+  await event.selectOption("Robotics Club");
+  await expect(page.getByText("Export verified attendance")).toHaveCount(0);
+  await (await openRail(page)).getByText("Reflections").click();
+  await page.getByLabel("Decision").selectOption("Revision requested");
+  await page.getByText("Save review").click();
+  await expect(page.getByRole("status")).toContainText("Revision requested");
+  const nav = await openRail(page);
+  await nav.getByLabel("Organization").selectOption("UGAHacks");
+  await expect(page.getByRole("status")).toHaveText("Pending review");
+  await nav.getByText("Manage events").click();
+  await page
+    .getByRole("button", { name: "Edit Practice your project demo" })
+    .click();
+  await page.getByLabel("Visibility").selectOption("public");
+  await page.getByText("Save event").click();
+  await page.getByText("Public events").click();
+  await expect(page.locator("#workshops")).toContainText(
+    "Practice your project demo",
+  );
+  await expect(page.locator("#partners article")).toHaveCount(4);
+  await page.getByText("Read the EL guide").click();
+  await page.getByText("When do hours count?").click();
+  await expect(page.getByText(/stay pending for review/)).toBeVisible();
+  await page.getByText("Contact the EL team").click();
+  await expect(page.locator("#learning")).toContainText("el@ugahacks.example");
 });

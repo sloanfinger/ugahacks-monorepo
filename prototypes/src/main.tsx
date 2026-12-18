@@ -182,7 +182,8 @@ const prototype = createRoute({
     phone: input.phone === true || undefined,
   }),
   loader: ({ params }) => {
-    const page = params._splat ?? "";
+    const page =
+      params._splat === "partners" ? "events" : (params._splat ?? "");
     if (!designs.some((d) => d.id === params.theme) || !isPage(page))
       throw redirect({ to: "/" });
     return { theme: params.theme, page };

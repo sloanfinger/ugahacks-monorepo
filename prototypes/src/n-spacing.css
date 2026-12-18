@@ -12,27 +12,6 @@
 .n .bar nav a {
   white-space: nowrap;
 }
-.n .student-nav {
-  background: var(--card);
-  border-top: 1px solid var(--border);
-}
-.n .student-nav .wrap {
-  display: flex;
-  gap: clamp(18px, 3vw, 48px);
-}
-.n .student-nav a {
-  padding-block: 18px;
-  color: var(--muted-foreground);
-  font-size: 15px;
-  border-bottom: 3px solid transparent;
-}
-.n .student-nav a[aria-current] {
-  color: white;
-  border-color: var(--primary);
-}
-.n .student-nav a:last-child {
-  margin-left: auto;
-}
 .n #about,
 .n #events {
   background-image:
@@ -262,18 +241,6 @@
   }
 }
 @media (max-width: 540px) {
-  .n .student-nav .wrap {
-    width: 94%;
-    gap: 0;
-    justify-content: space-between;
-  }
-  .n .student-nav a {
-    font-size: clamp(12px, 3.6vw, 15px);
-    padding-block: 15px;
-  }
-  .n .student-nav a:last-child {
-    margin-left: 0;
-  }
   .n .staff {
     gap: 20px;
   }

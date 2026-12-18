@@ -25,6 +25,23 @@ function EventMark({ event }: { event: ArchiveEvent }) {
   return <img className={event.mark} src={src} alt="" />;
 }
 
+export function EventArt({ profile }: { profile: ArchiveEvent }) {
+  return (
+    <div className={"event-art " + profile.id}>
+      <img src={"/archive/" + profile.id + ".webp"} alt={profile.name} />
+      {profile.id === "cadathon" && (
+        <div className="race-logo" aria-hidden="true">
+          <EventMark event={profile} />
+          <div>
+            <span>UGA</span>HACKS
+            <img src="/archive/cd-flag.png" alt="" />
+          </div>
+          <b>Drive Design Forward</b>
+        </div>
+      )}
+    </div>
+  );
+}
 function Marks({ profiles }: { profiles: ArchiveEvent[] }) {
   return (
     <span className="year-marks" aria-hidden="true">
@@ -37,7 +54,7 @@ function Marks({ profiles }: { profiles: ArchiveEvent[] }) {
   );
 }
 
-function ArchiveLinks({ event }: { event: ArchiveEvent }) {
+export function ArchiveLinks({ event }: { event: ArchiveEvent }) {
   if (!("archive" in event)) return null;
   return (
     <div className="archive-links">
@@ -169,7 +186,7 @@ function Timeline({ unified }: { unified: boolean }) {
   if (unified)
     return (
       <>
-        <h2 id="events-title">Our events and teams</h2>
+        <h2 id="events-title">Organizers</h2>
         <div className="year-picker">
           {arrow(true)}
           {timeline}
@@ -206,19 +223,7 @@ export function Archive() {
     <div className="recaps" id="recap" aria-live="polite" aria-atomic="true">
       {group.profiles.map((profile) => (
         <article key={profile.id} className="recap">
-          <div className={"event-art " + profile.id}>
-            <img src={"/archive/" + profile.id + ".webp"} alt={profile.name} />
-            {profile.id === "cadathon" && (
-              <div className="race-logo" aria-hidden="true">
-                <EventMark event={profile} />
-                <div>
-                  <span>UGA</span>HACKS
-                  <img src="/archive/cd-flag.png" alt="" />
-                </div>
-                <b>Drive Design Forward</b>
-              </div>
-            )}
-          </div>
+          <EventArt profile={profile} />
           <div className="event-copy">
             <div className="event-title">
               <h3>{profile.name}</h3>
@@ -251,12 +256,14 @@ export function Archive() {
   const team = (
     <section id="team" aria-labelledby="team-title">
       <div className="between">
-        <h2 id="team-title">
-          {unified ? "Meet the " + group.range + " team" : "Meet the team"}
-        </h2>
+        {unified ? (
+          <span id="team-title">{group.range} roster</span>
+        ) : (
+          <h2 id="team-title">Meet the team</h2>
+        )}
         {unified ? (
           <Go page="" hash="events">
-            Back to events <ArrowUp size={16} />
+            Back to timeline <ArrowUp size={16} />
           </Go>
         ) : (
           <label className="roster-select">

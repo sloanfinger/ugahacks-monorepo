@@ -26,6 +26,7 @@ import {
   type Pair,
   type Page,
 } from "./navigation";
+import { Portal } from "./portal";
 import { Student } from "./student";
 import { Public } from "./public";
 import { PageControls } from "./demo";
@@ -63,13 +64,18 @@ export function SitePreview({ theme, page, pair }: SiteView) {
           Skip to content
         </a>
         <Header key={theme + page} />
-        <main id="content" tabIndex={-1} key={page}>
-          {page === "" || page === "contact" || page === "partners" ? (
-            <Public />
-          ) : (
-            <Student />
-          )}
-        </main>
+        <Portal key={page}>
+          <main id="content" tabIndex={-1} key={page}>
+            {page === "" ||
+            page === "contact" ||
+            page === "events" ||
+            page === "el-credit" ? (
+              <Public />
+            ) : (
+              <Student />
+            )}
+          </main>
+        </Portal>
       </div>
     </Site.Provider>
   );

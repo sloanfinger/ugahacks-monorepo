@@ -1,3 +1,4 @@
+import { useWorkspace } from "./workspace";
 import { createContext, useContext, useState, type ReactNode } from "react";
 import { Outlet } from "@tanstack/react-router";
 import { academicYears } from "./events";
@@ -26,6 +27,7 @@ function useDemo() {
     revision: "",
   });
   return {
+    workspace: useWorkspace(),
     signedIn,
     setSignedIn,
     person,
@@ -55,6 +57,10 @@ export function useData() {
 function usePageControls() {
   const { person, registration } = useData();
   return {
+    calendar: useState(false),
+    creditOnly: useState(false),
+    month: useState("2027-01"),
+    day: useState<string>(),
     partnerFilter: useState("All events"),
     partnerDetails: useState<string>(),
     step: useState(0),
@@ -66,7 +72,7 @@ function usePageControls() {
     name: useState(person.name),
     profile: useState(person),
     saved: useState(false),
-    done: useState(false),
+
     tier: useState(""),
     action: useState(false),
     reflection: useState<string>(),

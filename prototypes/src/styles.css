@@ -11,6 +11,7 @@
 @import "./n-home.css";
 @import "./partners.css";
 @import "./n-spacing.css";
+@import "./portal.css";
 @font-face {
   font-family: Geist;
   src: url("@fontsource-variable/geist/files/geist-latin-wght-normal.woff2");
