@@ -1,10 +1,10 @@
-.m {
+.studio {
   --radius: 8px;
   --weight: 840;
 }
 .art-m,
 .m-canvas,
-.m:has(.page, .auth, .contact) main {
+.studio:has(.page, .auth, .contact) main {
   background-color: #101010;
   background-image: radial-gradient(#373737 1.1px, transparent 1.25px);
   background-size: 21px 21px;
@@ -31,7 +31,7 @@
 .m-lettering {
   position: relative;
 }
-.m-lettering svg {
+.m-lettering > svg {
   position: absolute;
   width: 25%;
 }
@@ -43,7 +43,7 @@
   right: -2%;
   top: -6%;
 }
-.m .m-canvas h1 {
+.studio .m-canvas h1 {
   font-size: min(9.25vw, 118px);
   font-weight: 900;
   letter-spacing: -0.028em;
@@ -51,7 +51,7 @@
   line-height: 1;
   margin: 0 0 0.4em;
 }
-.m-canvas h1 span {
+.m-canvas h1 > span {
   display: inline-block;
   position: relative;
   background: var(--primary);
@@ -80,11 +80,11 @@
 .m-canvas i:first-child:after {
   top: -0.1em;
 }
-.m-canvas i:last-child:before,
-.m-canvas i:last-child:after {
+.m-canvas i:last-of-type:before,
+.m-canvas i:last-of-type:after {
   bottom: -0.1em;
 }
-.m .m-canvas p {
+.studio .m-canvas p {
   font-size: clamp(18px, 2vw, 23px);
   font-weight: 570;
   letter-spacing: -0.02em;
@@ -103,55 +103,55 @@
 .m-canvas .actions {
   font-size: 15px;
 }
-.m .m-canvas .announcement {
+.studio .m-canvas .announcement {
   border-radius: 30px;
   padding: 16px 25px;
 }
-.m #about {
+.studio #about {
   display: block;
   background: var(--primary);
   padding-block: 54px;
 }
-.m #about .wrap {
+.studio #about .wrap {
   display: grid;
   grid-template-columns: 0.85fr 1fr 1fr;
   gap: 36px;
 }
-.m #about h2 {
+.studio #about h2 {
   font-size: clamp(33px, 4vw, 54px);
 }
-.m #about p {
+.studio #about p {
   color: white;
   font-size: 17px;
 }
-.m #about a {
+.studio #about a {
   margin-top: 20px;
   text-decoration: underline;
   text-underline-offset: 5px;
 }
-.m .page h1 {
+.studio .page h1 {
   width: fit-content;
   border-bottom: 7px solid var(--primary);
   padding: 0 3px 6px;
 }
-.m .panel,
-.m .activity {
+.studio .panel,
+.studio .activity {
   border-radius: 5px 5px 24px 5px;
 }
-.m .pass {
+.studio .pass {
   gap: 8px;
   grid-area: auto;
 }
-.m .dash .event-card {
+.studio .dash .event-card {
   border-color: var(--primary);
 }
-.m .event-card img {
+.studio .event-card img {
   transform: rotate(-12deg);
   width: 41%;
   filter: drop-shadow(3px 0 #fff) drop-shadow(-3px 0 #fff)
     drop-shadow(0 3px #fff) drop-shadow(0 -3px #fff);
 }
-.m .quick {
+.studio .quick {
   grid-column: 1/-1;
   display: grid;
   grid-template-columns: 1.3fr 1fr 1fr;
@@ -160,115 +160,115 @@
   border: none;
   background: transparent;
 }
-.m .quick h2 {
+.studio .quick h2 {
   grid-column: 1/-1;
   margin: 8px 0 0;
 }
-.m .quick a {
+.studio .quick a {
   background: var(--card);
   padding: 16px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
 }
-.m .progress-layout {
+.studio .progress-layout {
   grid-template-columns: 1fr;
   align-content: start;
 }
-.m .progress .overview {
+.studio .progress .overview {
   outline: 1px solid var(--primary);
   outline-offset: 4px;
 }
-.m .stats strong {
+.studio .stats strong {
   font-size: clamp(30px, 4vw, 48px);
   font-weight: 820;
 }
-.m .meter {
+.studio .meter {
   border-radius: 0;
 }
-.m .conditions > p {
+.studio .conditions > p {
   border-left: 4px solid var(--primary);
 }
-.m .ledger ul {
+.studio .ledger ul {
   border: none;
   display: grid;
   gap: 14px;
 }
-.m .activity {
+.studio .activity {
   background: var(--card);
   padding: 18px;
   border: 1px solid var(--border);
   grid-template-columns: 1fr auto;
 }
-.m .activity > div:first-child,
-.m .activity .hours {
+.studio .activity > div:first-child,
+.studio .activity .hours {
   grid-column: 1/-1;
 }
-.m .activity .hours {
+.studio .activity .hours {
   grid-row: 3;
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
 }
-.m .activity > div:nth-child(4) {
+.studio .activity > div:nth-child(4) {
   grid-area: 2/2;
 }
-.m .activity .row-note {
+.studio .activity .row-note {
   border-left: 2px solid var(--input);
   padding-left: 10px;
 }
-.m .status {
+.studio .status {
   border-radius: 4px;
 }
 @media (min-width: 791px) {
-  .m .progress {
+  .studio .progress {
     display: grid;
     max-width: 1152px;
     grid-template-columns: 40% 1fr;
     gap: 12px 30px;
   }
-  .m .progress > h1 {
+  .studio .progress > h1 {
     grid-column: 1/-1;
   }
-  .m .ledger {
+  .studio .ledger {
     margin: 0;
   }
-  .m .ledger > .between {
+  .studio .ledger > .between {
     margin-bottom: 20px;
   }
-  .m .overview .between {
+  .studio .overview .between {
     gap: 10px;
   }
-  .m .pass {
+  .studio .pass {
     padding-block: 22px;
   }
-  .m .pass .qr svg {
+  .studio .pass .qr svg {
     width: 170px;
   }
-  .m .dash {
+  .studio .dash {
     grid-template-columns: 2fr 1fr;
   }
 }
 @media (min-width: 1120px) {
-  .m .ledger ul {
+  .studio .ledger ul {
     grid-template-columns: 1fr 1fr;
   }
-  .m .activity {
+  .studio .activity {
     align-content: start;
   }
-  .m .activity > div:first-child {
+  .studio .activity > div:first-child {
     min-height: 70px;
   }
-  .m .status {
+  .studio .status {
     padding-inline: 8px;
   }
 }
 @media (max-width: 850px) {
-  .m #about .wrap {
+  .studio #about .wrap {
     grid-template-columns: 1fr;
     max-width: 570px;
     gap: 16px;
   }
-  .m .quick {
+  .studio .quick {
     grid-template-columns: 1fr;
     gap: 10px;
   }
@@ -290,34 +290,34 @@
     top: 2%;
     right: 4%;
   }
-  .m .m-canvas h1 {
+  .studio .m-canvas h1 {
     font-size: 16vw;
     margin-bottom: 0.5em;
   }
-  .m .m-canvas p {
+  .studio .m-canvas p {
     max-width: 27ch;
     margin-inline: auto;
   }
-  .m .event-meta {
+  .studio .event-meta {
     font-size: 14px;
     margin-bottom: 22px;
   }
-  .m .actions {
+  .studio .actions {
     gap: 18px;
   }
-  .m #about {
+  .studio #about {
     padding-block: 34px;
   }
-  .m .event-card img {
+  .studio .event-card img {
     width: 27%;
     display: block;
   }
-  .m .page h1 {
+  .studio .page h1 {
     border-bottom-width: 5px;
   }
 }
 @media (max-width: 380px) {
-  .m .event-card h2 {
+  .studio .event-card h2 {
     font-size: 8vw;
   }
 }

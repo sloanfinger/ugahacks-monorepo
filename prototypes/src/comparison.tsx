@@ -32,6 +32,7 @@ import { PageControls } from "./demo";
 
 export function SitePreview({ theme, page, pair }: SiteView) {
   const root = useRef<HTMLDivElement>(null);
+  const studio = theme === "m" || theme === "n";
   const router = useRouter();
   // Repeated links to the same section leave the URL unchanged.
   useEffect(
@@ -47,7 +48,7 @@ export function SitePreview({ theme, page, pair }: SiteView) {
   );
   return (
     <Site.Provider value={{ theme, page, pair }}>
-      <div ref={root} className={"site " + theme}>
+      <div ref={root} className={"site " + theme + (studio ? " studio" : "")}>
         <a
           className="skip"
           href="#content"

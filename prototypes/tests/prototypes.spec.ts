@@ -272,7 +272,7 @@ test("All designs keep the dark theme, MLH badge and student flows", async ({
   page,
 }) => {
   await page.goto("/");
-  await expect(page.locator(".cover")).toHaveCount(5);
+  await expect(page.locator(".cover")).toHaveCount(6);
   for (const { id: theme } of designs) {
     await page.goto("/" + theme + "/");
     await expect(page.locator("main h1")).toHaveCount(1);
@@ -334,6 +334,55 @@ test("All designs keep the dark theme, MLH badge and student flows", async ({
     await expect(page.locator(".covers")).toBeVisible();
   }
 });
+test("Shared Studio keeps the original Byte and respects reduced motion", async ({
+  page,
+}) => {
+  await page.goto("/compare?left=m&right=n");
+  const original = page.frameLocator("iframe").first();
+  const shared = page.frameLocator("iframe").last();
+  await expect(original.locator(".m-illustrator")).toBeVisible();
+  await expect(original.locator(".studio-cursor")).toHaveCount(0);
+  await expect(shared.locator(".byte-layer img")).toHaveAttribute(
+    "src",
+    "/laptopbyte.svg",
+  );
+  await expect(shared.locator(".motion-control")).toBeHidden();
+  await expect(shared.locator(".sketch-line")).toHaveCSS(
+    "animation-name",
+    "none",
+  );
+  await expect(shared.locator(".pen-cursor")).toHaveCSS(
+    "offset-distance",
+    "100%",
+  );
+  await expect(
+    shared.getByRole("heading", { name: "Make it together." }),
+  ).toBeVisible();
+});
+
+test("Shared Studio can pause and resume the entire animation by keyboard", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/n/");
+  const control = page.getByRole("button", { name: /hero animation/ });
+  const scene = page.locator(".m-lettering");
+  const states = () =>
+    scene.evaluate((el) => [
+      ...new Set(el.getAnimations({ subtree: true }).map((a) => a.playState)),
+    ]);
+  await expect.poll(states).toEqual(["running"]);
+  await control.press("Enter");
+  await expect(control).toHaveAccessibleName("Resume hero animation");
+  await expect.poll(states).toEqual(["paused"]);
+  await control.press("Space");
+  await expect.poll(states).toEqual(["running"]);
+  await page.locator(".announcement").click();
+  await expect(
+    page.getByRole("heading", { name: "Registration" }),
+  ).toBeVisible();
+});
+
 test("Byte Arcade counts taps and keyboard jumps with reduced motion", async ({
   page,
 }) => {

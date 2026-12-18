@@ -38,6 +38,12 @@ export const designs = [
     description:
       "A dotted canvas, illustrator Byte and a board of activity cards.",
   },
+  {
+    id: "n",
+    name: "Shared Studio",
+    description:
+      "Three collaborators arrange the headline and the original Byte artwork.",
+  },
 ];
 export const pages = {
   "": "Homepage",

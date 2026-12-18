@@ -1,0 +1,323 @@
+.n .m-canvas,
+.art-n {
+  --mina: #ff8c72;
+  --kai: #80bcff;
+  --cursor-size: clamp(12px, 1.15vw, 15px);
+  position: relative;
+  overflow: clip;
+}
+.n .m-lettering {
+  --cycle: 11s;
+  --rest-x: 7%;
+  --rest-y: -24%;
+  --handle-x: 1.85em;
+  --handle-y: 0.45em;
+  isolation: isolate;
+}
+.studio-cursor {
+  display: block;
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  user-select: none;
+  font:
+    680 var(--cursor-size)/1.2 Geist,
+    sans-serif;
+  letter-spacing: normal;
+  color: var(--kai);
+  filter: drop-shadow(0 2px 3px #0004);
+}
+.studio-cursor > svg,
+.art-n .studio-cursor > svg {
+  width: 1.55em;
+}
+.studio-cursor b {
+  white-space: nowrap;
+  position: absolute;
+  top: 1.32em;
+  left: 1.15em;
+  color: #101010;
+  background: var(--kai);
+  font-weight: inherit;
+  padding: 0.38em 0.77em;
+  border-radius: 0.1em 0.45em 0.45em;
+}
+.byte-layer {
+  position: absolute;
+  left: 0;
+  top: 16%;
+  width: 23%;
+  transform: rotate(-7deg);
+  pointer-events: none;
+}
+.byte-layer .studio-cursor {
+  color: var(--mina);
+  left: 61%;
+  top: 92%;
+  rotate: 7deg;
+}
+.m-lettering .byte-layer .studio-cursor {
+  left: var(--rest-x);
+  top: var(--rest-y);
+}
+.byte-layer b {
+  background: var(--mina);
+}
+.byte-layer::before {
+  content: "";
+  position: absolute;
+  inset: -4%;
+  border: 2px solid var(--mina);
+  opacity: 0;
+}
+.n .m-canvas h1 {
+  margin-bottom: 64px;
+}
+.n .m-canvas h1 > span {
+  outline-color: var(--kai);
+}
+.n .m-canvas i::before,
+.n .m-canvas i::after {
+  border-color: #2172ce;
+}
+.n h1 .studio-cursor {
+  left: 100%;
+  top: 100%;
+  transform: translate(var(--handle-x), var(--handle-y));
+}
+.n .m-sketch {
+  overflow: visible;
+  pointer-events: none;
+}
+.pen-cursor {
+  offset-rotate: 0deg;
+  offset-anchor: 0 0;
+  offset-distance: 100%;
+}
+.pen-cursor > g {
+  transform: scale(1);
+}
+.motion-control {
+  position: absolute;
+  bottom: 18px;
+  right: max(3%, calc((100% - 1240px) / 2));
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  color: white;
+  border-radius: 50%;
+  background: var(--card);
+  border: 1px solid var(--input);
+}
+.motion-control:hover {
+  background: var(--muted);
+}
+.art-n {
+  container-type: inline-size;
+  background:
+    radial-gradient(#373737 1px, transparent 1.2px) center/14px 14px,
+    #101010;
+}
+.art-n .byte-layer {
+  --cursor-size: 4.4cqw;
+  width: 47%;
+  left: 27%;
+  top: 12%;
+  rotate: 10deg;
+}
+.art-n .byte-layer::before {
+  opacity: 1;
+}
+.art-n > .studio-cursor {
+  --cursor-size: 4.4cqw;
+  top: 17%;
+  left: 21%;
+  transform: scaleX(-1);
+}
+.art-n > .studio-cursor b {
+  transform: scaleX(-1);
+}
+@media (max-width: 1050px) {
+  .pen-cursor > g {
+    transform: scale(1.32);
+  }
+}
+@media (max-width: 800px) {
+  .pen-cursor > g {
+    transform: scale(1.6);
+  }
+}
+@media (max-width: 600px) {
+  .n .m-lettering {
+    --rest-x: 44%;
+    --rest-y: 80%;
+    --handle-x: 0.5em;
+    --handle-y: 0.25em;
+    padding-top: 46vw;
+  }
+  .n .byte-layer {
+    width: 38%;
+    left: 4%;
+    top: 2%;
+  }
+  .n h1 .studio-cursor {
+    left: auto;
+    right: -0.5em;
+    top: 100%;
+    transform: translate(0.3em, 0.36em);
+  }
+  .n h1 .studio-cursor b {
+    left: auto;
+    right: 0.95em;
+    top: 1.65em;
+    border-radius: 0.45em 0.1em 0.45em 0.45em;
+  }
+  .n .m-canvas {
+    padding-block: 30px 54px;
+  }
+  .n .motion-control {
+    bottom: 10px;
+    right: 12px;
+  }
+  .pen-cursor > g {
+    transform: scale(1.85);
+  }
+}
+@media (max-width: 440px) {
+  .pen-cursor > g {
+    transform: scale(2.32);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .motion-control {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .m-lettering .byte-layer {
+    animation: place-byte var(--cycle) infinite;
+  }
+  .m-lettering .byte-layer::before {
+    animation: select-byte var(--cycle) infinite;
+  }
+  .m-lettering .byte-layer .studio-cursor {
+    animation: grab-byte var(--cycle) infinite;
+  }
+  .n .m-canvas h1 > span {
+    animation: rotate-title var(--cycle) infinite;
+  }
+  .n h1 .studio-cursor {
+    animation: grab-handle var(--cycle) infinite;
+  }
+  .n .sketch-line {
+    stroke-dasharray: 1;
+    animation: draw-line var(--cycle) infinite;
+  }
+  .n .pen-cursor {
+    animation: trace-line var(--cycle) infinite;
+  }
+  .n [data-paused="true"] .m-lettering *,
+  .n [data-paused="true"] .byte-layer::before {
+    animation-play-state: paused;
+  }
+}
+@keyframes place-byte {
+  0%,
+  7%,
+  94%,
+  100% {
+    transform: translate(-4%, -9%) rotate(3deg);
+  }
+  19%,
+  84% {
+    transform: rotate(-7deg);
+  }
+}
+@keyframes select-byte {
+  0%,
+  5%,
+  22%,
+  81%,
+  97%,
+  100% {
+    opacity: 0;
+  }
+  7%,
+  20%,
+  83%,
+  95% {
+    opacity: 1;
+  }
+}
+@keyframes grab-byte {
+  0%,
+  100% {
+    left: 2%;
+    top: 25%;
+  }
+  7%,
+  19%,
+  84%,
+  94% {
+    left: 18%;
+    top: 51%;
+  }
+  28%,
+  75% {
+    left: var(--rest-x);
+    top: var(--rest-y);
+  }
+}
+@keyframes rotate-title {
+  0%,
+  21%,
+  85%,
+  100% {
+    transform: rotate(2deg) scale(0.92);
+  }
+  32%,
+  75% {
+    transform: rotate(-3deg);
+  }
+}
+@keyframes grab-handle {
+  21%,
+  32%,
+  75%,
+  85% {
+    transform: translate(0, 0);
+  }
+  0%,
+  15%,
+  39%,
+  68%,
+  92%,
+  100% {
+    transform: translate(var(--handle-x), var(--handle-y));
+  }
+}
+@keyframes draw-line {
+  0%,
+  33%,
+  95%,
+  100% {
+    stroke-dashoffset: 1;
+  }
+  52%,
+  89% {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes trace-line {
+  0%,
+  33%,
+  95%,
+  100% {
+    offset-distance: 0%;
+  }
+  52%,
+  89% {
+    offset-distance: 100%;
+  }
+}

@@ -5,6 +5,15 @@ import {
   CalendarDays,
   MapPin,
 } from "lucide-react";
+import { useState } from "react";
+import {
+  ByteLayer,
+  Cursor,
+  MotionButton,
+  PenCursor,
+  sketchArrow,
+  penStroke,
+} from "./n";
 import { Button } from "./components/ui/button";
 import { Go } from "./navigation";
 
@@ -97,7 +106,7 @@ function Illustrator() {
   );
 }
 
-function Sketch() {
+function Sketch({ collaborative = false }: { collaborative?: boolean }) {
   return (
     <svg
       className="m-sketch"
@@ -117,7 +126,9 @@ function Sketch() {
         />
       </g>
       <path
-        d="M225 144C314 226 62 311 64 230C66 156 267 212 185 281L168 292M174 269L165 295 193 295"
+        className="sketch-line"
+        pathLength="1"
+        d={collaborative ? penStroke : sketchArrow}
         stroke="white"
         strokeWidth="4"
       />
@@ -151,6 +162,7 @@ function Sketch() {
         d="M18 98Q21 115 38 118Q21 122 18 139Q14 122 0 118Q14 115 18 98Z"
         fill="#ba0c2f"
       />
+      {collaborative && <PenCursor />}
     </svg>
   );
 }
@@ -164,22 +176,24 @@ export function MArt() {
   );
 }
 
-export function MIntro() {
+export function MIntro({ collaborative }: { collaborative: boolean }) {
+  const [paused, setPaused] = useState(false);
   return (
     <>
-      <div className="m-canvas">
+      <div className="m-canvas" data-paused={paused}>
         <div className="wrap">
           <div className="m-lettering">
-            <Illustrator />
+            {collaborative ? <ByteLayer /> : <Illustrator />}
             <h1>
               Make it <br />
               <span>
                 together.
                 <i aria-hidden="true" />
                 <i aria-hidden="true" />
+                {collaborative && <Cursor name="Kai" />}
               </span>
             </h1>
-            <Sketch />
+            <Sketch collaborative={collaborative} />
           </div>
           <p>A 36-hour hackathon at the University of Georgia</p>
           <div className="event-meta">
@@ -201,6 +215,9 @@ export function MIntro() {
             </Go>
           </div>
         </div>
+        {collaborative && (
+          <MotionButton paused={paused} onClick={() => setPaused(!paused)} />
+        )}
       </div>
       <section id="about">
         <div className="wrap">

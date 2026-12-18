@@ -1,5 +1,6 @@
 import { KArt } from "./k";
 import { LArt } from "./l";
+import { NArt } from "./n";
 import { MArt } from "./m";
 export function Art({ theme }: { theme: string }) {
   return (
@@ -9,6 +10,7 @@ export function Art({ theme }: { theme: string }) {
       {theme === "k" && <KArt />}
       {theme === "l" && <LArt />}
       {theme === "m" && <MArt />}
+      {theme === "n" && <NArt />}
     </div>
   );
 }

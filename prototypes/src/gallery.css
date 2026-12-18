@@ -210,21 +210,24 @@
   font-size: 14px;
   font-weight: 600;
 }
-@media (min-width: 1161px) {
+@media (min-width: 1280px) {
   .gallery-wrap {
     width: min(94%, 1400px);
   }
   .covers {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
   .caption {
-    padding: 18px;
+    padding: 15px;
+  }
+  .spec {
+    font-size: 10px;
   }
   .caption h2 {
-    font-size: clamp(21px, 1.84vw, 26px);
+    font-size: clamp(20px, 1.58vw, 24px);
   }
 }
-@media (max-width: 1160px) {
+@media (max-width: 1279px) {
   .caption {
     padding: 18px;
   }

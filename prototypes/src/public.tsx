@@ -113,7 +113,8 @@ function Intro() {
   const { theme } = useSite();
   if (theme === "k") return <KIntro />;
   if (theme === "l") return <LIntro />;
-  if (theme === "m") return <MIntro />;
+  if (theme === "m" || theme === "n")
+    return <MIntro collaborative={theme === "n"} />;
   return (
     <>
       <Hero />
