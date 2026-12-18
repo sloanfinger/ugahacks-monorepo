@@ -1,0 +1,30 @@
+---
+// Firebase Hosting serves this file for paths that don't exist. It copies the
+// default Next 11 404 page, with the same global CSS the old site loaded.
+import '@fontsource/poppins/400.css';
+import '@fontsource/poppins/600.css';
+import '@fontsource/poppins/700.css';
+import '@fontsource/poppins/900.css';
+import '../styles/bootstrap.css';
+import '../styles/globals.css';
+import '../styles/Splash.css';
+import '../styles/HallOfFame.css';
+import '../styles/About.css';
+import '../styles/FAQ.css';
+import '../styles/Schedule.css';
+import '../styles/Sponsors.css';
+import '../styles/Tracks.css';
+import '../styles/Footer.css';
+import NotFound from '../components/NotFound.astro';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta name="viewport" content="width=device-width" />
+    <meta charset="utf-8" />
+    <title>404: This page could not be found</title>
+  </head>
+  <body>
+    <div id="__next"><NotFound /></div>
+  </body>
+</html>

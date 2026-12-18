@@ -75,3 +75,11 @@ test('the sample API is static JSON and local assets exist', async () => {
   }
   for (const url of urls) if (!knownMissing.includes(url)) assert.ok((await stat(join('dist', decodeURIComponent(url)))).isFile(), url);
 });
+
+test('missing paths get the Next 404 page', async () => {
+  const page = await readFile('dist/404.html', 'utf8');
+  assert.match(page, /<title>404: This page could not be found<\/title>/);
+  assert.ok(page.includes('>404</h1><div'));
+  assert.ok(page.includes('This page could not be found.</h2>'));
+  assert.ok(page.includes('<style>body { margin: 0 }</style>'));
+});

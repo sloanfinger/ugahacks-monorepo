@@ -55,3 +55,11 @@ test('all rendered assets and CSS fonts and images exist in the static build', a
   assert.match(allCss, /UGAHacks_7_Desktop\.png/);
   assert.ok(!(await readdir('dist')).includes('server'));
 });
+
+test('missing paths get the Next 404 page', async () => {
+  const page = await readFile('dist/404.html', 'utf8');
+  assert.match(page, /<title>404: This page could not be found<\/title>/);
+  assert.ok(page.includes('>404</h1><div'));
+  assert.ok(page.includes('This page could not be found.</h2>'));
+  assert.ok(page.includes('<style>body { margin: 0 }</style>'));
+});
