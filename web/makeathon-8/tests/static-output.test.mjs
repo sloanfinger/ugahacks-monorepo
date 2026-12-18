@@ -22,7 +22,9 @@ test('home has the original metadata and prerenders every section', () => {
   const canonical = home.match(/rel="canonical" href="([^"]+)"/);
   assert.ok(canonical);
   assert.equal(new URL(canonical[1]).href, 'https://make8.ugahacks.com/');
-  for (const content of ['Driftmier Engineering Center', 'What is a Makeathon?', 'Opening Ceremony', 'Where will the Makeathon be held?', 'hello@ugahacks.com']) assert.ok(home.includes(content), content);
+  for (const content of ['Driftmier Engineering Center', 'What is a Makeathon?', 'Where will the Makeathon be held?', 'hello@ugahacks.com']) assert.ok(home.includes(content), content);
+  // The schedule opens on the build day's tab, as the Next site did: Day 2 on Saturdays.
+  assert.ok(home.includes('Opening Ceremony') || home.includes('Closing Ceremony'), 'schedule');
   for (const href of ['/register-makeathon', '/sponsorship-packet-makeathon']) assert.ok(home.includes(`href="${href}"`), href);
   assert.equal([...home.matchAll(/<astro-island\b/g)].length, 1);
   assert.ok(!home.includes('/_next/'));
