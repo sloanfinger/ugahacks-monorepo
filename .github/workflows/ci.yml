@@ -21,7 +21,7 @@ env:
   # Sites that already failed to build before CI existed. Their jobs still run
   # and show as failed, but they don't fail the workflow. Remove a site from
   # this list when its static build lands.
-  KNOWN_BROKEN: makeathon-2 makeathon-8 myugahacks ugahacks-6 ugahacks-7 ugahacks-8
+  KNOWN_BROKEN: ""
 
 jobs:
   changes:
@@ -68,8 +68,6 @@ jobs:
           for dir in web/*/; do
             site=$(basename "$dir")
             [ -f "$dir/package.json" ] || continue
-            # UGAHacks 12 has its own workflow, ugahacks_12.yaml.
-            [ "$site" = ugahacks-12 ] && continue
             if [ "$all" = true ] || [ -n "${touched[$site]:-}" ]; then
               sites+=("$site")
             fi
@@ -130,8 +128,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      # Runs at the root for root workspaces, or in the folder for the sites
-      # that are their own Yarn projects. The committed Yarn release is used.
+      # Every site is a root workspace, so this is the root install, with the
+      # committed Yarn release.
       - name: Install
         run: yarn install --immutable
       - name: Lint
@@ -143,6 +141,13 @@ jobs:
           fi
       - name: Build
         run: yarn run build
+      - name: Test
+        run: |
+          if node -e 'process.exit(require("./package.json").scripts?.test ? 0 : 1)'; then
+            yarn run test
+          else
+            echo "No test script."
+          fi
       - name: Save build for deploy
         if: matrix.site.public
         uses: actions/upload-artifact@v4

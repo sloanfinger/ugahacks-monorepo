@@ -1,9 +1,15 @@
-name: UGAHacks 12 Cloud Run
+name: UGAHacks 12 static build
 
+# ci.yml builds and deploys this site like every other site. This workflow
+# adds the output tests and the smoke checks the Cloud Run workflow ran.
 on:
   pull_request:
     paths:
       - "web/ugahacks-12/**"
+      - "package.json"
+      - "yarn.lock"
+      - ".yarnrc.yml"
+      - ".yarn/releases/**"
       - ".github/workflows/ugahacks_12.yaml"
   workflow_dispatch:
 
@@ -12,51 +18,28 @@ permissions:
 
 concurrency:
   group: ugahacks-12-${{ github.ref }}
-  cancel-in-progress: false
-
-env:
-  REGION: us-east1
-  SERVICE: ugahacks-12-prod
+  cancel-in-progress: true
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web/ugahacks-12
     steps:
       - uses: actions/checkout@v4
-      - name: Build and lint production container
-        run: docker build -t ugahacks-12:${{ github.sha }} web/ugahacks-12
-      - name: Smoke test production container
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: yarn install --immutable
+      - run: yarn run lint
+      - run: yarn run build
+      - run: yarn run test
+      - name: Smoke test the static build
         run: |
-          docker run -d --name ugahacks-12 -p 8080:8080 ugahacks-12:${{ github.sha }}
-          trap 'docker logs ugahacks-12; docker stop ugahacks-12' EXIT
-          curl --fail --retry 15 --retry-connrefused --retry-delay 2 http://localhost:8080/ > /dev/null
+          yarn astro preview --background --port 8080
+          trap 'yarn astro preview logs; yarn astro preview stop' EXIT
+          curl --fail --retry 15 --retry-connrefused --retry-delay 2 http://localhost:8080/ | grep -F 'https://12.ugahacks.com'
           curl --fail http://localhost:8080/sitemap.xml | grep -F 'https://12.ugahacks.com'
           curl --fail http://localhost:8080/robots.txt | grep -F 'https://12.ugahacks.com'
           curl --fail http://localhost:8080/Hero-background.png > /dev/null
-      - name: Authenticate to Google Cloud
-        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master'
-        uses: google-github-actions/auth@v2
-        with:
-          credentials_json: ${{ secrets.GCP_SA_KEY }}
-      - name: Set up Google Cloud CLI
-        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master'
-        uses: google-github-actions/setup-gcloud@v2
-        with:
-          project_id: ${{ secrets.GCP_PROJECT_ID }}
-      - name: Push container
-        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master'
-        env:
-          PROJECT_ID: ${{ secrets.GCP_PROJECT_ID }}
-        run: |
-          gcloud auth configure-docker "$REGION-docker.pkg.dev" --quiet
-          IMAGE="$REGION-docker.pkg.dev/$PROJECT_ID/ugahacks/ugahacks-12:$GITHUB_SHA"
-          docker tag "ugahacks-12:$GITHUB_SHA" "$IMAGE"
-          docker push "$IMAGE"
-      - name: Deploy to Cloud Run
-        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master'
-        uses: google-github-actions/deploy-cloudrun@v2
-        with:
-          service: ${{ env.SERVICE }}
-          region: ${{ env.REGION }}
-          image: ${{ env.REGION }}-docker.pkg.dev/${{ secrets.GCP_PROJECT_ID }}/ugahacks/ugahacks-12:${{ github.sha }}
-          flags: "--port=8080 --allow-unauthenticated"

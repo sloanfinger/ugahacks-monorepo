@@ -1,0 +1,35 @@
+---
+// The Google Fonts the old CSS imported. Montserrat was imported too, but no
+// rule uses it.
+import '@fontsource/alata/400.css';
+import '@fontsource/quicksand/700.css';
+import '../styles/globals.css';
+import Splash from '../components/Spalsh';
+import About from '../components/About';
+import Schedule from '../components/Schedule';
+import FAQ from '../components/FAQ';
+import Sponsors from '../components/Sponsors';
+import Footer from '../components/Footer';
+import Bubbles from '../components/Bubbles/Bubbles';
+import { SITE_URL } from '../lib/site';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/icons/favicon.ico" />
+    <title>Makeathon II</title>
+    <meta name="description" content="UGAHacks Makeathon II is here! Get ready to dive into a sea of possibilities with us during this 24-hour mini hackathon on October 21st-22nd at Driftmier Engineering Center!" />
+    <link rel="canonical" href={new URL('/', SITE_URL).href} />
+  </head>
+  <body>
+    <Splash />
+    <About />
+    <Schedule client:load />
+    <FAQ client:load />
+    <Sponsors />
+    <Bubbles client:load />
+    <div class="foot"><Footer /></div>
+  </body>
+</html>

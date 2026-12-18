@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+/* Layout.astro loads these faces from Fontsource. */
+:root {
+  --font-orbitron: "Orbitron Variable";
+  --font-barlow-condensed: "Barlow Condensed";
+  --font-zalando-sans-expanded: "Zalando Sans Expanded Variable";
+  --font-inter: "Inter Variable";
+}
+
+@theme inline {
+  --font-heading: var(--font-orbitron);
+  --font-tagline: var(--font-barlow-condensed);
+  --font-wordmark: var(--font-zalando-sans-expanded);
+  --font-sans: var(--font-inter);
+  --animate-checkers-marquee: checkers-marquee 12s linear infinite;
+
+  /* Hard-edged offset shadows -- no blur, no spread -- for the brutalist
+     treatment on buttons, cards, badges, and accordion items. Cast down and to
+     the left, as though the light source sits above and to the right. */
+  --shadow-brutal: -0.25rem 0.25rem 0 0 var(--color-black);
+  --shadow-brutal-lg: -0.5rem 0.5rem 0 0 var(--color-black);
+
+  /* Mirrored variants, for elements that hang off the opposite edge of the
+     layout and should throw their shadow the other way. */
+  --shadow-brutal-flipped: 0.25rem 0.25rem 0 0 var(--color-black);
+  --shadow-brutal-flipped-lg: 0.5rem 0.5rem 0 0 var(--color-black);
+}
+
+/* Honour the OS-level "reduce motion" setting for movement: the
+   checkers marquee, hover scales, the accordion, and the carousel's smooth
+   scrolling all collapse to instant rather than being animated.
+   The hacker limit only changes lighting, so its glow keeps cycling. */
+@media (prefers-reduced-motion: reduce) {
+  *:not(.hacker-limit-neon),
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes checkers-marquee {
+  to {
+    /* one background tile is exactly 100cqh wide (bg-size-[auto_100%] on a
+       square image), so this shifts by exactly one period and loops seamlessly */
+    background-position-x: -100cqh;
+  }
+}
+
+@utility text-border {
+  -webkit-text-stroke-width: 1px;
+  paint-order: stroke fill;
+}
+
+@utility text-border-* {
+  -webkit-text-stroke-width: calc(--value(number) * 1px);
+  -webkit-text-stroke-width: --value([length]);
+  -webkit-text-stroke-color: --value(--color-*, [color]);
+  paint-order: stroke fill;
+}
+
+/* Logos stay flat at rest; the offset shadow only appears as hover feedback. */
+.logo-pop {
+  filter: grayscale(1);
+}
+
+.group:hover .logo-pop {
+  filter: grayscale(0) drop-shadow(-5px 7px 4px rgb(0 0 0 / 0.48));
+}
+
+.hacker-limit-neon {
+  color: #fff0fa;
+  text-shadow:
+    0 0 4px #fff,
+    0 0 12px #ffb3de,
+    0 0 24px #ff49b0,
+    0 0 40px #ff1493;
+  animation: hacker-limit-pulse 2s ease-in-out infinite;
+}
+
+@keyframes hacker-limit-pulse {
+  0%,
+  100% {
+    color: var(--color-pink-300);
+    text-shadow:
+      0 0 6px transparent,
+      0 0 14px transparent,
+      0 0 26px transparent,
+      0 0 44px transparent,
+      0 0 64px transparent;
+  }
+  50% {
+    color: #fff;
+    text-shadow:
+      0 0 6px #fff,
+      0 0 14px #fff0fa,
+      0 0 26px #ffb3de,
+      0 0 44px #ff49b0,
+      0 0 64px #ff1493;
+  }
+}

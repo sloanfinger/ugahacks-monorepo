@@ -11,7 +11,7 @@ the responsive layout wherever the content moves.
 
 - **`<RaceTrack>`** (client) — wraps the page content and renders the SVG
   overlay + car above it (`pointer-events-none`, so nothing underneath loses
-  interactivity). Already wired up in `src/app/page.tsx`. It re-measures
+  interactivity). Already wired up in `src/components/HomePage.tsx`. It re-measures
   automatically on window resize, on any layout change of the wrapped content
   (ResizeObserver), and once fonts finish loading.
 - **`<TrackAnchor>`** (client) — an invisible, zero-size waypoint. The track
@@ -415,7 +415,7 @@ own size, and this canvas's size is the page's, not the window's.
 ## Stacking
 
 The overlay sits at `z-10`, above the sections (each `z-0`) but below the
-checkered dividers (`z-20` in `page.tsx`), so the road runs underneath the
+checkered dividers (`z-20` in `HomePage.tsx`), so the road runs underneath the
 start and finish lines. The car is `z-30` above that. Landing's `<header>` is
 the one exception, at `z-40` — above the car too, not just the road — so
 where the wordmark and CD flag reach into the road's lane near the top of the

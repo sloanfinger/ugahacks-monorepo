@@ -1,0 +1,29 @@
+---
+import "@fontsource-variable/inter";
+import "../styles/global.css";
+import "../styles/globals.css";
+import Navbar from "../components/Navbar/Navbar";
+import { SITE_URL, SITE_NAME, SITE_DESCRIPTION } from "../lib/site";
+
+interface Props {
+  // The 404 page keeps the layout, like the Next not-found page did.
+  notFound?: boolean;
+}
+const { notFound = false } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {notFound && <meta name="robots" content="noindex" />}
+    <title>{notFound ? "404: This page could not be found." : SITE_NAME}</title>
+    <meta name="description" content={SITE_DESCRIPTION} />
+    {!notFound && <link rel="canonical" href={`${SITE_URL}/`} />}
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+  </head>
+  <body>
+    <Navbar />
+    <slot />
+  </body>
+</html>

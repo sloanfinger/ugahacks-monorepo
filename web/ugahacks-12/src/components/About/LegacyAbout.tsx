@@ -4,7 +4,7 @@ import {
   ABOUT_HEADING,
   ABOUT_VIDEO_URL,
 } from "~/config/about";
-import Image from "next/image";
+import Image from "~/components/Image";
 import AboutMedia from "./AboutMedia";
 
 /**

@@ -1,5 +1,3 @@
-"use client";
-
 import * as Accordion from "@radix-ui/react-accordion";
 import { FAQS } from "~/config/faq";
 

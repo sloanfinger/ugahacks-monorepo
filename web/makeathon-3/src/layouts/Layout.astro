@@ -1,0 +1,24 @@
+---
+import '@fontsource-variable/inter';
+import '../styles/globals.css';
+
+interface Props {
+  // The 404 page keeps the layout, like the Next not-found page did.
+  notFound?: boolean;
+}
+const { notFound = false } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {notFound && <meta name="robots" content="noindex" />}
+    <title>{notFound ? '404: This page could not be found.' : 'Makeathon III'}</title>
+    <meta name="description" content="Makeathon III, hosted by the University of Georgia's flagship hackahton organization, UGAHacks." />
+    {!notFound && <link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="16x16" />}
+  </head>
+  <body style="font-family: 'Inter Variable', sans-serif">
+    <slot />
+  </body>
+</html>

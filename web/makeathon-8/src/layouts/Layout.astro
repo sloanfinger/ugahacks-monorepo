@@ -1,0 +1,18 @@
+---
+import '../styles/app';
+import { SITE_URL, SITE_DESCRIPTION } from '../lib/site';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta name="viewport" content="width=device-width" />
+    <meta charset="utf-8" />
+    <title>Makeathon</title>
+    <meta name="description" content={SITE_DESCRIPTION} />
+    <link rel="icon" href="/icons/byteGoggleDown.png" />
+    <link rel="canonical" href={new URL(Astro.url.pathname.replace(/(.)\/$/, '$1'), SITE_URL)} />
+  </head>
+  <body>
+    <div id="__next"><slot /></div>
+  </body>
+</html>

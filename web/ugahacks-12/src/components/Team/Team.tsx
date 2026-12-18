@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "~/components/Image";
 import teamPhoto from "~/assets/team/ugahacks-12-team.jpg";
 import { TEAM_PAGE_URL } from "~/config/site";
 
