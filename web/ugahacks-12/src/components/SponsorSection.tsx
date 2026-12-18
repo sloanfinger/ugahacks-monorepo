@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "~/components/Image";
 import texture from "~/assets/texture.png";
 import { VISIBLE_SPONSORS, type Sponsor } from "~/config/sponsors";
 

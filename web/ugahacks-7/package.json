@@ -2,27 +2,33 @@
   "name": "ugahacks-7",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "next lint || true"
+    "dev": "astro dev --port 4327",
+    "build": "astro build",
+    "preview": "astro preview --port 4327",
+    "lint": "eslint .",
+    "test": "node --test tests/static-output.test.mjs"
   },
   "dependencies": {
-    "98.css": "^0.1.17",
-    "@types/node": "^16.4.10",
-    "framer-motion": "^6.2.6",
-    "next": "^11.1.2",
+    "98.css": "0.1.20",
+    "@astrojs/react": "7.1.1",
+    "astro": "7.4.2",
+    "framer-motion": "6.5.1",
     "react": "17.0.2",
-    "react-device-detect": "^2.1.2",
+    "react-device-detect": "2.2.3",
     "react-dom": "17.0.2",
-    "react-draggable": "^4.4.4",
-    "react-scroll": "^1.8.4"
+    "react-draggable": "4.4.6"
   },
   "devDependencies": {
-    "@types/react": "17.0.15",
-    "eslint": "7.32.0",
-    "eslint-config-next": "11.0.1",
-    "typescript": "4.3.5"
+    "@types/node": "20.19.43",
+    "@types/react": "17.0.50",
+    "@types/react-dom": "17.0.17",
+    "eslint": "9.39.5",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.72.0"
+  },
+  "installConfig": {
+    "hoistingLimits": "workspaces"
   }
 }

@@ -1,0 +1,79 @@
+---
+import Layout from "~/layouts/Layout.astro";
+import FilingCabinet from "~/components/FilingCabinet";
+import Footer from "~/components/Footer";
+import IndividualDonors from "~/components/IndividualDonors";
+import RecapVideo from "~/components/RecapVideo";
+import SponsorSection from "~/components/SponsorSection";
+import SponsorTracks from "~/components/SponsorTracks/SponsorTracks";
+import TapeMarquee from "~/components/TapeMarquee";
+import Team from "~/components/Team/Team";
+import { FAQ } from "~/components/FAQ";
+import { Navbar } from "~/components/Navbar";
+import { Schedule } from "~/components/Schedule";
+import About from "~/components/About";
+import { Hero } from "~/components/Hero";
+import { getImageProps } from "~/components/Image";
+
+// Next put a preload link in the head for each image marked priority: the
+// Navbar mascot and the two Hero layers. React does not hoist preloads out
+// of an Astro page, so they are written here with the same sizes.
+const preloads = [
+  { src: "/detective-byte-navbar.png", width: 2048, height: 2048 },
+  { src: "/hero-foreground.png", width: 1440, height: 1024, sizes: "100vw" },
+  { src: "/Hero-background.png", width: 1440, height: 1024, sizes: "100vw" },
+].map((image) => getImageProps({ ...image, alt: "", priority: true }).props);
+---
+
+<Layout>
+  <Fragment slot="head">
+    {
+      preloads.map(({ src, srcSet, sizes }) => (
+        <link
+          rel="preload"
+          as="image"
+          href={srcSet ? undefined : src}
+          imagesrcset={srcSet}
+          imagesizes={sizes}
+        />
+      ))
+    }
+  </Fragment>
+  <Navbar client:load />
+  <main class="flex flex-1 flex-col">
+    <Hero />
+    <TapeMarquee reverseStacking />
+
+    {/* About */}
+    <About />
+    {/* Previous-year recap video */}
+    <RecapVideo client:load />
+    {/* Hackathon tracks (filing cabinet accordion) */}
+    <section
+      id="tracks"
+      class="scroll-mt-nav bg-ink px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24"
+      aria-labelledby="tracks-heading"
+    >
+      <h2
+        id="tracks-heading"
+        class="mb-12 text-center font-heading text-5xl font-bold text-gold sm:text-7xl lg:text-8xl"
+      >
+        Tracks
+      </h2>
+      <FilingCabinet client:load />
+    </section>
+    {/* Sponsor tracks (folder display) */}
+    <SponsorTracks />
+    {/* Schedule */}
+    <Schedule />
+    {/* FAQ */}
+    <FAQ client:load />
+    {/* Team */}
+    <Team />
+    {/* Sponsors grid */}
+    <SponsorSection />
+    <IndividualDonors />
+    <TapeMarquee reverseStacking />
+  </main>
+  <Footer />
+</Layout>

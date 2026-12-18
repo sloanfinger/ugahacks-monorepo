@@ -1,0 +1,10 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import LegacyView, { legacyRoutes } from "../../components/LegacyView";
+
+export function getStaticPaths() {
+  return legacyRoutes.map(component => ({ params: { component } }));
+}
+const route = Astro.params.component!;
+---
+<Layout><LegacyView route={route} client:load /></Layout>

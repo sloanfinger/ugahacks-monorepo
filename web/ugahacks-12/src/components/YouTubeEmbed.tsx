@@ -1,5 +1,3 @@
-"use client";
-
 import { useCallback, useEffect, useId, useRef } from "react";
 
 /** The small subset of the YouTube IFrame API used by this component. */

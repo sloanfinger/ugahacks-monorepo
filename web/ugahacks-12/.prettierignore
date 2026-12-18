@@ -1,5 +1,3 @@
-.next
-.yarn
+dist
+.astro
 node_modules
-yarn.lock
-next-env.d.ts

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "~/components/Image";
 import { preload } from "react-dom";
 import { RiCalendarEventFill, RiMapPinFill } from "react-icons/ri";
 import cdFlag from "~/assets/cd-flag.png";

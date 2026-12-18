@@ -1,0 +1,19 @@
+---
+import '../styles/globals.css';
+import Home from '../components/Home';
+import { SITE_URL } from '../lib/site';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta name="viewport" content="width=device-width" />
+    <meta charset="utf-8" />
+    <title>UGAHacks 7</title>
+    <meta name="description" content="UGAHacks 7 - UGA's premier hackathon at MLC on February 18 - 20, 2022" />
+    <link rel="icon" href="/icons/favicon.ico" />
+    <link rel="canonical" href={new URL('/', SITE_URL).href} />
+  </head>
+  <body>
+    <div id="__next"><Home client:load /></div>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Toplandingpage from '../components/Toplandingpage/Toplandingpage';
+import SchedulePage from '../components/Schedule/Schedule';
+import Faq from '../components/FAQ/Faq';
+import Footer from '../components/Footer/Footer';
+---
+<Layout>
+  <div class="bg-[#C4DB94] min-h-screen"><Toplandingpage /><SchedulePage /><Faq client:load /><Footer /></div>
+</Layout>
