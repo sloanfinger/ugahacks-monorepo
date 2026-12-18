@@ -6,8 +6,17 @@ import "@fontsource/barlow-condensed/700.css";
 import "@fontsource-variable/zalando-sans-expanded";
 import "@fontsource-variable/inter";
 import "../styles/globals.css";
+import barlow400 from "@fontsource/barlow-condensed/files/barlow-condensed-latin-400-normal.woff2?url";
+import barlow600 from "@fontsource/barlow-condensed/files/barlow-condensed-latin-600-normal.woff2?url";
+import barlow700 from "@fontsource/barlow-condensed/files/barlow-condensed-latin-700-normal.woff2?url";
+import inter from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
+import orbitron from "@fontsource-variable/orbitron/files/orbitron-latin-wght-normal.woff2?url";
+import zalando from "@fontsource-variable/zalando-sans-expanded/files/zalando-sans-expanded-latin-wght-normal.woff2?url";
 import PageBackdrop from "~/components/PageBackdrop";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "~/lib/site";
+
+// next/font preloaded the latin file of each face.
+const fontPreloads = [orbitron, barlow400, barlow600, barlow700, zalando, inter];
 
 interface Props {
   // The 404 page keeps the layout, like the Next not-found page did.
@@ -33,6 +42,11 @@ const ogImage = new URL("/opengraph-image.jpg", SITE_URL).href;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {
+      fontPreloads.map((href) => (
+        <link rel="preload" href={href} as="font" type="font/woff2" crossorigin="" />
+      ))
+    }
     {notFound && <meta name="robots" content="noindex" />}
     <title>{notFound ? "404: This page could not be found." : title}</title>
     <meta name="description" content={SITE_DESCRIPTION} />

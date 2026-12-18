@@ -22,7 +22,13 @@ import "@fontsource/courier-prime/700.css";
  */
 import "@fontsource/oswald/700.css";
 import "../styles/globals.css";
+import courier400 from "@fontsource/courier-prime/files/courier-prime-latin-400-normal.woff2?url";
+import courier700 from "@fontsource/courier-prime/files/courier-prime-latin-700-normal.woff2?url";
+import oswald700 from "@fontsource/oswald/files/oswald-latin-700-normal.woff2?url";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "~/lib/site";
+
+// next/font preloaded the latin file of each face.
+const fontPreloads = [courier400, courier700, oswald700];
 
 interface Props {
   // The 404 page keeps the layout, like the Next not-found page did.
@@ -44,6 +50,11 @@ const keywords = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {
+      fontPreloads.map((href) => (
+        <link rel="preload" href={href} as="font" type="font/woff2" crossorigin="" />
+      ))
+    }
     {notFound && <meta name="robots" content="noindex" />}
     <title>{notFound ? "404: This page could not be found." : SITE_NAME}</title>
     <meta name="description" content={SITE_DESCRIPTION} />

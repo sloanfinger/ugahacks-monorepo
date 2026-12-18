@@ -26,7 +26,7 @@ const candidates = (srcSet ?? "").split(", ").map((entry) => {
  * below, so the preloaded URL always matches the one CSS resolves.
  */
 export const PHOTO_BACKDROP_PRELOAD = {
-  href: candidates[0]?.url ?? bg.src,
+  href: candidates[0]?.url || bg.src,
   imageSrcSet: srcSet,
 };
 
