@@ -4,7 +4,7 @@
 }
 .art-m,
 .m-canvas,
-.studio:has(.page, .auth, .contact) main {
+.m:has(.page, .auth, .contact) main {
   background-color: #101010;
   background-image: radial-gradient(#373737 1.1px, transparent 1.25px);
   background-size: 21px 21px;

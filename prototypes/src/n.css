@@ -7,7 +7,7 @@
   overflow: clip;
 }
 .n .m-lettering {
-  --cycle: 11s;
+  --cycle: 12s;
   --rest-x: 7%;
   --rest-y: -24%;
   --handle-x: 1.85em;
@@ -319,5 +319,108 @@
   52%,
   89% {
     offset-distance: 100%;
+  }
+}
+
+.studio-word {
+  grid-area: 1/1;
+  white-space: nowrap;
+  line-height: 1;
+  --start: -1s;
+}
+.studio-word:nth-of-type(2) {
+  --start: -9s;
+  font:
+    italic bold 1.08em/1 Georgia,
+    "Times New Roman",
+    serif;
+  letter-spacing: -0.05em;
+  padding-bottom: 0.1em;
+}
+.studio-word:nth-of-type(3) {
+  --start: -5s;
+  font:
+    bold 1.08em/1 ui-monospace,
+    "Courier New",
+    monospace;
+  letter-spacing: -0.065em;
+  padding-top: 0.09em;
+}
+.studio-word > span {
+  position: relative;
+}
+@media (prefers-reduced-motion: reduce) {
+  .studio-word:not(:first-of-type) {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .studio-word {
+    animation: edit-word var(--cycle) var(--start) step-end infinite;
+  }
+  .studio-word > span {
+    animation: type-letter var(--cycle) step-end infinite;
+  }
+  .studio-word > span::after {
+    content: "";
+    position: absolute;
+    right: -0.06em;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0.034em;
+    height: 0.86em;
+    background: white;
+    animation: typing-caret var(--cycle) step-end infinite;
+    animation-delay: inherit;
+  }
+  .studio-word > span:last-child::after {
+    animation-name: rest-caret;
+  }
+  .n [data-paused="true"] .studio-word > span::after {
+    animation-play-state: paused;
+  }
+}
+@keyframes edit-word {
+  0% {
+    opacity: 1;
+    background: transparent;
+  }
+  30% {
+    background: #15255780;
+  }
+  33.3333%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes type-letter {
+  0% {
+    opacity: 1;
+  }
+  33.3333%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes typing-caret {
+  0% {
+    opacity: 1;
+  }
+  0.8333%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes rest-caret {
+  0%,
+  9%,
+  17% {
+    opacity: 1;
+  }
+  5%,
+  13%,
+  21%,
+  100% {
+    opacity: 0;
   }
 }

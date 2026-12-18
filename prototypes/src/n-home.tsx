@@ -13,7 +13,6 @@ import { useControls } from "./demo";
 export function StudioInvitation() {
   return (
     <>
-      <p>Create. Inspire. Code.</p>
       <p className="studio-mission">
         Student-run hackathons, CADathons and Makeathons at the University of
         Georgia.
@@ -24,9 +23,11 @@ export function StudioInvitation() {
             Register for UGAHacks 12 <ArrowUpRight />
           </Go>
         </Button>
-        <Go page="" hash="sponsors">
-          Become a sponsor <ArrowDown size={17} />
-        </Go>
+        <Button asChild variant="outline">
+          <Go page="" hash="sponsors">
+            Become a sponsor <ArrowDown size={17} />
+          </Go>
+        </Button>
       </div>
     </>
   );

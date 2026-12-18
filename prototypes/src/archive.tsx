@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef } from "react";
 import {
   ChevronDown,
   ChevronLeft,
@@ -35,81 +36,170 @@ function Marks({ profiles }: { profiles: ArchiveEvent[] }) {
   );
 }
 
+function ArchiveLinks({ event }: { event: ArchiveEvent }) {
+  if (!("archive" in event)) return null;
+  return (
+    <div className="archive-links">
+      <a href={event.archive} target="_blank" rel="noopener noreferrer">
+        Event site <span className="sr-only">for {event.name}</span>
+        <ArrowUpRight size={16} />
+      </a>
+      {"recap" in event && (
+        <a href={event.recap} target="_blank" rel="noopener noreferrer">
+          {event.id === "hacks11" ? "UGAHacks 11 Wrapped" : "Recap PDF"}
+          {event.id !== "hacks11" && (
+            <span className="sr-only">for {event.name}</span>
+          )}
+          <ArrowUpRight size={16} />
+        </a>
+      )}
+    </div>
+  );
+}
+
+const years = academicYears.map((year, index) => ({
+  ...year,
+  index,
+  range: year.label.replace("/", "–"),
+}));
+const newestFirst = years.slice().reverse();
+
+function Timeline({ unified }: { unified: boolean }) {
+  const [index, chooseYear] = useControls().academicYear;
+  const track = useRef<HTMLDivElement>(null);
+  const scrollTarget = useRef<HTMLElement | null>(null);
+  useLayoutEffect(() => {
+    const row = track.current;
+    const current = row?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (!unified || !row || !current) return;
+    const reveal = () => {
+      if (
+        current.offsetLeft < row.scrollLeft ||
+        current.offsetLeft + current.offsetWidth >
+          row.scrollLeft + row.clientWidth
+      ) {
+        row.scrollLeft =
+          current.offsetLeft - (row.clientWidth - current.offsetWidth) / 2;
+      }
+    };
+    reveal();
+    const observer = new ResizeObserver(reveal);
+    observer.observe(row);
+    scrollTarget.current?.scrollIntoView();
+    scrollTarget.current = null;
+    return () => observer.disconnect();
+  }, [index, unified]);
+
+  function select(next: number) {
+    if (next === index) return;
+    if (unified && track.current) {
+      const archive = track.current.closest("section");
+      const team = archive?.querySelector<HTMLElement>("#team");
+      const top =
+        track.current.closest(".year-picker")?.getBoundingClientRect().bottom ??
+        0;
+      if (team && team.getBoundingClientRect().top <= top + 10) {
+        scrollTarget.current = team;
+      } else if (archive && archive.getBoundingClientRect().top < 0) {
+        scrollTarget.current = archive;
+      }
+    }
+    chooseYear(next);
+  }
+
+  function arrow(left: boolean) {
+    const newer = unified === left;
+    return (
+      <Button
+        variant="outline"
+        size="icon"
+        disabled={newer ? index === years.length - 1 : index === 0}
+        onClick={() => select(index + (newer ? 1 : -1))}
+        aria-label={newer ? "Next academic year" : "Previous academic year"}
+      >
+        {left ? <ChevronLeft /> : <ChevronRight />}
+      </Button>
+    );
+  }
+
+  const timeline = (
+    <div
+      ref={track}
+      className="timeline"
+      role="group"
+      aria-label="Choose an academic year"
+    >
+      <svg
+        className="wide-track"
+        viewBox="0 0 1200 100"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path d="M50 50 C100 50 100 26 150 26 S300 74 350 74 S500 26 550 26 S700 74 750 74 S900 26 950 26 S1100 74 1150 74" />
+      </svg>
+      <svg
+        className="small-track"
+        viewBox="0 0 400 300"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path d="M50 30 H340 C411 30 411 130 340 130 H60 C-11 130 -11 230 60 230 H350" />
+      </svg>
+      {(unified ? newestFirst : years).map(
+        ({ label, range, profiles, index: i }) => (
+          <button
+            key={label}
+            aria-pressed={index === i}
+            aria-label={
+              (unified ? range : label) +
+              ", " +
+              profiles.map((event) => event.name).join(", ")
+            }
+            onClick={() => select(i)}
+            aria-controls="recap team"
+          >
+            <Marks profiles={profiles} />
+            <span className="year">{unified ? range : label}</span>
+          </button>
+        ),
+      )}
+    </div>
+  );
+  if (unified)
+    return (
+      <>
+        <h2 id="events-title">Events and teams</h2>
+        <div className="year-picker">
+          {arrow(true)}
+          {timeline}
+          {arrow(false)}
+        </div>
+      </>
+    );
+  return (
+    <>
+      <div className="between">
+        <h2 id="events-title">Event timeline</h2>
+        <div className="actions">
+          {arrow(true)}
+          {arrow(false)}
+        </div>
+      </div>
+      {timeline}
+    </>
+  );
+}
+
 export function Archive() {
   const { theme } = useSite();
   const unified = theme === "n";
   const [index, chooseYear] = useControls().academicYear;
-  const group = academicYears[index];
+  const group = years[index];
   if (!group) return null;
   const teams = roster(group.team);
   const memberCount = teams.reduce(
     (total, role) => total + role.members.length,
     0,
-  );
-  const timeline = (
-    <>
-      <div className="between">
-        <h2 id="events-title">
-          {unified ? "Events and teams" : "Event timeline"}
-        </h2>
-        <div className="actions">
-          <Button
-            variant="outline"
-            size="icon"
-            disabled={index === 0}
-            onClick={() => chooseYear(index - 1)}
-            aria-label="Previous academic year"
-          >
-            <ChevronLeft />
-          </Button>
-          <Button
-            variant="outline"
-            size="icon"
-            disabled={index === academicYears.length - 1}
-            onClick={() => chooseYear(index + 1)}
-            aria-label="Next academic year"
-          >
-            <ChevronRight />
-          </Button>
-        </div>
-      </div>
-      <div
-        className="timeline"
-        role="group"
-        aria-label="Choose an academic year"
-      >
-        <svg
-          className="wide-track"
-          viewBox="0 0 1200 100"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-        >
-          <path d="M50 50 C100 50 100 26 150 26 S300 74 350 74 S500 26 550 26 S700 74 750 74 S900 26 950 26 S1100 74 1150 74" />
-        </svg>
-        <svg
-          className="small-track"
-          viewBox="0 0 400 300"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-        >
-          <path d="M50 30 H340 C411 30 411 130 340 130 H60 C-11 130 -11 230 60 230 H350" />
-        </svg>
-        {academicYears.map(({ label, profiles }, i) => (
-          <button
-            key={label}
-            aria-pressed={index === i}
-            aria-label={
-              label + ", " + profiles.map((event) => event.name).join(", ")
-            }
-            onClick={() => chooseYear(i)}
-            aria-controls="recap team"
-          >
-            <Marks profiles={profiles} />
-            <span className="year">{label}</span>
-          </button>
-        ))}
-      </div>
-    </>
   );
   const recaps = (
     <div className="recaps" id="recap" aria-live="polite" aria-atomic="true">
@@ -147,7 +237,10 @@ export function Archive() {
                 </Go>
               </>
             ) : (
-              <p>{profile.story}</p>
+              <>
+                <p>{profile.story}</p>
+                {unified && <ArchiveLinks event={profile} />}
+              </>
             )}
           </div>
         </article>
@@ -158,11 +251,11 @@ export function Archive() {
     <section id="team" aria-labelledby="team-title">
       <div className="between">
         <h2 id="team-title">
-          {unified ? "Meet the " + group.label + " team" : "Meet the team"}
+          {unified ? "Meet the " + group.range + " team" : "Meet the team"}
         </h2>
         {unified ? (
           <Go page="" hash="events">
-            Change year <ArrowUp size={16} />
+            Back to events <ArrowUp size={16} />
           </Go>
         ) : (
           <label className="roster-select">
@@ -187,7 +280,14 @@ export function Archive() {
           <h3>{group.name}</h3>
           <ul>
             {group.members.map((member) => (
-              <li key={member.name}>
+              <li
+                key={member.name}
+                className={
+                  unified && member.role === "Lead director"
+                    ? "lead"
+                    : undefined
+                }
+              >
                 <Portrait seed={member.seed} />
                 <div>
                   {member.name}
@@ -203,10 +303,10 @@ export function Archive() {
   if (unified)
     return (
       <section id="events" aria-labelledby="events-title">
-        {timeline}
+        <Timeline unified />
         <div className="yearbook">
           <div className="year-caption">
-            <strong>{group.label}</strong>
+            <strong>{group.range}</strong>
             <span>
               {group.profiles.length === 1
                 ? "1 event"
@@ -224,7 +324,7 @@ export function Archive() {
   return (
     <>
       <section id="events" aria-labelledby="events-title">
-        {timeline}
+        <Timeline unified={false} />
         {recaps}
         <Go className="team-link" page="" hash="team">
           Meet the {group.label} team <ArrowDown size={16} />

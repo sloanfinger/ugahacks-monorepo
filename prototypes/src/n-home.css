@@ -1,14 +1,85 @@
 .n .m-canvas {
   padding-block: clamp(72px, 6vw, 90px) 58px;
+  background-image: none;
+  isolation: isolate;
+}
+.n .m-canvas::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(#ffffff26 1px, transparent 1.3px) center / 24px
+    24px;
+  mask-image:
+    radial-gradient(ellipse 40% 52% at 10% 35%, black, transparent),
+    radial-gradient(ellipse 40% 52% at 90% 35%, black, transparent);
 }
 .n .m-canvas h1 {
-  font-size: min(7.2vw, 92px);
+  font-size: min(4.55vw, 58px);
   letter-spacing: -0.045em;
 }
 .n .m-canvas h1 > span {
-  margin-top: 0.22em;
-  font-size: 1.27em;
+  display: inline-grid;
+  place-items: center;
+  width: 4.18em;
+  height: 1.18em;
+  padding: 0 0.04em 0.04em;
+  margin-top: 0.27em;
+  font-size: 2em;
   letter-spacing: -0.025em;
+}
+.n [data-slot="button"] {
+  border-radius: 10px 10px 20px 10px;
+  transition:
+    background-color 160ms,
+    transform 160ms;
+}
+.n [data-slot="button"]:enabled:active,
+.n a[data-slot="button"]:active {
+  transform: translateY(2px);
+}
+.n :is(.m-canvas, .case-file, #sponsors) a[data-slot] {
+  min-height: 54px;
+  padding: 8px 10px 8px 20px;
+  gap: 14px;
+  font-size: 16px;
+  letter-spacing: -0.015em;
+  border-radius: 14px 30px 30px 14px;
+}
+.n .m-canvas .actions {
+  gap: 14px;
+}
+.n .m-canvas a[href$="#sponsors"] {
+  background: var(--card);
+  border-color: #6e6e6e;
+}
+.n :is(.m-canvas, .case-file, #sponsors) [data-slot] svg {
+  padding: 8px;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background: #ffffff24;
+  stroke-width: 2.5;
+  transition:
+    transform 180ms,
+    background 180ms,
+    color 180ms;
+}
+.n #sponsors [data-slot] svg {
+  background: var(--primary);
+  color: white;
+}
+.n
+  :is(.m-canvas, .case-file, #sponsors)
+  [data-slot]:is(:hover, :focus-visible)
+  svg {
+  transform: rotate(-12deg);
+  background: white;
+  color: var(--primary);
+}
+.n #sponsors [data-slot]:is(:hover, :focus-visible) svg {
+  background: var(--background);
+  color: white;
 }
 .n .m-canvas .studio-mission {
   max-width: 52ch;
@@ -82,8 +153,6 @@
   margin-top: 12px;
 }
 .n :is(.case-file, #sponsors) [data-slot] {
-  border-radius: 40px;
-  padding: 14px 24px;
   margin-top: 24px;
 }
 .n #about {
@@ -193,44 +262,194 @@
 .n .recap {
   background: var(--background);
 }
-.n .recap a {
-  margin-top: 16px;
+.n .archive-links {
+  display: flex;
+  align-items: center;
+  gap: 10px 24px;
+  flex-wrap: wrap;
+}
+.n .recap .archive-links,
+.n .recap .event-copy > a {
+  margin-top: auto;
+  padding-top: 20px;
+  font-size: 15px;
+}
+.n .archive-links svg {
+  color: var(--muted-foreground);
+}
+.n #events {
+  --picker-height: 130px;
+}
+.n .year-picker {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  height: var(--picker-height);
+  background: var(--background);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0 22px;
+  border-bottom: 1px solid var(--border);
+}
+.n .year-picker > button {
+  border-radius: 50%;
+  border-color: var(--border);
+}
+.n .year-picker > button:disabled {
+  opacity: 0.45;
+}
+.n .timeline {
+  --cell: 82px;
+
+  margin: 0;
+  grid-template-columns: repeat(12, minmax(var(--cell), 1fr));
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-block: 16px;
+  scroll-snap-type: x proximity;
+}
+.n .timeline::before,
+.n .timeline .small-track {
+  display: none;
+}
+.n .timeline .wide-track {
+  display: block;
+  min-width: calc(12 * var(--cell));
+  height: 52px;
+  top: 18px;
+  stroke-width: 4;
+}
+.n .timeline button:nth-of-type(n) {
+  grid-area: auto;
+  --badge: 46px;
+  height: 84px;
+  top: 0;
+  padding-top: 4px;
+  scroll-snap-align: start;
+}
+.n .timeline button:nth-of-type(4n + 2) {
+  top: -10px;
+}
+.n .timeline button:nth-of-type(4n) {
+  top: 10px;
+}
+.n .timeline button:focus-visible {
+  outline-offset: -2px;
+}
+.n .timeline .year-marks {
+  margin-bottom: 6px;
+}
+.n .yearbook :is(a, button),
+.n #team {
+  scroll-margin-top: calc(var(--picker-height) + 8px);
 }
 .n #events #team {
   border: 0;
-  padding: 38px 0;
+  padding: 38px 0 54px;
 }
 .n #team-title {
   font-size: clamp(26px, 2.6vw, 36px);
 }
 .n #team .between {
-  margin-bottom: 22px;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 0;
 }
 .n #team .between a {
   font-size: 14px;
 }
 .n .team-group {
-  grid-template-columns: minmax(150px, 1fr) 5fr;
-  padding-block: 26px;
-}
-.n .team-group:last-child {
-  padding-bottom: 0;
+  padding: clamp(34px, 4vw, 54px) 0 0;
+  text-align: center;
+  display: block;
+  border: none;
 }
 .n .team-group h3 {
-  font-size: 20px;
+  font-size: clamp(21px, 2vw, 26px);
+  font-weight: 780;
+  margin-bottom: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+.n .team-group h3::before,
+.n .team-group h3::after {
+  content: "";
+  width: min(12%, 80px);
+  height: 2px;
+  background: var(--primary);
+}
+.n .team-group ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 28px 2%;
+}
+.n .team-group li {
+  flex-basis: 18%;
 }
 .n .team-group svg {
-  width: 62px;
-  border-radius: 12px;
+  width: clamp(86px, 8vw, 108px);
+  padding: 4px;
+  border: 3px solid var(--primary);
+  border-radius: 50%;
+  margin: 0 auto 12px;
+}
+.n .team-group .lead {
+  flex-basis: 100%;
+}
+.n .team-group ul:has(.lead + .lead) .lead {
+  flex-basis: 48%;
+}
+.n .team-group .lead svg {
+  width: clamp(108px, 10vw, 132px);
+}
+@media (max-width: 900px) {
+  .n .team-group li {
+    flex-basis: 31%;
+  }
+}
+@media (max-width: 540px) {
+  .n .team-group li {
+    flex-basis: 48%;
+  }
+}
+@media (max-width: 700px), (max-height: 600px) {
+  .n #events {
+    --picker-height: 104px;
+  }
+  .n .year-picker {
+    gap: 4px;
+    margin-inline: -3%;
+  }
+  .n .year-picker > button {
+    width: 36px;
+    height: 36px;
+  }
+  .n .timeline {
+    --cell: max(74px, 100% / 6);
+    padding-block: 10px;
+  }
+  .n .timeline button:nth-of-type(n) {
+    --badge: 40px;
+    height: 72px;
+    font-size: 12px;
+    top: 0;
+  }
+  .n .timeline .wide-track {
+    top: 25px;
+    height: 18px;
+    stroke-width: 10;
+  }
 }
 .n .contact details p {
   margin-top: 16px;
   font-size: 16px;
 }
 @media (max-width: 1040px) {
-  .n .team-group {
-    grid-template-columns: 1fr;
-  }
   .n .sponsor-recap {
     padding-left: 7%;
   }
@@ -284,14 +503,22 @@
     padding-block: 25px 54px;
   }
   .n .m-canvas h1 {
-    font-size: 13.3vw;
+    font-size: 8.6vw;
   }
   .n .m-canvas .studio-mission {
     max-width: 36ch;
     margin-bottom: 22px;
   }
+  .n .m-canvas::before {
+    mask-image: linear-gradient(black, transparent 65%);
+  }
   .n .m-canvas .actions {
     flex-direction: column;
+  }
+  .n :is(.m-canvas, .case-file, #sponsors) a[data-slot] {
+    font-size: 15px;
+    padding-left: 16px;
+    gap: 10px;
   }
   .n .yearbook {
     margin-inline: -3%;
@@ -314,20 +541,21 @@
   .n #events-title {
     font-size: clamp(23px, 6.7vw, 32px);
   }
-  .n #events .actions {
-    gap: 6px;
-  }
-  .n #events .actions button {
-    width: 36px;
-    height: 36px;
-  }
-  .n #team .between {
-    gap: 12px;
-  }
   .n #team-title {
     font-size: 22px;
   }
   .n .sponsor-recap dt {
     font-size: 14px;
+  }
+}
+
+@media (max-width: 560px) {
+  .n .timeline {
+    --cell: 25%;
+  }
+}
+@media (max-width: 405px) {
+  .n .timeline {
+    --cell: calc(100% / 3);
   }
 }

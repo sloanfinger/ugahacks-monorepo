@@ -21,6 +21,35 @@ export function Cursor({ name }: { name: "Kai" | "Mina" }) {
   );
 }
 
+const words = ["Create.", "Inspire.", "Code."];
+
+export function StudioTitle() {
+  return (
+    <h1 aria-label={"Boot Up Your Dreams. " + words.join(" ")}>
+      Boot Up Your Dreams. <br />
+      <span aria-hidden="true">
+        <i />
+        <i />
+        {words.map((word) => (
+          <span className="studio-word" key={word}>
+            {Array.from(word, (letter, index) => (
+              <span
+                key={index}
+                style={{
+                  animationDelay: `calc(var(--start) + ${index * 100}ms)`,
+                }}
+              >
+                {letter}
+              </span>
+            ))}
+          </span>
+        ))}
+        <Cursor name="Kai" />
+      </span>
+    </h1>
+  );
+}
+
 export function ByteLayer() {
   return (
     <div className="byte-layer" aria-hidden="true">

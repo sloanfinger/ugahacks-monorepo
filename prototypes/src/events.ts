@@ -174,6 +174,7 @@ export function roster(number: keyof typeof teams) {
 export const events = [
   {
     id: "hacks1",
+    archive: "https://1.ugahacks.com/",
     year: 2015,
     name: "UGAHacks 1",
     mark: "byte1",
@@ -183,6 +184,7 @@ export const events = [
   },
   {
     id: "hacks2",
+    archive: "https://2.ugahacks.com/",
     year: 2016,
     name: "UGAHacks 2",
     mark: "byte2",
@@ -192,6 +194,7 @@ export const events = [
   },
   {
     id: "hacks3",
+    archive: "https://3.ugahacks.com/",
     year: 2018,
     name: "UGAHacks 3",
     mark: "byte3",
@@ -201,6 +204,7 @@ export const events = [
   },
   {
     id: "hacks4",
+    archive: "https://4.ugahacks.com/",
     year: 2019,
     name: "UGAHacks 4",
     mark: "byte4",
@@ -210,6 +214,8 @@ export const events = [
   },
   {
     id: "hacks5",
+    recap: "https://5.ugahacks.com/docs/UGAHacks5_Event_Recap.pdf",
+    archive: "https://5.ugahacks.com/",
     year: 2020,
     name: "UGAHacks 5",
     mark: "byte5",
@@ -219,6 +225,9 @@ export const events = [
   },
   {
     id: "hacks6",
+    recap:
+      "https://storage.googleapis.com/ugahacks-public/external/UGAHacks6-Recap-Packet.pdf",
+    archive: "https://6.ugahacks.com/",
     year: 2021,
     name: "UGAHacks 6",
     mark: "byte6",
@@ -228,6 +237,9 @@ export const events = [
   },
   {
     id: "hacks7",
+    recap:
+      "https://storage.googleapis.com/ugahacks-public/external/UGAHacks7-Recap-Packet.pdf",
+    archive: "https://7.ugahacks.com/",
     year: 2022,
     name: "UGAHacks 7",
     mark: "byte7",
@@ -237,6 +249,7 @@ export const events = [
   },
   {
     id: "make8",
+    archive: "https://make8.ugahacks.com/",
     year: 2022,
     name: "Makeathon",
     mark: "byte-make",
@@ -246,6 +259,8 @@ export const events = [
   },
   {
     id: "hacks8",
+    recap: "https://9.ugahacks.com/UGAHacks9SponsorshipPacket.pdf#page=6",
+    archive: "https://8.ugahacks.com/",
     year: 2023,
     name: "UGAHacks 8",
     mark: "byte8",
@@ -255,6 +270,7 @@ export const events = [
   },
   {
     id: "make2",
+    archive: "https://2.ugamakes.com/",
     year: 2023,
     name: "Makeathon II",
     mark: "byte-make2",
@@ -264,6 +280,7 @@ export const events = [
   },
   {
     id: "hacks9",
+    archive: "https://9.ugahacks.com/",
     year: 2024,
     name: "UGAHacks 9",
     mark: "byte9",
@@ -273,6 +290,7 @@ export const events = [
   },
   {
     id: "make3",
+    archive: "https://3.ugamakes.com/",
     year: 2024,
     name: "Makeathon III · Make Week",
     mark: "byte-make3",
@@ -282,6 +300,7 @@ export const events = [
   },
   {
     id: "hacksx",
+    archive: "https://x.ugahacks.com/",
     year: 2025,
     name: "UGAHacks X",
     mark: "bytex",
@@ -291,6 +310,8 @@ export const events = [
   },
   {
     id: "hacks11",
+    recap: "https://11.wrapped.ugahacks.com/",
+    archive: "https://11.ugahacks.com/",
     year: 2026,
     name: "UGAHacks 11",
     mark: "byte11",
@@ -300,6 +321,7 @@ export const events = [
   },
   {
     id: "cadathon",
+    archive: "https://cadathon.ugahacks.com/",
     year: 2026,
     name: "CADathon",
     mark: "byte-cad",
@@ -318,6 +340,8 @@ export const events = [
   },
 ] as const satisfies readonly {
   id: string;
+  archive?: string;
+  recap?: string;
   name: string;
   year: number;
   mark: string;

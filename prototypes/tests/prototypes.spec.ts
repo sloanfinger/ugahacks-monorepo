@@ -366,9 +366,12 @@ test("Shared Studio links students and sponsors to the right next step", async (
   await page.goto("/n/");
   const feature = page.getByRole("region", { name: "UGAHacks 12" });
   await expect(feature).toContainText("Miller Learning Center");
-  await expect(page.locator(".m-canvas")).toContainText(
-    "Create. Inspire. Code.",
-  );
+  await expect(page.locator(".studio-word")).toHaveText([
+    "Create.",
+    "Inspire.",
+    "Code.",
+  ]);
+  await expect(page.locator(".studio-word:visible")).toHaveText(["Create."]);
   await feature.getByRole("link", { name: "Register now" }).click();
   await page.getByRole("button", { name: "Continue" }).click();
   await page.getByRole("button", { name: "Continue" }).click();
@@ -397,9 +400,9 @@ test("Shared Studio shows the organizers and events for each program", async ({
   const archive = page.locator("#events");
   const team = archive.locator("#team");
   for (const [name, year, count] of [
-    ["UGAHacks 11", "2025/26", 38],
-    ["Make Week", "2024/25", 38],
-    ["CADathon", "2026/27", 40],
+    ["UGAHacks 11", "2025–26", 38],
+    ["Make Week", "2024–25", 38],
+    ["CADathon", "2026–27", 40],
   ] as const) {
     await page.getByText("Explore " + name).click();
     await expect(archive.locator("#events-title")).toBeInViewport();
@@ -410,7 +413,7 @@ test("Shared Studio shows the organizers and events for each program", async ({
     await expect(
       team.getByRole("heading", { name: "Meet the " + year + " team" }),
     ).toBeInViewport();
-    await team.getByText("Change year").click();
+    await team.getByText("Back to events").click();
     await expect(archive.locator("#events-title")).toBeInViewport();
   }
   await expect(archive.locator(".recap h3")).toHaveText([
@@ -419,7 +422,116 @@ test("Shared Studio shows the organizers and events for each program", async ({
   ]);
   await archive.getByRole("button", { name: "Previous academic year" }).click();
   await expect(archive.locator(".recap h3")).toHaveText(["UGAHacks 11"]);
-  await expect(team.locator("#team-title")).toHaveText("Meet the 2025/26 team");
+  await expect(team.locator("#team-title")).toHaveText("Meet the 2025–26 team");
+});
+
+test("Shared Studio keeps the latest year on the left and the timeline above the roster", async ({
+  page,
+}) => {
+  await page.goto("/n/#team");
+  const years = page.locator(".timeline button");
+  const picker = page.locator(".year-picker");
+  await expect(years.first()).toHaveAccessibleName(
+    "2026–27, CADathon, UGAHacks 12",
+  );
+  await expect(years.last()).toHaveAccessibleName("2015–16, UGAHacks 1");
+  await expect(page.locator("#team-title")).toBeInViewport();
+  await page.locator(".team-group").last().scrollIntoViewIfNeeded();
+  await expect(picker).toBeInViewport({ ratio: 1 });
+  await page
+    .getByRole("button", { name: "Previous academic year" })
+    .press("Enter");
+  const title = page.locator("#team-title");
+  await expect(title).toHaveText("Meet the 2025–26 team");
+  await expect(title).toBeInViewport();
+  expect(
+    await title.evaluate((el) => el.getBoundingClientRect().top),
+  ).toBeGreaterThan(
+    await picker.evaluate((el) => el.getBoundingClientRect().bottom),
+  );
+  await expect(
+    page.locator(".team-group").first().locator("li").first(),
+  ).toContainText("Lead director");
+  await years.last().press("Enter");
+  await expect(years.last()).toBeInViewport({ ratio: 0.98 });
+  await expect(title).toHaveText("Meet the 2015–16 team");
+  await expect(title).toBeInViewport();
+});
+
+test("Shared Studio links every past event to its archive and available recaps", async ({
+  page,
+}) => {
+  await page.goto("/n/#events");
+  const archives = new Set<string>();
+  const recaps: string[] = [];
+  for (const button of await page.locator(".timeline button").all()) {
+    await button.press("Enter");
+    for (const card of await page.locator(".recap").all()) {
+      const event = await card.locator("h3").innerText();
+      if (event === "UGAHacks 12") continue;
+      const site = card.getByRole("link", { name: "Event site for " + event });
+      await expect(site).toHaveAttribute("target", "_blank");
+      await expect(site).toHaveAttribute(
+        "href",
+        /^https:\/\/[\w]+\.uga(hacks|makes)\.com\/$/,
+      );
+      archives.add((await site.getAttribute("href")) ?? "");
+      const recap = card.getByRole("link", { name: /Wrapped|Recap PDF/ });
+      if (await recap.count()) {
+        await expect(recap).toHaveAttribute(
+          "href",
+          /\.pdf|11\.wrapped\.ugahacks\.com/,
+        );
+        recaps.push(event);
+      }
+    }
+  }
+  expect(archives.size).toBe(15);
+  expect(recaps).toEqual([
+    "UGAHacks 11",
+    "UGAHacks 8",
+    "UGAHacks 7",
+    "UGAHacks 6",
+    "UGAHacks 5",
+  ]);
+});
+
+test("Shared Studio types each word without moving registration", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/n/");
+  await page.locator(".studio-word").first().waitFor();
+  await page.evaluate(() => document.fonts.ready);
+  const frame = (time: number) =>
+    page.evaluate((t) => {
+      for (const animation of document.getAnimations()) {
+        animation.pause();
+        animation.currentTime = t;
+      }
+      const word = [...document.querySelectorAll(".studio-word")].find(
+        (el) => getComputedStyle(el).opacity === "1",
+      );
+      return {
+        text:
+          word &&
+          [...word.children]
+            .filter((el) => getComputedStyle(el).opacity === "1")
+            .map((el) => el.textContent)
+            .join(""),
+        font: word && getComputedStyle(word).fontFamily,
+        y: document.querySelector(".announcement")?.getBoundingClientRect().top,
+      };
+    }, time);
+  const first = await frame(0);
+  expect(first.text).toBe("Create.");
+  expect((await frame(3250)).text).toBe("Ins");
+  const second = await frame(4000);
+  const third = await frame(8000);
+  expect(second.text).toBe("Inspire.");
+  expect(third.text).toBe("Code.");
+  expect(new Set([first.font, second.font, third.font]).size).toBe(3);
+  expect([second.y, third.y]).toEqual([first.y, first.y]);
 });
 
 test("Program links in Shared Studio change both academic years", async ({

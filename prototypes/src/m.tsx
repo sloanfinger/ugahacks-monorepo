@@ -9,9 +9,9 @@ import { StudioInvitation, StudioSections } from "./n-home";
 import { useState } from "react";
 import {
   ByteLayer,
-  Cursor,
   MotionButton,
   PenCursor,
+  StudioTitle,
   sketchArrow,
   penStroke,
 } from "./n";
@@ -185,15 +185,18 @@ export function MIntro({ collaborative }: { collaborative: boolean }) {
         <div className="wrap">
           <div className="m-lettering">
             {collaborative ? <ByteLayer /> : <Illustrator />}
-            <h1>
-              {collaborative ? "Boot Up Your" : "Make it"} <br />
-              <span>
-                {collaborative ? "Dreams." : "together."}
-                <i aria-hidden="true" />
-                <i aria-hidden="true" />
-                {collaborative && <Cursor name="Kai" />}
-              </span>
-            </h1>
+            {collaborative ? (
+              <StudioTitle />
+            ) : (
+              <h1>
+                Make it <br />
+                <span>
+                  together.
+                  <i aria-hidden="true" />
+                  <i aria-hidden="true" />
+                </span>
+              </h1>
+            )}
             <Sketch collaborative={collaborative} />
           </div>
           {collaborative ? (
