@@ -21,7 +21,7 @@ async function assetExists(reference, from = join(dist, 'index.html')) {
 }
 
 test('the single real page renders event content before hydration', async () => {
-  assert.deepEqual((await files(dist)).filter(file => file.endsWith('.html')).map(file => file.slice(dist.length)), ['/index.html']);
+  assert.deepEqual((await files(dist)).filter(file => file.endsWith('.html')).map(file => file.slice(dist.length)).sort(), ['/404.html', '/index.html']);
   for (const id of ['hero', 'about', 'tracks', 'sponsor-tracks', 'schedule', 'faq', 'team', 'sponsors', 'contact']) assert.ok(home.includes(`id="${id}"`), id);
   for (const phrase of ['February 6-8, 2026', 'UGA Miller Learning Center', 'Best First Time Hacker', 'Most Magical Award', 'Inventory Health Monitor', 'Where will it be held this year?', 'Currently we do not provide travel reimbursements.', 'Opening Ceremony', 'Painting Workshop', 'Closing Ceremony']) assert.ok(content.includes(phrase), phrase);
   assert.equal((home.match(/card - showing title/g) ?? []).length, 8);
@@ -66,4 +66,13 @@ test('every migrated public asset is emitted at its original URL', async () => {
   for (const file of await files(publicDirectory)) {
     await assetExists(`/${relative(publicDirectory, file)}`);
   }
+});
+
+test('missing paths get the Next 404 page', async () => {
+  const page = await readFile('dist/404.html', 'utf8');
+  assert.match(page, /<title>404: This page could not be found\.?<\/title>/);
+  assert.ok(page.includes('>404</h1><div style="display:inline-block">'));
+  assert.ok(page.includes('This page could not be found.</h2>'));
+  assert.ok(page.includes('name="robots" content="noindex"'));
+  assert.ok(!page.includes('rel="canonical"'));
 });
