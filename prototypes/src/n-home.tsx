@@ -136,12 +136,22 @@ function Programs() {
             );
           })}
         </div>
-        <p className="studio-el">
-          UGA students can track workshops and club activities in MyByte.{" "}
-          <Go page="el">
-            Explore EL progress <ArrowRight size={16} />
-          </Go>
-        </p>
+        <div className="studio-el">
+          <div>
+            <h3>Between our events</h3>
+            <p>
+              Join a workshop with a campus club or a community group in Athens.
+            </p>
+          </div>
+          <div>
+            <Go page="partners">
+              Browse partner events <ArrowRight size={16} />
+            </Go>
+            <Go page="el">
+              Explore EL progress <ArrowRight size={16} />
+            </Go>
+          </div>
+        </div>
       </div>
     </section>
   );

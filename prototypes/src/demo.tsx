@@ -18,13 +18,23 @@ type Registration = {
   experience: string;
 };
 function useDemo() {
+  const [signedIn, setSignedIn] = useState(false);
   const [person, setPerson] = useState(sample);
   const [registration, register] = useState<Registration>();
   const [entries, save] = useState<Reflections>({
     reflection: "",
     revision: "",
   });
-  return { person, setPerson, entries, save, registration, register };
+  return {
+    signedIn,
+    setSignedIn,
+    person,
+    setPerson,
+    entries,
+    save,
+    registration,
+    register,
+  };
 }
 const Data = createContext<ReturnType<typeof useDemo> | null>(null);
 export function Demo() {
@@ -45,6 +55,8 @@ export function useData() {
 function usePageControls() {
   const { person, registration } = useData();
   return {
+    partnerFilter: useState("All events"),
+    partnerDetails: useState<string>(),
     step: useState(0),
     form: useState<Registration>(
       registration

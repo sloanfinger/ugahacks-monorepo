@@ -22,7 +22,7 @@ import { Progress, Reflection, totals } from "./progress";
 
 function Auth() {
   const { page, theme } = useSite();
-  const { person, setPerson } = useData();
+  const { person, setPerson, setSignedIn } = useData();
   const signup = page === "sign-up";
   const go = useGo();
   const [name, setName] = useControls().name;
@@ -37,6 +37,7 @@ function Auth() {
         onSubmit={(e) => {
           e.preventDefault();
           setPerson({ ...person, name });
+          setSignedIn(true);
           go("dashboard");
         }}
       >

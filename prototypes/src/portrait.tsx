@@ -29,7 +29,12 @@ export function Portrait({ seed }: { seed: number }) {
   const face = skin[seed % skin.length];
   const ink = hair[(seed * 3) % hair.length];
   return (
-    <svg viewBox="0 0 20 20" shapeRendering="crispEdges" aria-hidden="true">
+    <svg
+      className="portrait"
+      viewBox="0 0 20 20"
+      shapeRendering="crispEdges"
+      aria-hidden="true"
+    >
       <path fill={colors[seed % colors.length]} d="M0 0H20V20H0Z" />
       <path
         fill={face}

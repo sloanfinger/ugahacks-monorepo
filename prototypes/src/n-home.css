@@ -1,5 +1,5 @@
 .n .m-canvas {
-  padding-block: clamp(72px, 6vw, 90px) 58px;
+  padding-block: clamp(84px, 7.6vw, 112px) clamp(78px, 7vw, 110px);
   background-image: none;
   isolation: isolate;
 }
@@ -8,11 +8,12 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: radial-gradient(#ffffff26 1px, transparent 1.3px) center / 24px
-    24px;
+  background: radial-gradient(#ffffff31 1.1px, transparent 1.35px) center / 22px
+    22px;
   mask-image:
-    radial-gradient(ellipse 40% 52% at 10% 35%, black, transparent),
-    radial-gradient(ellipse 40% 52% at 90% 35%, black, transparent);
+    radial-gradient(ellipse 40% 37% at 50% 78%, #0003, black),
+    linear-gradient(black, #0008);
+  mask-composite: intersect;
 }
 .n .m-canvas h1 {
   font-size: min(4.55vw, 58px);
@@ -29,7 +30,7 @@
   letter-spacing: -0.025em;
 }
 .n [data-slot="button"] {
-  border-radius: 10px 10px 20px 10px;
+  border-radius: 12px;
   transition:
     background-color 160ms,
     transform 160ms;
@@ -44,10 +45,10 @@
   gap: 14px;
   font-size: 16px;
   letter-spacing: -0.015em;
-  border-radius: 14px 30px 30px 14px;
+  border-radius: 14px;
 }
 .n .m-canvas .actions {
-  gap: 14px;
+  gap: 20px;
 }
 .n .m-canvas a[href$="#sponsors"] {
   background: var(--card);
@@ -83,13 +84,13 @@
 }
 .n .m-canvas .studio-mission {
   max-width: 52ch;
-  margin: 9px auto 26px;
+  margin: 10px auto 36px;
   font-size: clamp(16px, 1.5vw, 18px);
   font-weight: 450;
   color: var(--muted-foreground);
 }
 .n :is(.case-file, #about, #sponsors) {
-  padding-block: clamp(54px, 6vw, 86px);
+  padding-block: clamp(72px, 8vw, 120px);
 }
 .n :is(.case-file, #about, #sponsors) h2 {
   font-size: clamp(32px, 3.65vw, 48px);
@@ -146,14 +147,14 @@
   width: 100%;
 }
 .n .case-file .event-meta {
-  margin-block: 16px 20px;
+  margin-block: 24px 28px;
   font-size: 15px;
 }
 .n .case-file p + p {
   margin-top: 12px;
 }
 .n :is(.case-file, #sponsors) [data-slot] {
-  margin-top: 24px;
+  margin-top: 32px;
 }
 .n #about {
   display: block;
@@ -169,14 +170,14 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 5%;
-  margin-block: 40px;
+  margin-block: 62px;
 }
 .n .programs article {
   display: flex;
   flex-direction: column;
   align-items: start;
   border-top: 2px solid var(--primary);
-  padding-top: 26px;
+  padding-top: 36px;
 }
 .n .programs img {
   width: 82px;
@@ -192,15 +193,30 @@
   font:
     800 28px/1.15 Raleway,
     sans-serif;
-  margin: 20px 0 10px;
+  margin: 26px 0 16px;
 }
 .n .programs a {
   margin-top: auto;
-  padding-top: 18px;
+  padding-top: 26px;
 }
 .n .studio-el {
   border-top: 1px solid var(--border);
-  padding-top: 22px;
+  padding-top: 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+.n .studio-el h3 {
+  font:
+    780 26px/1.2 Raleway,
+    sans-serif;
+  margin-bottom: 12px;
+}
+.n .studio-el > div:last-child {
+  display: grid;
+  gap: 14px;
 }
 .n #sponsors {
   background: var(--primary);
@@ -239,14 +255,14 @@
   border: 1px solid var(--border);
   border-top: 4px solid var(--primary);
   background: var(--card);
-  border-radius: 6px 6px 28px 6px;
+  border-radius: 16px;
   padding: 0 clamp(20px, 3vw, 40px);
 }
 .n .year-caption {
   display: flex;
   align-items: center;
   gap: 20px;
-  padding-block: 22px;
+  padding-block: 32px;
 }
 .n .year-caption strong {
   font-size: clamp(22px, 2.2vw, 30px);
@@ -290,7 +306,7 @@
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 12px;
-  margin: 16px 0 22px;
+  margin: 30px 0 36px;
   border-bottom: 1px solid var(--border);
 }
 .n .year-picker > button {
@@ -347,7 +363,7 @@
 }
 .n #events #team {
   border: 0;
-  padding: 38px 0 54px;
+  padding: clamp(54px, 6vw, 88px) 0;
 }
 .n #team-title {
   font-size: clamp(26px, 2.6vw, 36px);
@@ -361,7 +377,7 @@
   font-size: 14px;
 }
 .n .team-group {
-  padding: clamp(34px, 4vw, 54px) 0 0;
+  padding: clamp(48px, 5.5vw, 80px) 0 0;
   text-align: center;
   display: block;
   border: none;
@@ -369,7 +385,7 @@
 .n .team-group h3 {
   font-size: clamp(21px, 2vw, 26px);
   font-weight: 780;
-  margin-bottom: 26px;
+  margin-bottom: 36px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -386,12 +402,12 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 28px 2%;
+  gap: 40px 2%;
 }
 .n .team-group li {
   flex-basis: 18%;
 }
-.n .team-group svg {
+.n .team-group svg:where(.portrait) {
   width: clamp(86px, 8vw, 108px);
   padding: 4px;
   border: 3px solid var(--primary);
@@ -404,7 +420,7 @@
 .n .team-group ul:has(.lead + .lead) .lead {
   flex-basis: 48%;
 }
-.n .team-group .lead svg {
+.n .team-group .lead svg:where(.portrait) {
   width: clamp(108px, 10vw, 132px);
 }
 @media (max-width: 900px) {
@@ -458,7 +474,7 @@
   .n :is(.case-file, #sponsors) .wrap,
   .n .studio-story {
     grid-template-columns: 1fr;
-    gap: 24px;
+    gap: 36px;
   }
   .n :is(.case-file, #about, #sponsors) .wrap {
     max-width: 600px;
@@ -474,15 +490,15 @@
   }
   .n .programs {
     grid-template-columns: 1fr;
-    gap: 24px;
-    margin: 28px 0;
+    gap: 40px;
+    margin: 48px 0;
   }
   .n .programs article {
     display: grid;
     grid-template-columns: 64px 1fr;
     column-gap: 18px;
     align-items: center;
-    padding-top: 20px;
+    padding-top: 28px;
   }
   .n .programs img {
     width: 64px;
@@ -495,25 +511,30 @@
   .n .programs p,
   .n .programs a {
     grid-column: 1/-1;
-    padding-top: 12px;
+    padding-top: 20px;
   }
 }
 @media (max-width: 600px) {
   .n .m-canvas {
-    padding-block: 25px 54px;
+    padding-block: 38px 68px;
   }
   .n .m-canvas h1 {
     font-size: 8.6vw;
   }
   .n .m-canvas .studio-mission {
     max-width: 36ch;
-    margin-bottom: 22px;
+    margin-bottom: 30px;
   }
   .n .m-canvas::before {
-    mask-image: linear-gradient(black, transparent 65%);
+    mask-image: linear-gradient(black 32%, #0005 76%, #0008);
+  }
+  .n .m-canvas .actions a[data-slot] {
+    width: min(100%, 290px);
+    justify-content: space-between;
   }
   .n .m-canvas .actions {
     flex-direction: column;
+    gap: 14px;
   }
   .n :is(.m-canvas, .case-file, #sponsors) a[data-slot] {
     font-size: 15px;
@@ -536,7 +557,7 @@
     gap: 4px;
   }
   .n .event-copy {
-    padding: 18px;
+    padding: 24px 20px;
   }
   .n #events-title {
     font-size: clamp(23px, 6.7vw, 32px);
@@ -558,4 +579,105 @@
   .n .timeline {
     --cell: calc(100% / 3);
   }
+}
+.n .person {
+  border-radius: 12px;
+  text-align: center;
+}
+.n .avatar {
+  position: relative;
+  display: block;
+  width: fit-content;
+  margin: auto;
+}
+.n .avatar span {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: white;
+  border: 2px solid var(--card);
+}
+.n .avatar svg:where(.portrait) {
+  transition: border-color 160ms;
+}
+.n .person:is(:hover, :focus-visible) svg:where(.portrait) {
+  border-color: #ff879b;
+}
+.n .person-card {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 28px 22px 22px;
+  width: min(300px, 100vw - 24px);
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  text-align: center;
+  border-radius: 22px;
+  background: #faf8f6;
+  color: #19191b;
+  --ring: #85122a;
+  box-shadow: 0 14px 70px #0009;
+}
+.n .person-card .close-profile {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.n .person-card .close-profile:hover {
+  background: #e9e4e3;
+}
+.n .team-group .person-card svg:where(.portrait) {
+  width: 94px;
+}
+.n .person-card strong {
+  display: block;
+  font:
+    820 25px/1.2 Raleway,
+    sans-serif;
+  letter-spacing: -0.03em;
+}
+.n .person-card small {
+  color: #534750;
+  font-weight: 560;
+}
+.n .person-card blockquote {
+  font:
+    italic 19px/1.45 Georgia,
+    serif;
+  text-wrap: balance;
+  margin: 20px 0;
+}
+.n .networks {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+}
+.n .networks button {
+  background: #29272b;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.n .networks button:is(:hover, [aria-pressed="true"]) {
+  background: var(--primary);
+}
+.n .person-card [role="status"] {
+  margin-top: 12px;
+  color: #594c50;
+  font:
+    500 14px/1.4 Geist,
+    sans-serif;
 }

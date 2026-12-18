@@ -7,6 +7,7 @@ import {
   type ComponentProps,
 } from "react";
 import { ArrowUpRight, ChevronDown, LayoutGrid, Menu, X } from "lucide-react";
+import { useData } from "./demo";
 import { Button } from "./components/ui/button";
 
 export const designs = [
@@ -42,11 +43,12 @@ export const designs = [
     id: "n",
     name: "Shared Studio",
     description:
-      "Three collaborators arrange the headline and the original Byte artwork.",
+      "Four collaborators type, draw and arrange the original Byte artwork.",
   },
 ];
 export const pages = {
   "": "Homepage",
+  partners: "Partner events",
   contact: "Contact",
   "sign-in": "Sign in",
   "sign-up": "Sign up",
@@ -175,7 +177,21 @@ export function Header() {
   const { page, pair, theme } = useSite();
   const [open, setOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
-  const internal = !["", "contact", "sign-in", "sign-up"].includes(page);
+  const internal = !["", "partners", "contact", "sign-in", "sign-up"].includes(
+    page,
+  );
+  const studio = theme === "n";
+  const { signedIn, setSignedIn } = useData();
+  const studentLinks = (
+    <>
+      <Go page="dashboard">Dashboard</Go>
+      <Go page="el">EL progress</Go>
+      <Go page="profile">Profile</Go>
+      <Go page="sign-in" onClick={() => setSignedIn(false)}>
+        Sign out
+      </Go>
+    </>
+  );
   return (
     <header
       className={"site-header" + (page === "" ? " front" : "")}
@@ -186,7 +202,11 @@ export function Header() {
         }
       }}
       onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
+        if (
+          !menuButton.current?.contains(e.relatedTarget) &&
+          !e.currentTarget.querySelector("#menu")?.contains(e.relatedTarget)
+        )
+          setOpen(false);
       }}
     >
       <div className="wrap bar">
@@ -211,38 +231,36 @@ export function Header() {
           aria-label="Main"
           id="menu"
         >
-          {internal ? (
-            <>
-              <Go page="dashboard">Dashboard</Go>
-              <Go page="el">EL progress</Go>
-              <Go page="profile">Profile</Go>
-              <Go page="sign-in">Sign out</Go>
-            </>
+          {internal && !studio ? (
+            studentLinks
           ) : (
             <>
               <Go page="" hash="about">
                 About
               </Go>
               <Go page="" hash="events">
-                Events
+                {studio ? "Our events" : "Events"}
               </Go>
+              {studio && <Go page="partners">Partner events</Go>}
               <Go page="" hash="team">
                 Team
               </Go>
-              {theme === "n" ? (
+              {studio ? (
                 <Go page="" hash="sponsors">
                   Sponsors
                 </Go>
               ) : (
                 <Go page="contact">Contact</Go>
               )}
-              <Go page="el">EL progress</Go>
+              {!studio && <Go page="el">EL progress</Go>}
             </>
           )}
         </nav>
-        {!internal && (
+        {(!internal || studio) && (
           <Button asChild size="sm">
-            <Go page="sign-in">
+            <Go
+              page={studio && (internal || signedIn) ? "dashboard" : "sign-in"}
+            >
               MyByte <ArrowUpRight />
             </Go>
           </Button>
@@ -264,6 +282,11 @@ export function Header() {
           </a>
         )}
       </div>
+      {studio && internal && (
+        <nav aria-label="MyByte" className="student-nav">
+          <div className="wrap">{studentLinks}</div>
+        </nav>
+      )}
     </header>
   );
 }

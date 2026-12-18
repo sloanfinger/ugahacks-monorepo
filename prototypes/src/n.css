@@ -2,6 +2,7 @@
 .art-n {
   --mina: #ff8c72;
   --kai: #80bcff;
+  --rae: #debdff;
   --cursor-size: clamp(12px, 1.15vw, 15px);
   position: relative;
   overflow: clip;
@@ -153,7 +154,7 @@
     --rest-x: 44%;
     --rest-y: 80%;
     --handle-x: 0.5em;
-    --handle-y: 0.25em;
+    --handle-y: 0.75em;
     padding-top: 46vw;
   }
   .n .byte-layer {
@@ -170,7 +171,7 @@
   .n h1 .studio-cursor b {
     left: auto;
     right: 0.95em;
-    top: 1.65em;
+    top: 2.1em;
     border-radius: 0.45em 0.1em 0.45em 0.45em;
   }
   .n .m-canvas {
@@ -327,9 +328,11 @@
   white-space: nowrap;
   line-height: 1;
   --start: -1s;
+  --style: "Bold";
 }
 .studio-word:nth-of-type(2) {
   --start: -9s;
+  --style: "Serif";
   font:
     italic bold 1.08em/1 Georgia,
     "Times New Roman",
@@ -339,6 +342,7 @@
 }
 .studio-word:nth-of-type(3) {
   --start: -5s;
+  --style: "Mono";
   font:
     bold 1.08em/1 ui-monospace,
     "Courier New",
@@ -349,7 +353,27 @@
 .studio-word > span {
   position: relative;
 }
+.studio-word > span::before {
+  content: "Rae";
+  position: absolute;
+  right: -4px;
+  top: 99%;
+  color: #20122a;
+  background: var(--rae);
+  font:
+    680 var(--cursor-size)/1.2 Geist,
+    sans-serif;
+  letter-spacing: normal;
+  word-spacing: normal;
+  padding: 0.38em 0.75em;
+  border-radius: 0.45em 0 0.45em 0.45em;
+  box-shadow: 0 2px 4px #0004;
+}
+.studio-word > span:last-child::before {
+  content: "Rae  ·  " var(--style);
+}
 @media (prefers-reduced-motion: reduce) {
+  .studio-word > span:not(:last-child)::before,
   .studio-word:not(:first-of-type) {
     display: none;
   }
@@ -369,13 +393,18 @@
     transform: translateY(-50%);
     width: 0.034em;
     height: 0.86em;
-    background: white;
+    background: var(--rae);
     animation: typing-caret var(--cycle) step-end infinite;
     animation-delay: inherit;
   }
   .studio-word > span:last-child::after {
     animation-name: rest-caret;
   }
+  .studio-word > span:not(:last-child)::before {
+    animation: typing-caret var(--cycle) step-end infinite;
+    animation-delay: inherit;
+  }
+  .n [data-paused="true"] .studio-word > span::before,
   .n [data-paused="true"] .studio-word > span::after {
     animation-play-state: paused;
   }
@@ -386,7 +415,7 @@
     background: transparent;
   }
   30% {
-    background: #15255780;
+    background: #3c175d99;
   }
   33.3333%,
   100% {

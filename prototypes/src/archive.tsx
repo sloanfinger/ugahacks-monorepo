@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { useControls } from "./demo";
 import { Button } from "./components/ui/button";
+import { OrganizerCard } from "./organizer";
 import { Portrait } from "./portrait";
 import { Go, useSite } from "./navigation";
 import { academicYears, events, roster, venue } from "./events";
@@ -168,7 +169,7 @@ function Timeline({ unified }: { unified: boolean }) {
   if (unified)
     return (
       <>
-        <h2 id="events-title">Events and teams</h2>
+        <h2 id="events-title">Our events and teams</h2>
         <div className="year-picker">
           {arrow(true)}
           {timeline}
@@ -276,7 +277,7 @@ export function Archive() {
         )}
       </div>
       {teams.map((group) => (
-        <div className="team-group" key={group.name}>
+        <div className="team-group" key={index + group.name}>
           <h3>{group.name}</h3>
           <ul>
             {group.members.map((member) => (
@@ -288,11 +289,17 @@ export function Archive() {
                     : undefined
                 }
               >
-                <Portrait seed={member.seed} />
-                <div>
-                  {member.name}
-                  {member.role && <small>{member.role}</small>}
-                </div>
+                {unified ? (
+                  <OrganizerCard member={member} team={group.name} />
+                ) : (
+                  <>
+                    <Portrait seed={member.seed} />
+                    <div>
+                      {member.name}
+                      {member.role && <small>{member.role}</small>}
+                    </div>
+                  </>
+                )}
               </li>
             ))}
           </ul>

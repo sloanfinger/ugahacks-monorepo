@@ -423,7 +423,7 @@ footer .wrap > div b {
   font-size: 14px;
   margin-top: 3px;
 }
-.team-group svg {
+.team-group svg:where(.portrait) {
   width: 76px;
   border-radius: 50%;
   margin-bottom: 12px;
@@ -534,7 +534,7 @@ footer .wrap > div b {
   .team-group {
     padding: 28px 0;
   }
-  .team-group svg {
+  .team-group svg:where(.portrait) {
     width: 62px;
     margin-bottom: 8px;
   }

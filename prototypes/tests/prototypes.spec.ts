@@ -106,12 +106,21 @@ test("Keyboard navigation and narrow screens", async ({ page }) => {
     await page.keyboard.press("Enter");
     await page.keyboard.press("Tab");
     await expect(
-      page.getByRole("navigation").getByText("Dashboard"),
+      page
+        .getByRole("navigation", { name: "Main" })
+        .getByText(theme === "n" ? "About" : "Dashboard"),
     ).toBeFocused();
     await page.keyboard.press("Escape");
     await expect(menu).toBeFocused();
-    await page.keyboard.press("Enter");
-    await page.keyboard.press("Tab");
+    if (theme === "n") {
+      await page
+        .getByRole("navigation", { name: "MyByte" })
+        .getByText("Dashboard")
+        .focus();
+    } else {
+      await page.keyboard.press("Enter");
+      await page.keyboard.press("Tab");
+    }
     await page.keyboard.press("Tab");
     await page.keyboard.press("Enter");
     await expect(
@@ -520,6 +529,9 @@ test("Shared Studio types each word without moving registration", async ({
             .map((el) => el.textContent)
             .join(""),
         font: word && getComputedStyle(word).fontFamily,
+        editor:
+          word?.lastElementChild &&
+          getComputedStyle(word.lastElementChild, "::before").content,
         y: document.querySelector(".announcement")?.getBoundingClientRect().top,
       };
     }, time);
@@ -528,6 +540,9 @@ test("Shared Studio types each word without moving registration", async ({
   expect((await frame(3250)).text).toBe("Ins");
   const second = await frame(4000);
   const third = await frame(8000);
+  expect(first.editor).toMatch(/Rae.*Bold/);
+  expect(second.editor).toMatch(/Rae.*Serif/);
+  expect(third.editor).toMatch(/Rae.*Mono/);
   expect(second.text).toBe("Inspire.");
   expect(third.text).toBe("Code.");
   expect(new Set([first.font, second.font, third.font]).size).toBe(3);
@@ -752,4 +767,65 @@ test("Switch teams twice without leaving the comparison", async ({ page }) => {
       await expect(preview.locator("#team-title")).toBeInViewport();
     }
   }
+});
+
+test("Shared Studio keeps site navigation in MyByte and distinguishes event hosts", async ({
+  page,
+}) => {
+  await page.goto("/n/sign-in");
+  await page.getByRole("button", { name: "Sign in" }).click();
+  const main = page.getByRole("navigation", { name: "Main" });
+  const student = page.getByRole("navigation", { name: "MyByte" });
+  await expect(student.getByText("Dashboard")).toBeVisible();
+  await student.getByText("EL progress").click();
+  await expect(page.locator("h1")).toHaveText("EL progress");
+  const menu = page.getByRole("button", { name: "Menu" });
+  if (await menu.isVisible()) await menu.click();
+  await expect(main.getByText("Our events")).toBeVisible();
+  await expect(main.getByText("EL progress")).toHaveCount(0);
+  await main.getByText("Partner events").click();
+  await expect(page.locator("h1")).toHaveText("Partner events");
+  await expect(page.locator(".partners article")).toHaveCount(4);
+  await page.getByRole("button", { name: "UGA clubs" }).click();
+  await expect(page.locator(".partners article")).toHaveCount(2);
+  await page.getByText("Build a light sensor").click();
+  await expect(page.getByText(/Wire a sensor/)).toBeVisible();
+  await page.getByRole("button", { name: "Community" }).click();
+  await expect(page.getByText(/Wire a sensor/)).toHaveCount(0);
+  await page.getByRole("button", { name: /Repair café/ }).press("Enter");
+  await expect(page.getByText(/Bring a small/)).toBeVisible();
+  await page.getByText("See our events").click();
+  await expect(page.locator("#events-title")).toBeInViewport();
+  await page.locator("header").getByText("MyByte", { exact: true }).click();
+  await expect(student).toBeVisible();
+  await student.getByText("Sign out").click();
+  await expect(page.locator("h1")).toHaveText("Sign in");
+});
+
+test("Shared Studio opens organizer profiles with a pointer, touch and keyboard", async ({
+  page,
+}, info) => {
+  await page.goto("/n/#team");
+  const lead = page.getByRole("button", { name: /About Sam Lane/ });
+  await expect(page.locator("#team-title")).toBeInViewport();
+  if (info.project.name === "mobile") await lead.tap();
+  else await lead.hover();
+  const profile = page.getByRole("dialog", { name: "Sam Lane" });
+  await expect(profile).toBeInViewport({ ratio: 1 });
+  await expect(profile.locator("blockquote")).toHaveText(/demo crashed/);
+  await profile.getByRole("button", { name: "LinkedIn" }).click();
+  await expect(profile.getByRole("status")).toContainText("LinkedIn");
+  if (process.env.CAPTURE)
+    await page.screenshot({
+      path: "screenshots/" + info.project.name + "/n/organizer.png",
+    });
+  await page.keyboard.press("Escape");
+  await expect(profile).toHaveCount(0);
+  await expect(lead).toBeFocused();
+  await lead.press("Enter");
+  await profile.getByRole("button", { name: "Close profile" }).click();
+  await expect(profile).toHaveCount(0);
+  await page.getByRole("button", { name: "Previous academic year" }).click();
+  await page.locator(".person").first().press("Enter");
+  await expect(page.getByRole("dialog")).toBeVisible();
 });

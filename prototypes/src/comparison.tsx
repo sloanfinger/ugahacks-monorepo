@@ -64,7 +64,11 @@ export function SitePreview({ theme, page, pair }: SiteView) {
         </a>
         <Header key={theme + page} />
         <main id="content" tabIndex={-1} key={page}>
-          {page === "" || page === "contact" ? <Public /> : <Student />}
+          {page === "" || page === "contact" || page === "partners" ? (
+            <Public />
+          ) : (
+            <Student />
+          )}
         </main>
       </div>
     </Site.Provider>

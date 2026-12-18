@@ -1,3 +1,5 @@
+import { useData } from "./demo";
+import { PartnerEvents } from "./partners";
 import { useLocation } from "@tanstack/react-router";
 import { KIntro } from "./k";
 import { LIntro } from "./l";
@@ -128,12 +130,15 @@ function Intro() {
 
 export function Public() {
   const { page, theme } = useSite();
+  const { signedIn } = useData();
   const sponsorContact = useLocation({
     select: (location) => location.hash === "sponsorships",
   });
   return (
     <>
-      {page === "contact" ? (
+      {page === "partners" ? (
+        <PartnerEvents />
+      ) : page === "contact" ? (
         <div className="wrap split contact">
           <div>
             <h1>Contact us</h1>
@@ -184,15 +189,18 @@ export function Public() {
               About us
             </Go>
             <Go page="" hash="events">
-              Events
+              {theme === "n" ? "Our events" : "Events"}
             </Go>
+            {theme === "n" && <Go page="partners">Partner events</Go>}
             <Go page="" hash="team">
               Team
             </Go>
           </div>
           <div>
             <b>Resources</b>
-            <Go page="sign-in">MyByte</Go>
+            <Go page={theme === "n" && signedIn ? "dashboard" : "sign-in"}>
+              MyByte
+            </Go>
             <Go page="el">EL progress</Go>
             <Go page="contact">Contact us</Go>
           </div>
