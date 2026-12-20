@@ -69,8 +69,9 @@ jobs:
                 web/app/src/components/* | web/app/src/styles/* | \
                 web/app/src/design/* | web/app/src/lib/cn.ts | \
                 web/app/.storybook/* | web/app/*.stories.* | \
-                web/app/vite.config.ts | web/app/package.json | \
-                yarn.lock | .github/workflows/ci.yml)
+                web/app/vite.config.ts | web/app/tsconfig.json | \
+                web/app/package.json | package.json | yarn.lock | \
+                .yarnrc.yml | .yarn/releases/* | .github/workflows/ci.yml)
                   stories=true ;;
               esac
             done < "$changed"
