@@ -68,11 +68,27 @@ export const Default = meta.story({
       month: 12,
     });
     await userEvent.click(canvas.getByRole("button", { name: "Next month" }));
+    await expect(
+      canvas.getByRole("heading", { name: "January 2027" }),
+    ).toBeVisible();
   },
 });
 
 /** The chosen day turns red. Choosing it again clears it. */
 export const DaySelected = meta.story({ args: { day: 28 } });
+
+/** A filter can hide every event on the chosen day. */
+export const SelectedDayEmpty = meta.story({
+  args: { day: 26 },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Show all events in January 2027" }),
+    );
+    await expect(
+      canvas.getByRole("button", { name: "Previous month" }),
+    ).toHaveFocus();
+  },
+});
 
 export const NoEvents = meta.story({
   args: { month: { year: 2027, month: 2 } },

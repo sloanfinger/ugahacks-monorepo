@@ -18,7 +18,9 @@ export function CheckInPass({
       <CardContent>
         <div className="grid justify-items-center gap-4 text-center">
           <CardTitle>Check-in pass</CardTitle>
-          <div className="rounded-md bg-white p-2 text-black">{children}</div>
+          <div className="rounded-md bg-qr p-2 text-qr-foreground">
+            {children}
+          </div>
           <p className="font-mono text-ui font-semibold tracking-widest">
             {code}
           </p>

@@ -13,6 +13,10 @@ const clock = new Intl.DateTimeFormat("en-US", {
   hour: "numeric",
   minute: "2-digit",
 });
+const zoneName = new Intl.DateTimeFormat("en-US", {
+  timeZone,
+  timeZoneName: "short",
+});
 const monthName = new Intl.DateTimeFormat("en-US", {
   timeZone,
   month: "short",
@@ -56,9 +60,22 @@ export function formatDate(instant: Date) {
   return fullDate.format(instant);
 }
 
-/** 2:00 PM to 3:30 PM ET */
+/** EST or EDT */
+function zoneOf(instant: Date) {
+  return zoneName
+    .formatToParts(instant)
+    .find(({ type }) => type === "timeZoneName")?.value;
+}
+
+/**
+ * 2:00 PM to 3:30 PM ET. When the clocks change partway through, each end
+ * names its own zone, as in 1:30 AM EDT to 1:30 AM EST.
+ */
 export function formatTimeRange(starts: Date, ends: Date) {
   // Some browsers put a narrow no-break space before PM and others a plain one.
   const time = (instant: Date) => clock.format(instant).replace(/\s/g, " ");
-  return `${time(starts)} to ${time(ends)} ET`;
+  const [from, to] = [zoneOf(starts), zoneOf(ends)];
+  return from === to
+    ? `${time(starts)} to ${time(ends)} ET`
+    : `${time(starts)} ${from} to ${time(ends)} ${to}`;
 }

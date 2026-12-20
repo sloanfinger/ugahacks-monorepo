@@ -28,11 +28,17 @@ describe.each(["UTC", "America/New_York", "Asia/Tokyo", "Pacific/Honolulu"])(
   },
 );
 
-it("follows daylight saving time", () => {
+it("names both zones when the clocks change during an event", () => {
   expect(
     formatTimeRange(
       new Date("2027-03-14T06:30:00Z"),
       new Date("2027-03-14T07:30:00Z"),
     ),
-  ).toBe("1:30 AM to 3:30 AM ET");
+  ).toBe("1:30 AM EST to 3:30 AM EDT");
+  expect(
+    formatTimeRange(
+      new Date("2027-11-07T05:45:00Z"),
+      new Date("2027-11-07T06:15:00Z"),
+    ),
+  ).toBe("1:45 AM EDT to 1:15 AM EST");
 });

@@ -53,6 +53,9 @@
   --event-red-foreground: #ffb5c0;
   --event-blue: #213442;
   --event-blue-foreground: #a7d6ff;
+  /* Scanners need black on white. */
+  --qr: #ffffff;
+  --qr-foreground: #000000;
 
   --sidebar: #161616;
   --sidebar-foreground: #dddddd;
@@ -89,6 +92,8 @@
   --color-event-red-foreground: var(--event-red-foreground);
   --color-event-blue: var(--event-blue);
   --color-event-blue-foreground: var(--event-blue-foreground);
+  --color-qr: var(--qr);
+  --color-qr-foreground: var(--qr-foreground);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-accent: var(--sidebar-accent);

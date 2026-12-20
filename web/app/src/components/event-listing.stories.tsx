@@ -34,9 +34,19 @@ const meta = preview.meta({
 export default meta;
 
 export const Default = meta.story({
-  play: async ({ canvas, userEvent }) => {
+  play: async ({ canvas, canvasElement, userEvent }) => {
     const row = canvas.getByRole("button", { name: "Build a light sensor" });
     await expect(row).toHaveAttribute("aria-expanded", "false");
+    // The button covers the whole row, so the place is part of it.
+    const place = canvas
+      .getByText("Driftmier Engineering Center")
+      .getBoundingClientRect();
+    await expect(
+      canvasElement.ownerDocument.elementFromPoint(
+        place.x + place.width / 2,
+        place.y + place.height / 2,
+      ),
+    ).toBe(row);
     await userEvent.click(row);
     await expect(
       canvas.getByRole("link", { name: "How to earn credit" }),

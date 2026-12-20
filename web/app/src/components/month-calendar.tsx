@@ -63,6 +63,7 @@ export function MonthCalendar({
 }) {
   const titleId = useId();
   const table = useRef<HTMLTableElement>(null);
+  const previous = useRef<HTMLButtonElement>(null);
   const title = monthTitle.format(
     new Date(Date.UTC(month.year, month.month - 1, 1)),
   );
@@ -81,6 +82,7 @@ export function MonthCalendar({
       <CardContent>
         <div className="flex items-center justify-between gap-3">
           <Button
+            ref={previous}
             variant="ghost"
             size="icon"
             aria-label="Previous month"
@@ -137,7 +139,7 @@ export function MonthCalendar({
                           }
                           className={cn(
                             square,
-                            "flex-col gap-1 rounded-sm border border-input bg-muted font-semibold hover:border-foreground aria-pressed:border-foreground aria-pressed:bg-primary md:flex-row md:gap-1.5",
+                            "flex-col gap-1 rounded-sm border border-input bg-muted font-semibold hover:border-foreground aria-pressed:border-foreground aria-pressed:bg-primary aria-pressed:text-primary-foreground md:flex-row md:gap-1.5",
                           )}
                         >
                           <span className="sr-only">{title}, day </span>
@@ -183,10 +185,12 @@ export function MonthCalendar({
               variant="link"
               size="inline"
               onClick={() => {
-                // This button goes away, so focus returns to the day.
-                table.current
-                  ?.querySelector<HTMLButtonElement>("[aria-pressed=true]")
-                  ?.focus();
+                // This button goes away, so focus returns to the day. A filter
+                // may have removed that day's events, and its button with them.
+                const pressed = table.current?.querySelector<HTMLButtonElement>(
+                  "[aria-pressed=true]",
+                );
+                (pressed ?? previous.current)?.focus();
                 onDayChange(undefined);
               }}
             >

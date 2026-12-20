@@ -15,6 +15,8 @@ const textPairs = [
     use: "Buttons and red areas",
   },
   { surface: "muted", text: "muted-foreground", use: "Notices" },
+  { surface: "muted", text: "foreground", use: "Calendar days with events" },
+  { surface: "qr", text: "qr-foreground", use: "The check-in QR code" },
   { surface: "accent", text: "accent-foreground", use: "Hover" },
   { surface: "card", text: "destructive", use: "Errors" },
   { surface: "success", text: "success-foreground", use: "Counted hours" },
