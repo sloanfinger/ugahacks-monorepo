@@ -7,7 +7,8 @@ This repo holds the UGAHacks websites. Each site builds and deploys on its own.
 | Path | Contents |
 | --- | --- |
 | `web/<site>/` | One deployable site per folder. Each event site has its own design. |
-| `web/ugahacks-org/` | The organization site. MyByte will merge into it as one app. |
+| `web/app/` | The new organization site and MyByte, as one Vite and React app. It holds their shared design system, shown at `/design`. |
+| `web/ugahacks-org/` | The current organization site, until `web/app` replaces it. |
 | `firebase/dataconnect/` | SQL Connect schema, connectors and seed data. |
 | `firebase/functions/` | Cloud Functions, only where SQL Connect can't express a rule. |
 | `firebase/rules/` | Firestore and Storage rules, until Firestore is retired. |
@@ -29,7 +30,7 @@ Folders under `firebase/` and `tools/` appear when their first code lands.
 
 ## Firebase
 
-- Every site is a static build on Firebase Hosting, each as one Hosting target in `firebase.json` named after its folder. The Astro sites build to `web/<site>/dist`.
+- Every site is a static build for Firebase Hosting. A site deploys once `firebase.json` has a Hosting target named after its folder. The Astro sites build to `web/<site>/dist`. `web/app` has no target yet, so CI checks it but doesn't deploy it.
 - Sign-in uses Firebase Auth. MyByte data moves from Firestore to PostgreSQL through SQL Connect.
 - `yarn emulators` starts the Auth and Hosting emulators under the `demo-ugahacks` project ID, which needs no real Firebase project. It needs Node 22 or later. Build a site first, so Hosting has files to serve.
 - CI deploys each checked site that has a Hosting target, with `--only hosting:<target>`, so a site deploy never touches rules or data. A pull request gets a 7-day preview channel `pr-<number>`. A run on `main` deploys the live channel, but only while its commit is still the tip of `main`.

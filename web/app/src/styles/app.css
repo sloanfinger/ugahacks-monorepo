@@ -1,0 +1,211 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@font-face {
+  font-family: Geist;
+  src: url("@fontsource-variable/geist/files/geist-latin-wght-normal.woff2")
+    format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Raleway;
+  src: url("@fontsource-variable/raleway/files/raleway-latin-wght-normal.woff2")
+    format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* Colors. Names follow shadcn/ui, so its components pick them up. */
+:root {
+  color-scheme: dark;
+
+  --background: #101010;
+  --foreground: #ffffff;
+  --card: #1c1c1c;
+  --card-foreground: #ffffff;
+  --popover: #1c1c1c;
+  --popover-foreground: #ffffff;
+  --primary: #ba0c2f; /* Bulldog Red */
+  --primary-foreground: #ffffff;
+  --secondary: #303030;
+  --secondary-foreground: #ffffff;
+  --muted: #303030;
+  --muted-foreground: #c9c9c9;
+  /* The hover background, as in shadcn/ui. It is not a brand color. */
+  --accent: #303030;
+  --accent-foreground: #ffffff;
+  --destructive: #ff8d9b;
+  --border: #424242;
+  --input: #8b8b8b;
+  --ring: #ffffff;
+
+  --success: #14372e;
+  --success-foreground: #8deac9;
+  --warning: #3e2e1d;
+  --warning-foreground: #ffd185;
+  --meter-track: #eeeeee;
+
+  --sidebar: #161616;
+  --sidebar-foreground: #dddddd;
+  --sidebar-accent: #481723;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-icon: #ff94a8;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-meter-track: var(--meter-track);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-icon: var(--sidebar-icon);
+}
+
+@theme {
+  --font-sans: Geist, ui-sans-serif, system-ui, sans-serif;
+  --font-heading: Raleway, ui-sans-serif, system-ui, sans-serif;
+
+  /* Geist is a variable font, so these two sit between the usual steps. */
+  --font-weight-medium: 620; /* links and labels */
+  --font-weight-semibold: 670; /* buttons and active items */
+
+  /* Stock shadcn/ui uses md for controls, lg for popups and xl for cards. */
+  --radius-xs: 4px; /* badges */
+  --radius-sm: 8px; /* controls inside a control */
+  --radius-md: 12px;
+  --radius-lg: 12px;
+  --radius-xl: 18px;
+
+  /* sm: two-column forms. md: full header links. lg: MyByte sidebar. */
+  --breakpoint-sm: 33.8125rem; /* 541px */
+  --breakpoint-md: 53.1875rem; /* 851px */
+  --breakpoint-lg: 66.3125rem; /* 1061px */
+
+  /* Headings. Use page, section and title with font-heading. */
+  --text-page: clamp(2.5rem, 4.6vw, 4rem);
+  --text-page--line-height: 1.12;
+  --text-page--letter-spacing: -0.04em;
+  --text-page--font-weight: 840;
+  --text-section: clamp(2rem, 3.65vw, 3rem);
+  --text-section--line-height: 1.12;
+  --text-section--letter-spacing: -0.04em;
+  --text-section--font-weight: 840;
+  --text-title: clamp(1.4375rem, 2.3vw, 1.875rem);
+  --text-title--line-height: 1.12;
+  --text-title--letter-spacing: -0.04em;
+  --text-title--font-weight: 840;
+  --text-subtitle: 1.1875rem;
+  --text-subtitle--line-height: 1.12;
+  --text-subtitle--letter-spacing: -0.025em;
+  --text-subtitle--font-weight: 680;
+  --text-stat: clamp(1.875rem, 4vw, 3rem);
+  --text-stat--line-height: 1.1;
+  --text-stat--letter-spacing: -0.05em;
+  --text-stat--font-weight: 820;
+
+  /* Text between Tailwind's sm (14px) and base (16px), and below sm. */
+  --text-ui: 0.9375rem;
+  --text-ui--line-height: 1.55;
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.4;
+
+  --spacing-panel: clamp(1.375rem, 3vw, 2.5rem); /* padding inside a panel */
+  --spacing-panels: clamp(1.5rem, 2.7vw, 2.25rem); /* gap between panels */
+  --spacing-section: clamp(4.5rem, 8vw, 7.5rem); /* public section padding */
+  --spacing-page: clamp(2.875rem, 5.6vw, 5.375rem); /* above a page heading */
+  --spacing-page-end: clamp(5rem, 8vw, 8.125rem); /* below page content */
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--border);
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+  button:not(:disabled),
+  select:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* One focus ring for everything. It sits outside the layers so it beats the
+   outline-none and ring shadow in stock shadcn/ui components. */
+:focus-visible {
+  --tw-ring-shadow: 0 0 #0000;
+  outline: 3px solid var(--ring);
+  outline-offset: 4px;
+}
+main:focus-visible {
+  outline: none;
+}
+
+/* The centered column that the header, footer and pages share. */
+@utility wrap {
+  width: min(90%, 72rem);
+  margin-inline: auto;
+}
+
+/* Red areas. Muted text and borders turn light, so components inside stay readable. */
+@utility surface-brand {
+  --muted-foreground: #ffffff;
+  --border: #ffffff70;
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+}
+
+/* Dots at the left and right edges of public sections. Forms and dashboards stay plain. */
+@utility edge-dots {
+  background-image:
+    linear-gradient(
+      90deg,
+      transparent,
+      var(--background) 12%,
+      var(--background) 88%,
+      transparent
+    ),
+    radial-gradient(#ffffff21 1px, transparent 1.3px);
+  background-size:
+    auto,
+    22px 22px;
+}
