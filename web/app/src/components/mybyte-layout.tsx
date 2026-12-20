@@ -17,7 +17,7 @@ import { cn } from "~/lib/cn";
 import type { IconNavItem } from "./nav-item";
 
 const sidebarItem =
-  "flex items-center gap-3 rounded-[10px] px-3.5 py-2.75 text-ui font-[530] hover:bg-accent aria-[current=page]:bg-sidebar-accent aria-[current=page]:font-semibold aria-[current=page]:text-sidebar-accent-foreground [&_svg]:size-4.75 [&_svg]:shrink-0 aria-[current=page]:[&_svg]:text-sidebar-icon";
+  "flex items-center gap-3 rounded-nav px-3.5 py-2.75 text-ui font-nav hover:bg-accent aria-[current=page]:bg-sidebar-accent aria-[current=page]:font-semibold aria-[current=page]:text-sidebar-accent-foreground [&_svg]:size-4.75 [&_svg]:shrink-0 aria-[current=page]:[&_svg]:text-sidebar-icon";
 
 function SidebarLink({ item }: { item: IconNavItem }) {
   return (
@@ -89,8 +89,6 @@ function Sidebar({ personal, workspace, onSignOut }: MyByteNavigation) {
   );
 }
 
-const title = "font-heading text-2xl font-extrabold tracking-[-0.045em]";
-
 // The same width as --breakpoint-lg in app.css.
 const sidebarShows = "(min-width: 66.3125rem)";
 
@@ -115,7 +113,7 @@ export function MyByteLayout({
     <div className="mx-auto max-w-405 lg:grid lg:min-h-[calc(100dvh-91px)] lg:grid-cols-[15.5rem_minmax(0,1fr)]">
       <aside ref={sidebar} className="hidden border-r bg-sidebar lg:block">
         <div className="sticky top-0 max-h-dvh overflow-y-auto px-4 py-7">
-          <p className={`${title} mx-3 mb-4`}>MyByte</p>
+          <p className="mx-3 mb-4 font-heading text-wordmark">MyByte</p>
           <Sidebar {...navigation} />
         </div>
       </aside>
@@ -129,7 +127,6 @@ export function MyByteLayout({
           </SheetTrigger>
           <SheetContent
             aria-describedby={undefined}
-            className="px-4 pt-3.5 pb-7"
             onCloseAutoFocus={(event) => {
               if (!window.matchMedia(sidebarShows).matches) return;
               // The button that opened the drawer is hidden now.
@@ -144,15 +141,17 @@ export function MyByteLayout({
                 setOpen(false);
             }}
           >
-            <div className="mx-3 mb-1.5 flex items-center justify-between">
-              <SheetTitle className={title}>MyByte</SheetTitle>
-              <SheetClose asChild>
-                <Button variant="ghost" size="icon" aria-label="Close">
-                  <XIcon />
-                </Button>
-              </SheetClose>
+            <div className="px-4 pt-3.5 pb-7">
+              <div className="mx-3 mb-1.5 flex items-center justify-between">
+                <SheetTitle>MyByte</SheetTitle>
+                <SheetClose asChild>
+                  <Button variant="ghost" size="icon" aria-label="Close">
+                    <XIcon />
+                  </Button>
+                </SheetClose>
+              </div>
+              <Sidebar {...navigation} />
             </div>
-            <Sidebar {...navigation} />
           </SheetContent>
         </Sheet>
         {navigation.workspace && (

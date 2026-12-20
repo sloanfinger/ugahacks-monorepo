@@ -7,7 +7,7 @@ This repo holds the UGAHacks websites. Each site builds and deploys on its own.
 | Path | Contents |
 | --- | --- |
 | `web/<site>/` | One deployable site per folder. Each event site has its own design. |
-| `web/app/` | The new organization site and MyByte, as one Vite and React app. It holds their shared design system, shown at `/design`. |
+| `web/app/` | The new organization site and MyByte, as one Vite and React app. It holds their shared design system, shown at `/design`. `@devdogsuga/design-kit` sets up its lint rules and Storybook, where a person approves each component. |
 | `web/ugahacks-org/` | The current organization site, until `web/app` replaces it. |
 | `firebase/dataconnect/` | SQL Connect schema, connectors and seed data. |
 | `firebase/functions/` | Cloud Functions, only where SQL Connect can't express a rule. |
@@ -25,7 +25,7 @@ Folders under `firebase/` and `tools/` appear when their first code lands.
 
 ## CI
 
-- `.github/workflows/ci.yml` installs, lints, builds and tests sites on Node 24. A pull request into `main` checks the sites it changes. A change to the root install, Hosting config or the workflow checks every site. Pushes to `main` and manual runs check every site. `ugahacks_12.yaml` also runs smoke checks on the UGAHacks 12 build. A separate job always runs the root install.
+- `.github/workflows/ci.yml` installs, lints, builds and tests sites on Node 24. A pull request into `main` checks the sites it changes. A change to the root install, Hosting config or the workflow checks every site. Pushes to `main` and manual runs check every site. `ugahacks_12.yaml` also runs smoke checks on the UGAHacks 12 build. A separate job always runs the root install. The `stories` job runs the `web/app` stories in Chromium when its components, theme or Storybook files change. Storybook isn't deployed.
 - Sites listed in its `KNOWN_BROKEN` already failed before CI existed. Their jobs run, but don't fail the workflow.
 
 ## Firebase

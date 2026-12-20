@@ -26,7 +26,7 @@ export function PageHeading({ className, ...props }: ComponentProps<"h1">) {
   return (
     <h1
       className={cn(
-        "mb-[clamp(2rem,3.4vw,3rem)] w-fit border-b-[5px] border-primary px-0.75 pb-3 font-heading text-page sm:border-b-[7px]",
+        "mb-[clamp(2rem,3.4vw,3rem)] w-fit border-b-5 border-primary px-0.75 pb-3 font-heading text-page sm:border-b-7",
         className,
       )}
       {...props}

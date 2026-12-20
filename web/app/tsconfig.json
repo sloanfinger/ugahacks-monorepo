@@ -12,7 +12,10 @@
     "skipLibCheck": true,
     "noEmit": true,
     "types": ["vite/client", "node"],
-    "paths": { "~/*": ["./src/*"] }
+    "paths": {
+      "~/*": ["./src/*"],
+      "cn": ["./src/lib/cn.ts"]
+    }
   },
   "include": ["src", "tests", "vite.config.ts"]
 }
