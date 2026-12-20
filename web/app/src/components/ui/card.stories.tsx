@@ -80,3 +80,38 @@ export const WithAction = meta.story({
     ),
   },
 });
+
+/** For the main figures on a page. Use it once. */
+export const Outlined = meta.story({
+  args: {
+    variant: "outlined",
+    children: (
+      <CardHeader>
+        <CardTitle>Involvement hours</CardTitle>
+        <CardDescription>6.75 of 12 hours counted</CardDescription>
+      </CardHeader>
+    ),
+  },
+  decorators: [
+    (Story) => (
+      <div className="p-2">
+        <Story />
+      </div>
+    ),
+  ],
+});
+
+/** For cards in a list. */
+export const Small = meta.story({
+  args: {
+    size: "sm",
+    children: (
+      <>
+        <CardHeader>
+          <CardDescription>Jan 15 · Code Collective</CardDescription>
+        </CardHeader>
+        <CardContent>1.5 h pending</CardContent>
+      </>
+    ),
+  },
+});

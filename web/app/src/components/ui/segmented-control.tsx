@@ -1,3 +1,4 @@
+import type { LucideIcon } from "lucide-react";
 import { RadioGroup } from "radix-ui";
 import { cn } from "~/lib/cn";
 
@@ -10,7 +11,7 @@ function SegmentedControl<Value extends string>({
   className,
 }: {
   label: string;
-  options: readonly { value: Value; label: string }[];
+  options: readonly { value: Value; label: string; icon?: LucideIcon }[];
   value: Value;
   onValueChange: (value: Value) => void;
   className?: string;
@@ -34,8 +35,11 @@ function SegmentedControl<Value extends string>({
           key={option.value}
           value={option.value}
           // The underline marks the choice for people who can't tell the red from the gray.
-          className="min-h-9.5 rounded-sm px-3.5 py-1.5 text-sm font-medium decoration-2 underline-offset-4 data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:underline hover:data-[state=unchecked]:bg-card"
+          className="inline-flex min-h-9.5 items-center justify-center gap-2 rounded-sm px-3.5 py-1.5 text-sm font-medium decoration-2 underline-offset-4 data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:underline hover:data-[state=unchecked]:bg-card"
         >
+          {option.icon && (
+            <option.icon aria-hidden="true" className="size-4 shrink-0" />
+          )}
           {option.label}
         </RadioGroup.Item>
       ))}

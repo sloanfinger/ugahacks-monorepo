@@ -1,3 +1,4 @@
+import { CalendarDaysIcon, ListIcon } from "lucide-react";
 import { type ComponentProps, useState } from "react";
 import { expect, fn, waitFor } from "storybook/test";
 import preview from "#.storybook/preview";
@@ -74,5 +75,17 @@ export const FiveOptions = meta.story({
       expect(canvas.getByRole("radio", { name: "Socials" })).toBeChecked(),
     );
     await userEvent.keyboard("{/ArrowRight}");
+  },
+});
+
+export const WithIcons = meta.story({
+  render: (args) => <Controlled {...args} />,
+  args: {
+    label: "View events",
+    value: "list",
+    options: [
+      { value: "list", label: "List", icon: ListIcon },
+      { value: "calendar", label: "Calendar", icon: CalendarDaysIcon },
+    ],
   },
 });

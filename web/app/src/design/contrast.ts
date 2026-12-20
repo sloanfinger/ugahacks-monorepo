@@ -19,6 +19,18 @@ const textPairs = [
   { surface: "card", text: "destructive", use: "Errors" },
   { surface: "success", text: "success-foreground", use: "Counted hours" },
   { surface: "warning", text: "warning-foreground", use: "Overlap holds" },
+  {
+    surface: "success-foreground",
+    text: "success",
+    use: "EL mark in the calendar",
+  },
+  {
+    surface: "foreground",
+    text: "background",
+    use: "Event count in the calendar",
+  },
+  { surface: "event-red", text: "event-red-foreground", use: "Event icons" },
+  { surface: "event-blue", text: "event-blue-foreground", use: "Event icons" },
   { surface: "sidebar", text: "sidebar-foreground", use: "MyByte sidebar" },
   {
     surface: "sidebar-accent",

@@ -36,5 +36,15 @@
     "src/design/design-kit.test.ts": "4678b8cec1774f8e10d19ae329adfec449669a8f5acfc8d2a878e2e7e4d4ae26",
     ".agents/skills/design-system/SKILL.md": "d5a1b10b0a23f575e8946c16421b451d48b6560b5c59aa810c34b3e5694001af",
     ".claude/skills/design-system/SKILL.md": "d5a1b10b0a23f575e8946c16421b451d48b6560b5c59aa810c34b3e5694001af"
+  },
+  "upstreamComponents": {
+    "empty": {
+      "hash": "54f529ccf72c18c4b5abd5586a7cf1f2a4c8d207aac366029d66ed095cb2965d",
+      "shadcnVersion": "4.24.1"
+    },
+    "item": {
+      "hash": "5be9a5e65971723fcecde01f5fffbcc3251aed4fd61f018b04490d9e3789fe0b",
+      "shadcnVersion": "4.24.1"
+    }
   }
 }
