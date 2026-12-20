@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { type ComponentProps, useState } from "react";
 import { expect, fn, waitFor } from "storybook/test";
 import preview from "#.storybook/preview";
 
@@ -23,20 +23,23 @@ const meta = preview.meta({
 
 export default meta;
 
-function Filter() {
-  const [value, setValue] = useState("all");
+/** Holds the choice, as a page would. */
+function Controlled(args: ComponentProps<typeof SegmentedControl<string>>) {
+  const [value, setValue] = useState(args.value);
   return (
     <SegmentedControl
-      label="Activity filter"
-      options={options}
+      {...args}
       value={value}
-      onValueChange={setValue}
+      onValueChange={(next) => {
+        setValue(next);
+        args.onValueChange(next);
+      }}
     />
   );
 }
 
 export const Default = meta.story({
-  render: () => <Filter />,
+  render: (args) => <Controlled {...args} />,
   play: async ({ canvas, userEvent }) => {
     const all = canvas.getByRole("radio", { name: "All clubs" });
     const action = canvas.getByRole("radio", { name: "Needs action" });
@@ -52,6 +55,7 @@ export const Default = meta.story({
 
 /** Five is the most it should hold. The options wrap on a narrow screen. */
 export const FiveOptions = meta.story({
+  render: (args) => <Controlled {...args} />,
   args: {
     label: "Event type",
     value: "workshops",
@@ -62,5 +66,13 @@ export const FiveOptions = meta.story({
       { value: "socials", label: "Socials" },
       { value: "hackathons", label: "Hackathons" },
     ],
+  },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("radio", { name: "Talks" }));
+    await userEvent.keyboard("{ArrowRight>}");
+    await waitFor(() =>
+      expect(canvas.getByRole("radio", { name: "Socials" })).toBeChecked(),
+    );
+    await userEvent.keyboard("{/ArrowRight}");
   },
 });

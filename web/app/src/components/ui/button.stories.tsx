@@ -40,16 +40,17 @@ export const Inverted = meta.story({
   ],
 });
 
-/** A text link with the button font. */
+/** A text link with the button font. Use asChild, so it is a real link. */
 export const Link = meta.story({
   args: {
     variant: "link",
     size: "inline",
+    asChild: true,
     children: (
-      <>
+      <a href="#partners">
         Browse partner events
         <ArrowRightIcon aria-hidden="true" />
-      </>
+      </a>
     ),
   },
 });
