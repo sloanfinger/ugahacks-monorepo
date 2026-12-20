@@ -1,7 +1,7 @@
 {
   "$schema": "./node_modules/@devdogsuga/design-kit/schema.json",
   "schemaVersion": 1,
-  "kitVersion": "0.3.0",
+  "kitVersion": "0.3.1",
   "framework": "vite",
   "colorSchemes": ["dark"],
   "paths": {
