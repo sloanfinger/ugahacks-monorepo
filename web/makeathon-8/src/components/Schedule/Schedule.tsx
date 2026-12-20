@@ -1,4 +1,4 @@
-import React, { useState, ReactElement } from "react";
+import React, { useEffect, useState, ReactElement } from "react";
 import { motion } from "framer-motion";
 // import Image from 'next/image';
 
@@ -60,7 +60,13 @@ function Schedule(): ReactElement {
     1: "sunday"
   };
 
-  const [day, setDay] = useState<number>(getDay());
+  // The page is built ahead of time, so it can't know the visitor's day. Start
+  // on day 1, then switch to today in the browser.
+  const [day, setDay] = useState<number>(0);
+
+  useEffect(() => {
+    setDay(getDay());
+  }, []);
 
   // Check that the number is a valid day in dayMapping
   function isValidDay(value: number): value is keyof typeof dayMapping {
@@ -71,7 +77,7 @@ function Schedule(): ReactElement {
     var date: Date = new Date();
     var dateDay: number = date.getDay();
 
-    if (dateDay === 6) {
+    if (dateDay === 0) {
       return 1;
     } else {
       return 0;
