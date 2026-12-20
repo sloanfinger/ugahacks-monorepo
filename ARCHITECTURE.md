@@ -7,7 +7,7 @@ This repo holds the UGAHacks websites. Each site builds and deploys on its own.
 | Path | Contents |
 | --- | --- |
 | `web/<site>/` | One deployable site per folder. Each event site has its own design. |
-| `web/app/` | The new organization site and MyByte, as one Vite and React app. It holds their shared design system, shown at `/design`. `@devdogsuga/design-kit` sets up its lint rules and Storybook, where a person approves each component. |
+| `web/app/` | The new organization site and MyByte, as one Vite and React app. It holds their shared design system, shown in Storybook (`yarn storybook`), where a person approves each component. `@devdogsuga/design-kit` sets up Storybook and the lint rules. Sample MyByte pages are at `/design/mybyte/dashboard`. |
 | `web/ugahacks-org/` | The current organization site, until `web/app` replaces it. |
 | `firebase/dataconnect/` | SQL Connect schema, connectors and seed data. |
 | `firebase/functions/` | Cloud Functions, only where SQL Connect can't express a rule. |
