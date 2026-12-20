@@ -86,6 +86,19 @@ export const Disabled = meta.story({
   },
 });
 
+export const DisabledHorizontal = meta.story({
+  args: {
+    orientation: "horizontal",
+    "data-disabled": true,
+    children: (
+      <>
+        <Checkbox id="field-roster" disabled />
+        <FieldLabel htmlFor="field-roster">Export rosters</FieldLabel>
+      </>
+    ),
+  },
+});
+
 /** FieldPair puts two short fields side by side. They stack on phones. */
 export const Pair = meta.story({
   render: () => (
