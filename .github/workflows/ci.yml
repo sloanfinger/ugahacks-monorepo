@@ -21,7 +21,7 @@ env:
   # Sites that already failed to build before CI existed. Their jobs still run
   # and show as failed, but they don't fail the workflow. Remove a site from
   # this list when its static build lands.
-  KNOWN_BROKEN: makeathon-2 makeathon-8 myugahacks
+  KNOWN_BROKEN: ""
 
 jobs:
   changes:

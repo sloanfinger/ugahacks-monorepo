@@ -87,6 +87,54 @@
           ]
         }
       ]
+    },
+    {
+      "target": "makeathon-2",
+      "public": "web/makeathon-2/dist",
+      "cleanUrls": true,
+      "trailingSlash": false,
+      "ignore": ["firebase.json", "**/.*"],
+      "headers": [
+        {
+          "regex": "^/api/(alex|byte|dhruv|hannah|justin|kasra|max|nikita|shawn|vansh)$",
+          "headers": [
+            { "key": "Content-Type", "value": "text/plain;charset=UTF-8" }
+          ]
+        }
+      ],
+      "redirects": [
+        { "regex": "^/api/([^/]+)/$", "destination": "/api/:1", "type": 301 }
+      ]
+    },
+    {
+      "target": "makeathon-3",
+      "public": "web/makeathon-3/dist",
+      "cleanUrls": true,
+      "trailingSlash": false,
+      "ignore": ["firebase.json", "**/.*"]
+    },
+    {
+      "target": "makeathon-8",
+      "public": "web/makeathon-8/dist",
+      "cleanUrls": true,
+      "trailingSlash": false,
+      "ignore": ["firebase.json", "**/.*"],
+      "redirects": [
+        { "source": "/recap-7", "destination": "https://storage.googleapis.com/ugahacks-public/external/UGAHacks7-Recap-Packet.pdf", "type": 301 },
+        { "source": "/sponsorship-packet-8", "destination": "https://storage.googleapis.com/ugahacks-public/external/UH8SponsorshipPacket.pdf", "type": 301 },
+        { "source": "/pre-register-8", "destination": "https://ugeorgia.ca1.qualtrics.com/jfe/form/SV_eglN8b2Chwwb4G2", "type": 301 },
+        { "source": "/sponsorship-packet-makeathon", "destination": "https://storage.googleapis.com/ugahacks-public/external/makeathon-packet.pdf", "type": 301 },
+        { "source": "/register-makeathon", "destination": "https://ugeorgia.ca1.qualtrics.com/jfe/form/SV_cCsBN5CkaETlTRI", "type": 301 },
+        { "regex": "^/api/([^/]+)/$", "destination": "/api/:1", "type": 301 }
+      ],
+      "headers": [
+        {
+          "source": "/api/hello",
+          "headers": [
+            { "key": "Content-Type", "value": "application/json; charset=utf-8" }
+          ]
+        }
+      ]
     }
   ],
   "emulators": {
