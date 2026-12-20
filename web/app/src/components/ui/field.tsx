@@ -44,20 +44,20 @@ function FieldLegend({ className, ...props }: ComponentProps<"legend">) {
   );
 }
 
-const fieldVariants = cva(
-  "group/field flex w-full data-[disabled=true]:opacity-50",
-  {
-    variants: {
-      orientation: {
-        vertical: "flex-col gap-2.75",
-        horizontal: "flex-row items-center gap-2.5",
-      },
+const fieldVariants = cva("group/field flex w-full", {
+  variants: {
+    orientation: {
+      vertical: "flex-col gap-2.75",
+      horizontal: "flex-row items-center gap-2.5",
     },
-    defaultVariants: { orientation: "vertical" },
   },
-);
+  defaultVariants: { orientation: "vertical" },
+});
 
-/** Set data-invalid here and aria-invalid on the control when a value is wrong. */
+/**
+ * Set data-invalid here and aria-invalid on the control when a value is wrong.
+ * Set data-disabled here to dim the label. The control dims itself.
+ */
 function Field({
   className,
   orientation = "vertical",
@@ -82,7 +82,7 @@ function FieldLabel({
     <LabelPrimitive.Root
       data-slot="field-label"
       className={cn(
-        "w-fit text-ui font-medium group-data-[orientation=horizontal]/field:font-normal",
+        "w-fit text-ui font-medium group-data-[disabled=true]/field:opacity-50 group-data-[orientation=horizontal]/field:font-normal",
         className,
       )}
       {...props}
