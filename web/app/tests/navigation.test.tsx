@@ -98,6 +98,15 @@ test("a drawer link changes the page, closes the drawer and marks the page", asy
   expect(current.map((link) => link.textContent)).toEqual(["EL progress"]);
 });
 
+test("signing out from the drawer closes it", async () => {
+  const { router, user } = await open("/design/mybyte/profile");
+  await user.click(screen.getByRole("button", { name: "MyByte navigation" }));
+  const drawer = await screen.findByRole("dialog");
+  await user.click(within(drawer).getByRole("button", { name: "Sign out" }));
+  await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+  expect(router.state.location.pathname).toBe("/design/mybyte/dashboard");
+});
+
 test.each([
   ["/design/mybyte/profile", 3],
   ["/design/mybyte/el", 4],

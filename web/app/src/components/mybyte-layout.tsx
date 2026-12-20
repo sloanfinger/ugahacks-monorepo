@@ -150,7 +150,13 @@ export function MyByteLayout({
                   </Button>
                 </SheetClose>
               </div>
-              <Sidebar {...navigation} />
+              <Sidebar
+                {...navigation}
+                onSignOut={() => {
+                  setOpen(false);
+                  navigation.onSignOut();
+                }}
+              />
             </div>
           </SheetContent>
         </Sheet>
