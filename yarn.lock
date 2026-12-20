@@ -646,9 +646,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@devdogsuga/design-kit@npm:0.2.1":
-  version: 0.2.1
-  resolution: "@devdogsuga/design-kit@npm:0.2.1"
+"@devdogsuga/design-kit@npm:0.3.0":
+  version: 0.3.0
+  resolution: "@devdogsuga/design-kit@npm:0.3.0"
   dependencies:
     "@clack/prompts": "npm:^1.9.0"
     "@shadcn/lint": "npm:0.2.5"
@@ -673,6 +673,7 @@ __metadata:
     "@storybook/addon-vitest": ^11.0.7
     "@storybook/react-vite": ^11.0.7
     "@vitest/browser-playwright": ^4.1.0 || ^5.0.0
+    agentation: ">=3.1.0"
     cn: ^0.5.2
     colorjs.io: ^0.7.1
     eslint: ^9.30.0 || ^10.0.0
@@ -696,6 +697,8 @@ __metadata:
       optional: true
     "@vitest/browser-playwright":
       optional: true
+    agentation:
+      optional: true
     cn:
       optional: true
     colorjs.io:
@@ -718,7 +721,7 @@ __metadata:
       optional: true
   bin:
     design-kit: dist/cli.js
-  checksum: 10/fa5f7ba95ce32ee5dad9eb0042d6679d09684ac986ab2a9c351f33f73444c7918d87d549a287e2d4fbed0b0d0c9582064e5ad8ad731f6e52a55e72c5e4b6391a
+  checksum: 10/4cc152dbc1fa9168fdfe0f619cce2769a23698cdb2a9dcaacdad3afe090df36a46dfd5da8f18c07c2ae465428db3f09c35b2067153089594051dc10c3505ebf5
   languageName: node
   linkType: hard
 
@@ -8363,6 +8366,21 @@ __metadata:
   languageName: node
   linkType: hard
 
+"agentation@npm:3.1.2":
+  version: 3.1.2
+  resolution: "agentation@npm:3.1.2"
+  peerDependencies:
+    react: ">=18.0.0"
+    react-dom: ">=18.0.0"
+  peerDependenciesMeta:
+    react:
+      optional: true
+    react-dom:
+      optional: true
+  checksum: 10/ac23546f424c3fdbba5361ad11d265ac4f742b485cc7d38157692c54ef9404362afd0c977de7f47be46b670450aa6ad04257d498d19e47ccd3a194ab09d834e3
+  languageName: node
+  linkType: hard
+
 "ajv-formats@npm:3.0.1, ajv-formats@npm:^3.0.1":
   version: 3.0.1
   resolution: "ajv-formats@npm:3.0.1"
@@ -8539,7 +8557,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "app@workspace:web/app"
   dependencies:
-    "@devdogsuga/design-kit": "npm:0.2.1"
+    "@devdogsuga/design-kit": "npm:0.3.0"
     "@fontsource-variable/geist": "npm:5.3.1"
     "@fontsource-variable/raleway": "npm:5.3.1"
     "@storybook/addon-a11y": "npm:11.0.7"
@@ -8557,6 +8575,7 @@ __metadata:
     "@types/react-dom": "npm:^19.3.0"
     "@vitejs/plugin-react": "npm:6.3.1"
     "@vitest/browser-playwright": "npm:5.1.2"
+    agentation: "npm:3.1.2"
     class-variance-authority: "npm:0.7.1"
     cn: "npm:0.5.2"
     eslint: "npm:^9.39.5"
