@@ -1,3 +1,7 @@
+import type {
+  ContrastPair,
+  DisallowedPair,
+} from "@devdogsuga/design-kit/vitest";
 import css from "~/styles/app.css?raw";
 
 /** The value of a color token in app.css, such as "#ba0c2f" for "primary". */
@@ -48,3 +52,19 @@ export function contrast(a: string, b: string) {
   );
   return (light + 0.05) / (dark + 0.05);
 }
+
+/** The pairs that the design-kit test and Storybook's Foundations page measure. */
+export const contrastPairs: ContrastPair[] = [
+  ...textPairs.map(({ surface, text, use }) => ({
+    foreground: text,
+    background: surface,
+    use,
+  })),
+  ...["background", "card", "primary", "sidebar"].map((background) => ({
+    foreground: "ring",
+    background,
+    use: `Focus ring on ${background}`,
+    minimum: 3,
+  })),
+];
+export const disallowedPairs: DisallowedPair[] = [];

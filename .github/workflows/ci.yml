@@ -30,6 +30,7 @@ jobs:
     outputs:
       sites: ${{ steps.sites.outputs.sites }}
       deploys: ${{ steps.sites.outputs.deploys }}
+      stories: ${{ steps.sites.outputs.stories }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -43,9 +44,11 @@ jobs:
         run: |
           set -euo pipefail
           all=false
+          stories=false
           declare -A touched=()
           if [ "$EVENT" != pull_request ]; then
             all=true
+            stories=true
           else
             # -z turns off path quoting. --no-renames lists both sides of a move.
             changed=$(mktemp)
@@ -60,6 +63,15 @@ jobs:
                 web/*/*)
                   rest=${path#web/}
                   touched["${rest%%/*}"]=1 ;;
+              esac
+              # What the web/app stories render, and what runs them.
+              case "$path" in
+                web/app/src/components/* | web/app/src/styles/* | \
+                web/app/src/design/* | web/app/src/lib/cn.ts | \
+                web/app/.storybook/* | web/app/*.stories.* | \
+                web/app/vite.config.ts | web/app/package.json | \
+                yarn.lock | .github/workflows/ci.yml)
+                  stories=true ;;
               esac
             done < "$changed"
           fi
@@ -93,6 +105,7 @@ jobs:
           deploys=$(jq -c 'map(select(.public != null))' <<<"$json")
           echo "sites=$json" >> "$GITHUB_OUTPUT"
           echo "deploys=$deploys" >> "$GITHUB_OUTPUT"
+          echo "stories=$stories" >> "$GITHUB_OUTPUT"
           echo "Sites to check: $json"
           echo "Sites to deploy: $deploys"
 
@@ -157,6 +170,27 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 1
+
+  # Runs the component stories of web/app in Chromium, with accessibility checks.
+  stories:
+    name: app stories
+    needs: changes
+    if: needs.changes.outputs.stories == 'true'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web/app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install
+        run: yarn install --immutable
+      - name: Install Chromium
+        run: yarn playwright install --with-deps --only-shell chromium
+      - name: Story tests
+        run: yarn run test:stories
 
   # Deploys the saved build without installing or running the site's code.
   deploy:

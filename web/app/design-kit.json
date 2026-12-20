@@ -1,0 +1,40 @@
+{
+  "$schema": "./node_modules/@devdogsuga/design-kit/schema.json",
+  "schemaVersion": 1,
+  "kitVersion": "0.2.1",
+  "framework": "vite",
+  "colorSchemes": ["dark"],
+  "paths": {
+    "draft": "src/components/ui-draft",
+    "ui": "src/components/ui",
+    "components": "src/components",
+    "routes": "src/routes",
+    "hooks": "src/hooks",
+    "foundations": "src/design",
+    "theme": "src/styles/app.css"
+  },
+  "storyCoverage": {
+    "exclude": [
+      "src/components/ui/alert.tsx",
+      "src/components/ui/badge.tsx",
+      "src/components/ui/button.tsx",
+      "src/components/ui/card.tsx",
+      "src/components/ui/checkbox.tsx",
+      "src/components/ui/field.tsx",
+      "src/components/ui/hours-meter.tsx",
+      "src/components/ui/input.tsx",
+      "src/components/ui/native-select.tsx",
+      "src/components/ui/segmented-control.tsx",
+      "src/components/ui/sheet.tsx",
+      "src/components/ui/textarea.tsx"
+    ]
+  },
+  "templateHashes": {
+    ".storybook/main.ts": "5edd7f2370192a5454e02b6948fabf8357934c9fad7c71d3b43d85dee2f99db8",
+    ".storybook/preview.ts": "9ea0fb641c4ba5b97178ea5a0119b0bdb834a1a38781cb71034e1f6b072ee8e7",
+    ".storybook/manager.ts": "70e4711d2a3ab537db394ba7bc01ff48434941d1cf2034fdbcb9266d4a9ab2e9",
+    "src/design/design-kit.test.ts": "4678b8cec1774f8e10d19ae329adfec449669a8f5acfc8d2a878e2e7e4d4ae26",
+    ".agents/skills/design-system/SKILL.md": "d5a1b10b0a23f575e8946c16421b451d48b6560b5c59aa810c34b3e5694001af",
+    ".claude/skills/design-system/SKILL.md": "d5a1b10b0a23f575e8946c16421b451d48b6560b5c59aa810c34b3e5694001af"
+  }
+}
