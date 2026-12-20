@@ -13,7 +13,7 @@
     "cn:build": "cn build --content \"src/**/*.{ts,tsx,mdx}\" --css \"src/styles/app.css\" -o \"src/lib/cn-tables.ts\"",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
-    "test:stories": "vitest run --project storybook --passWithNoTests"
+    "test:stories": "vitest run --project storybook"
   },
   "dependencies": {
     "@fontsource-variable/geist": "5.3.1",
