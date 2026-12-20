@@ -10,21 +10,30 @@ const cardVariants = cva(
         default: "bg-card text-card-foreground",
         // The one thing on a page that needs attention first.
         brand: "border-primary surface-brand",
+        // The main figures on a page. Use it once.
+        outlined:
+          "bg-card text-card-foreground outline outline-offset-4 outline-primary",
+      },
+      size: {
+        default: "",
+        // For cards in a list.
+        sm: "gap-4 panel-sm",
       },
     },
-    defaultVariants: { variant: "default" },
+    defaultVariants: { variant: "default", size: "default" },
   },
 );
 
 function Card({
   className,
   variant,
+  size,
   ...props
 }: ComponentProps<"div"> & VariantProps<typeof cardVariants>) {
   return (
     <div
       data-slot="card"
-      className={cn(cardVariants({ variant }), className)}
+      className={cn(cardVariants({ variant, size }), className)}
       {...props}
     />
   );

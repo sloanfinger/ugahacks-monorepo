@@ -48,6 +48,15 @@
   --warning-foreground: #ffd185;
   --meter-track: #eeeeee;
 
+  /* The round icons in the event list take turns in these two. */
+  --event-red: #4b1922;
+  --event-red-foreground: #ffb5c0;
+  --event-blue: #213442;
+  --event-blue-foreground: #a7d6ff;
+  /* Scanners need black on white. */
+  --qr: #ffffff;
+  --qr-foreground: #000000;
+
   --sidebar: #161616;
   --sidebar-foreground: #dddddd;
   --sidebar-accent: #481723;
@@ -79,6 +88,12 @@
   --color-warning: var(--warning);
   --color-warning-foreground: var(--warning-foreground);
   --color-meter-track: var(--meter-track);
+  --color-event-red: var(--event-red);
+  --color-event-red-foreground: var(--event-red-foreground);
+  --color-event-blue: var(--event-blue);
+  --color-event-blue-foreground: var(--event-blue-foreground);
+  --color-qr: var(--qr);
+  --color-qr-foreground: var(--qr-foreground);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-accent: var(--sidebar-accent);
@@ -203,6 +218,11 @@ main:focus-visible {
   --border: #ffffff70;
   background-color: var(--primary);
   color: var(--primary-foreground);
+}
+
+/* Less padding inside a small panel. */
+@utility panel-sm {
+  --spacing-panel: clamp(1.25rem, 1.9vw, 1.75rem);
 }
 
 /* Dots at the left and right edges of public sections. Forms and dashboards stay plain. */
