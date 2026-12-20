@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "~/components/Image";
 
 /** Visual donor wall supplied by the design team. */
 export default function IndividualDonors() {

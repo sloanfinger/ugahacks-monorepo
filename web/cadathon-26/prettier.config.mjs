@@ -1,7 +1,7 @@
 /** @type {import("prettier").Config} */
 const config = {
   plugins: ["prettier-plugin-tailwindcss"],
-  tailwindStylesheet: "./src/app/globals.css",
+  tailwindStylesheet: "./src/styles/globals.css",
 };
 
 export default config;

@@ -5,9 +5,7 @@
   "repository": "",
   "license": "MIT",
   "workspaces": [
-    "web/*",
-    "!web/cadathon-26",
-    "!web/ugahacks-12"
+    "web/*"
   ],
   "scripts": {
     "husky-init": "husky install",

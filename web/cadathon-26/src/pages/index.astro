@@ -1,0 +1,21 @@
+---
+import Layout from "~/layouts/Layout.astro";
+import HomePage from "~/components/HomePage";
+import { PHOTO_BACKDROP_PRELOAD } from "~/lib/photo-backdrop";
+---
+
+<Layout>
+  {/* Landing asks React for this preload, but React does not hoist it out
+      of an Astro island, so the head gets it here. */}
+  <link
+    slot="head"
+    rel="preload"
+    as="image"
+    fetchpriority="high"
+    href={PHOTO_BACKDROP_PRELOAD.href}
+    imagesrcset={PHOTO_BACKDROP_PRELOAD.imageSrcSet}
+  />
+  {/* One island, because the race track shares React context with the
+      track anchors inside every section. */}
+  <HomePage client:load />
+</Layout>

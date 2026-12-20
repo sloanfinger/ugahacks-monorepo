@@ -1,5 +1,3 @@
-"use client";
-
 import { useContext, useEffect, useRef } from "react";
 import { TrackContext } from "./context";
 import type { ElbowRoute } from "./geometry";
