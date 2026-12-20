@@ -1,0 +1,15 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Splash from "../components/splash/Splash";
+import FAQ from "../components/FAQ";
+import Team from "../components/team/Team";
+import Sponsors from "../components/Sponsors/sponsors";
+import { questions } from "../lib/questions";
+---
+<Layout>
+  <main class="main">
+    <Splash><FAQ questions={questions} client:load /></Splash>
+    <Team />
+    <Sponsors />
+  </main>
+</Layout>

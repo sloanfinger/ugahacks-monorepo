@@ -2,33 +2,39 @@
   "name": "ugahacks-11",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
-    "dev": "next dev -p 8080",
-    "build": "next build",
-    "start": "next start -p 8080",
-    "lint": "next lint"
+    "dev": "astro dev --port 4331",
+    "build": "astro build && node ../../scripts/resize-images.mjs icons=128",
+    "preview": "astro preview --port 4331",
+    "lint": "eslint .",
+    "test": "node --test tests/static-output.test.mjs"
   },
   "dependencies": {
-    "@emotion/react": "^11.14.0",
-    "@emotion/styled": "^11.14.1",
-    "@mui/icons-material": "^7.3.2",
-    "@mui/material": "^7.3.2",
-    "lucide-react": "^0.562.0",
-    "next": "^15.3.3",
-    "react": "^19.1.0",
-    "react-dom": "^19.1.0"
+    "@astrojs/react": "7.1.1",
+    "@emotion/react": "11.14.0",
+    "@emotion/styled": "11.14.1",
+    "@fontsource-variable/geist": "5.3.0",
+    "@fontsource-variable/geist-mono": "5.3.0",
+    "@mui/icons-material": "7.3.2",
+    "@mui/material": "7.3.2",
+    "astro": "7.4.2",
+    "lucide-react": "0.562.0",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
   },
   "devDependencies": {
-    "@eslint/eslintrc": "^3",
-    "@next/eslint-plugin-next": "^15.3.3",
-    "@tailwindcss/postcss": "^4",
-    "@types/node": "^20",
-    "@types/react": "^19.1.12",
-    "@types/react-dom": "^19.1.9",
-    "eslint": "^9",
-    "eslint-config-next": "15.3.3",
-    "eslint-plugin-react-hooks": "^5.2.0",
-    "tailwindcss": "^4",
-    "typescript": "^5.9.2"
+    "@tailwindcss/vite": "4.3.3",
+    "@types/node": "20.19.43",
+    "@types/react": "19.2.17",
+    "@types/react-dom": "19.2.3",
+    "eslint": "9.39.5",
+    "sharp": "0.34.5",
+    "tailwindcss": "4.3.3",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.72.0"
+  },
+  "installConfig": {
+    "hoistingLimits": "workspaces"
   }
 }
