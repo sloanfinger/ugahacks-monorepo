@@ -19,9 +19,9 @@ async function open(path: string) {
   return { router, user: userEvent.setup() };
 }
 
-test("the homepage address leads to the design system for now", async () => {
+test("the homepage address leads to the MyByte example for now", async () => {
   const { router } = await open("/");
-  expect(router.state.location.pathname).toBe("/design");
+  expect(router.state.location.pathname).toBe("/design/mybyte/dashboard");
 });
 
 test("an unknown page says so", async () => {
@@ -30,7 +30,7 @@ test("an unknown page says so", async () => {
 });
 
 test("Tab goes from the open menu's button through its links, and Escape returns", async () => {
-  const { user } = await open("/design");
+  const { user } = await open("/design/mybyte/dashboard");
   const button = screen.getByRole("button", { name: "Menu" });
   expect(button.getAttribute("aria-expanded")).toBe("false");
   button.focus();
@@ -47,11 +47,11 @@ test("Tab goes from the open menu's button through its links, and Escape returns
 });
 
 test("leaving the header closes its menu", async () => {
-  const { user } = await open("/design");
+  const { user } = await open("/design/mybyte/dashboard");
   const button = screen.getByRole("button", { name: "Menu" });
   await user.click(button);
   expect(button.getAttribute("aria-expanded")).toBe("true");
-  screen.getByRole("textbox", { name: "Event name" }).focus();
+  screen.getByRole("button", { name: "MyByte navigation" }).focus();
   await waitFor(() =>
     expect(button.getAttribute("aria-expanded")).toBe("false"),
   );
@@ -98,10 +98,18 @@ test("a drawer link changes the page, closes the drawer and marks the page", asy
   expect(current.map((link) => link.textContent)).toEqual(["EL progress"]);
 });
 
+test("signing out from the drawer closes it", async () => {
+  const { router, user } = await open("/design/mybyte/profile");
+  await user.click(screen.getByRole("button", { name: "MyByte navigation" }));
+  const drawer = await screen.findByRole("dialog");
+  await user.click(within(drawer).getByRole("button", { name: "Sign out" }));
+  await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+  expect(router.state.location.pathname).toBe("/design/mybyte/dashboard");
+});
+
 test.each([
-  ["/design", 0],
-  ["/design#type", 2],
-  ["/design/mybyte/profile", 2],
+  ["/design/mybyte/profile", 3],
+  ["/design/mybyte/el", 4],
 ])(
   "at %s, only links to that address are marked current",
   async (path, count) => {
@@ -114,17 +122,3 @@ test.each([
     );
   },
 );
-
-test("the view switch changes with a click or an arrow key", async () => {
-  const { user } = await open("/design");
-  const all = screen.getByRole("radio", { name: "All clubs" });
-  await user.click(all);
-  expect(all.getAttribute("aria-checked")).toBe("true");
-  await user.click(screen.getByRole("radio", { name: "Needs action" }));
-  expect(all.getAttribute("aria-checked")).toBe("false");
-  // Radix moves focus just after the key goes down, so hold it as a person would.
-  await user.keyboard("{ArrowLeft>}");
-  await waitFor(() => expect(all.getAttribute("aria-checked")).toBe("true"));
-  await user.keyboard("{/ArrowLeft}");
-  expect(document.activeElement).toBe(all);
-});

@@ -10,17 +10,11 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as DesignIndexRouteImport } from './routes/design/index'
 import { Route as DesignMybytePageRouteImport } from './routes/design/mybyte.$page'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DesignIndexRoute = DesignIndexRouteImport.update({
-  id: '/design/',
-  path: '/design/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DesignMybytePageRoute = DesignMybytePageRouteImport.update({
@@ -31,31 +25,27 @@ const DesignMybytePageRoute = DesignMybytePageRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/design/': typeof DesignIndexRoute
   '/design/mybyte/$page': typeof DesignMybytePageRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/design': typeof DesignIndexRoute
   '/design/mybyte/$page': typeof DesignMybytePageRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/design/': typeof DesignIndexRoute
   '/design/mybyte/$page': typeof DesignMybytePageRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/design/' | '/design/mybyte/$page'
+  fullPaths: '/' | '/design/mybyte/$page'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/design' | '/design/mybyte/$page'
-  id: '__root__' | '/' | '/design/' | '/design/mybyte/$page'
+  to: '/' | '/design/mybyte/$page'
+  id: '__root__' | '/' | '/design/mybyte/$page'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  DesignIndexRoute: typeof DesignIndexRoute
   DesignMybytePageRoute: typeof DesignMybytePageRoute
 }
 
@@ -66,13 +56,6 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/design/': {
-      id: '/design/'
-      path: '/design'
-      fullPath: '/design/'
-      preLoaderRoute: typeof DesignIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/design/mybyte/$page': {
@@ -87,7 +70,6 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  DesignIndexRoute: DesignIndexRoute,
   DesignMybytePageRoute: DesignMybytePageRoute,
 }
 export const routeTree = rootRouteImport

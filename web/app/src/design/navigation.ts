@@ -8,19 +8,6 @@ import {
 import type { IconNavItem, NavItem } from "~/components/nav-item";
 import type { FooterGroup } from "~/components/site-footer";
 
-export const sections = [
-  { id: "color", title: "Color" },
-  { id: "type", title: "Type" },
-  { id: "space", title: "Space and corners" },
-  { id: "controls", title: "Controls" },
-  { id: "panels", title: "Panels and status" },
-] as const;
-
-export const headerLinks: NavItem[] = sections.map(({ id, title }) => ({
-  label: title,
-  link: linkOptions({ to: "/design", hash: id }),
-}));
-
 const example = (page: ExamplePage) =>
   linkOptions({ to: "/design/mybyte/$page", params: { page } });
 
@@ -44,10 +31,11 @@ export const workspaceLinks: IconNavItem[] = [
   { label: "Manage events", icon: CalendarDaysIcon, link: example("manage") },
 ];
 
+export const headerLinks: NavItem[] = [
+  { label: "Dashboard", link: example("dashboard") },
+  { label: "EL progress", link: example("el") },
+];
+
 export const footerGroups: FooterGroup[] = [
-  { title: "Reference", links: headerLinks },
-  {
-    title: "Example",
-    links: [{ label: "MyByte dashboard", link: example("dashboard") }],
-  },
+  { title: "Example pages", links: [...personalLinks, ...workspaceLinks] },
 ];

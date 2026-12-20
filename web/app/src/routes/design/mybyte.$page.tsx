@@ -1,6 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import {
-  ArrowRightIcon,
   ChevronRightIcon,
   GraduationCapIcon,
   UserRoundIcon,
@@ -8,11 +7,9 @@ import {
 import { useState } from "react";
 import { MyByteLayout } from "~/components/mybyte-layout";
 import { Page, PageHeading } from "~/components/page";
-import { Button } from "~/components/ui/button";
 import {
   Card,
   CardDescription,
-  CardFooter,
   CardHeader,
   CardTitle,
 } from "~/components/ui/card";
@@ -46,7 +43,7 @@ function MyByteExample() {
       <MyByteLayout
         navigation={{
           personal: personalLinks,
-          onSignOut: () => void navigate({ to: "/design" }),
+          onSignOut: () => void navigate({ to: "/" }),
           workspace: {
             organizations,
             current: organization,
@@ -66,14 +63,6 @@ function MyByteExample() {
                   sidebar. On a phone, the sidebar opens as a drawer.
                 </CardDescription>
               </CardHeader>
-              <CardFooter>
-                <Button asChild variant="inverted">
-                  <Link to="/design" activeOptions={{ exact: true }}>
-                    Back to the design system
-                    <ArrowRightIcon />
-                  </Link>
-                </Button>
-              </CardFooter>
             </Card>
             <div className="grid gap-4 sm:grid-cols-2">
               {[

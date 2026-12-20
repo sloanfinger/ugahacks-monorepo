@@ -6,7 +6,7 @@ import { SiteHeader } from "~/components/site-header";
 import { Button } from "~/components/ui/button";
 import { footerGroups, headerLinks } from "./navigation";
 
-/** The real header and footer, with links to the parts of the reference. */
+/** The real header and footer, with links to the example pages. */
 export function DesignFrame({ children }: { children: ReactNode }) {
   return (
     <>
