@@ -1,4 +1,3 @@
-import type { ReactNode } from "react";
 import { Badge } from "~/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/card";
 import { HoursMeter } from "~/components/ui/hours-meter";
@@ -38,11 +37,11 @@ function Stat({
   );
 }
 
-function progressNote(counted: number, tier: Tier): ReactNode {
+function progressNote(counted: number, tier: Tier) {
   const { name, hours } = tiers[tier];
-  return counted >= hours
-    ? `${name} project · Total hours met.`
-    : `${name} project · ${hours - counted} more hours needed.`;
+  const left = hours - counted;
+  if (left <= 0) return `${name} project · Total hours met.`;
+  return `${name} project · ${left} more ${left === 1 ? "hour" : "hours"} needed.`;
 }
 
 /** Counted and pending involvement hours against the target for the project tier. */

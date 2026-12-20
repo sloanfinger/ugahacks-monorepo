@@ -1,5 +1,5 @@
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
-import { useId } from "react";
+import { useId, useRef } from "react";
 import { Button } from "~/components/ui/button";
 import { Card, CardContent } from "~/components/ui/card";
 import { cn } from "~/lib/cn";
@@ -62,6 +62,7 @@ export function MonthCalendar({
   events: readonly Pick<PartnerEvent, "starts" | "credit">[];
 }) {
   const titleId = useId();
+  const table = useRef<HTMLTableElement>(null);
   const title = monthTitle.format(
     new Date(Date.UTC(month.year, month.month - 1, 1)),
   );
@@ -102,6 +103,7 @@ export function MonthCalendar({
       </CardContent>
       <CardContent>
         <table
+          ref={table}
           aria-labelledby={titleId}
           className="w-full table-fixed border-separate border-spacing-0.5 md:border-spacing-1"
         >
@@ -142,7 +144,6 @@ export function MonthCalendar({
                           {day}
                           <span
                             aria-hidden="true"
-
                             className={cn(
                               "rounded-full px-1.5 text-xs",
                               marked.credit
@@ -181,7 +182,13 @@ export function MonthCalendar({
             <Button
               variant="link"
               size="inline"
-              onClick={() => onDayChange(undefined)}
+              onClick={() => {
+                // This button goes away, so focus returns to the day.
+                table.current
+                  ?.querySelector<HTMLButtonElement>("[aria-pressed=true]")
+                  ?.focus();
+                onDayChange(undefined);
+              }}
             >
               Show all events in {title}
             </Button>

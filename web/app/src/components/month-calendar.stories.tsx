@@ -56,6 +56,7 @@ export const Default = meta.story({
       canvas.getByRole("button", { name: "Show all events in January 2027" }),
     );
     await expect(day).toHaveAttribute("aria-pressed", "false");
+    await expect(day).toHaveFocus();
     await userEvent.click(
       canvas.getByRole("button", { name: "Previous month" }),
     );
