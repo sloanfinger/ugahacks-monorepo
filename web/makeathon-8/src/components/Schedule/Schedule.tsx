@@ -77,7 +77,7 @@ function Schedule(): ReactElement {
     var date: Date = new Date();
     var dateDay: number = date.getDay();
 
-    if (dateDay === 6) {
+    if (dateDay === 0) {
       return 1;
     } else {
       return 0;
