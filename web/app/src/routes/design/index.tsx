@@ -416,14 +416,16 @@ function DesignSystem() {
               <CardHeader>
                 <CardTitle>Involvement hours</CardTitle>
               </CardHeader>
-              <CardContent className="grid gap-4">
-                <p>
-                  <span className="text-stat">6.75</span>{" "}
-                  <span className="text-muted-foreground">
-                    of 12 h counted, 4.25 h pending
-                  </span>
-                </p>
-                <HoursMeter counted={6.75} pending={4.25} target={12} />
+              <CardContent>
+                <div className="grid gap-4">
+                  <p>
+                    <span className="text-stat">6.75</span>{" "}
+                    <span className="text-muted-foreground">
+                      of 12 h counted, 4.25 h pending
+                    </span>
+                  </p>
+                  <HoursMeter counted={6.75} pending={4.25} target={12} />
+                </div>
               </CardContent>
             </Card>
           </div>

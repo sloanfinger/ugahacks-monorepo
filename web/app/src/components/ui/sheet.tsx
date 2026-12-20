@@ -29,6 +29,17 @@ function SheetContent({
   );
 }
 
-const SheetTitle = SheetPrimitive.Title;
+function SheetTitle({
+  className,
+  ...props
+}: ComponentProps<typeof SheetPrimitive.Title>) {
+  return (
+    <SheetPrimitive.Title
+      data-slot="sheet-title"
+      className={cn("font-heading text-wordmark", className)}
+      {...props}
+    />
+  );
+}
 
 export { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger };

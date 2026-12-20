@@ -90,13 +90,15 @@
   --font-sans: Geist, ui-sans-serif, system-ui, sans-serif;
   --font-heading: Raleway, ui-sans-serif, system-ui, sans-serif;
 
-  /* Geist is a variable font, so these two sit between the usual steps. */
+  /* Geist is a variable font, so these three sit between the usual steps. */
+  --font-weight-nav: 530; /* MyByte sidebar links */
   --font-weight-medium: 620; /* links and labels */
   --font-weight-semibold: 670; /* buttons and active items */
 
   /* Stock shadcn/ui uses md for controls, lg for popups and xl for cards. */
   --radius-xs: 4px; /* badges */
   --radius-sm: 8px; /* controls inside a control */
+  --radius-nav: 10px; /* MyByte sidebar links */
   --radius-md: 12px;
   --radius-lg: 12px;
   --radius-xl: 18px;
@@ -127,6 +129,15 @@
   --text-stat--line-height: 1.1;
   --text-stat--letter-spacing: -0.05em;
   --text-stat--font-weight: 820;
+
+  /* The two names: UGAHacks in the header, in Geist, and MyByte in the sidebar
+     and drawer, with font-heading. */
+  --text-logo: 1.375rem;
+  --tracking-logo: -0.048em;
+  --text-wordmark: 1.5rem;
+  --text-wordmark--line-height: calc(2 / 1.5);
+  --text-wordmark--letter-spacing: -0.045em;
+  --text-wordmark--font-weight: 800;
 
   /* Text between Tailwind's sm (14px) and base (16px), and below sm. */
   --text-ui: 0.9375rem;

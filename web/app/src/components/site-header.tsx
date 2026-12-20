@@ -72,7 +72,7 @@ export function SiteHeader({
               // Otherwise every link to a section of this page would look current.
               activeOptions={{ includeHash: link.hash !== undefined }}
               {...link}
-              className="rounded-xs py-3 font-medium whitespace-nowrap underline-offset-[6px] hover:underline aria-[current=page]:underline aria-[current=page]:decoration-primary aria-[current=page]:decoration-3 md:py-0 md:text-sm"
+              className="rounded-xs py-3 font-medium whitespace-nowrap underline-offset-6 hover:underline aria-[current=page]:underline aria-[current=page]:decoration-primary aria-[current=page]:decoration-3 md:py-0 md:text-sm"
             >
               {label}
             </Link>
