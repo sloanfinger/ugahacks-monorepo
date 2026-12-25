@@ -10,4 +10,4 @@ paths:
   - "**/src/design/**"
 ---
 
-Run `npx --no design-kit skill` and follow its instructions.
+Run `yarn exec design-kit skill` and follow its instructions.

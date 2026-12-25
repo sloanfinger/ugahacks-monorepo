@@ -646,9 +646,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@devdogsuga/design-kit@npm:0.3.1":
-  version: 0.3.1
-  resolution: "@devdogsuga/design-kit@npm:0.3.1"
+"@devdogsuga/design-kit@npm:0.4.1":
+  version: 0.4.1
+  resolution: "@devdogsuga/design-kit@npm:0.4.1"
   dependencies:
     "@clack/prompts": "npm:^1.9.0"
     "@shadcn/lint": "npm:0.2.5"
@@ -721,7 +721,7 @@ __metadata:
       optional: true
   bin:
     design-kit: dist/cli.js
-  checksum: 10/ef023f2b6fc67c33ee4418c1e04ac0d572f61569bbe8b745072b603d2951b4eea4c667794d61b35f109e3ed8d8910100ba6cae04371b65dd59cfa389985307c1
+  checksum: 10/a05cb230e729bdf977bb4cf0153d994ae8818cb43479efcb5508a327b2ade06ff4797183f4c4647473ed3896a52748cbda7b11ff82536e93917ce107a4fa409a
   languageName: node
   linkType: hard
 
@@ -8542,7 +8542,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "app@workspace:web/app"
   dependencies:
-    "@devdogsuga/design-kit": "npm:0.3.1"
+    "@devdogsuga/design-kit": "npm:0.4.1"
     "@fontsource-variable/geist": "npm:5.3.1"
     "@fontsource-variable/raleway": "npm:5.3.1"
     "@storybook/addon-a11y": "npm:11.0.7"
