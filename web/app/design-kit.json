@@ -1,7 +1,7 @@
 {
   "$schema": "./node_modules/@devdogsuga/design-kit/schema.json",
   "schemaVersion": 1,
-  "kitVersion": "0.4.0",
+  "kitVersion": "0.4.1",
   "framework": "vite",
   "disableTelemetry": true,
   "colorSchemes": ["dark"],
@@ -35,10 +35,10 @@
     ".storybook/preview.ts": "9ea0fb641c4ba5b97178ea5a0119b0bdb834a1a38781cb71034e1f6b072ee8e7",
     ".storybook/manager.ts": "70e4711d2a3ab537db394ba7bc01ff48434941d1cf2034fdbcb9266d4a9ab2e9",
     "src/design/design-kit.test.ts": "4678b8cec1774f8e10d19ae329adfec449669a8f5acfc8d2a878e2e7e4d4ae26",
-    ".agents/skills/design-system/SKILL.md": "d5a1b10b0a23f575e8946c16421b451d48b6560b5c59aa810c34b3e5694001af",
-    ".claude/skills/design-system/SKILL.md": "d5a1b10b0a23f575e8946c16421b451d48b6560b5c59aa810c34b3e5694001af",
-    ".agents/skills/design-prototype/SKILL.md": "bad527ce210574ee776c27a231480d6d5695c21b8cbc3e65e82727b67dca6698",
-    ".claude/skills/design-prototype/SKILL.md": "bad527ce210574ee776c27a231480d6d5695c21b8cbc3e65e82727b67dca6698"
+    ".agents/skills/design-system/SKILL.md": "707f915c4090116f39429c174360773491117675dc5b3d613cdec7661d528089",
+    ".claude/skills/design-system/SKILL.md": "707f915c4090116f39429c174360773491117675dc5b3d613cdec7661d528089",
+    ".agents/skills/design-prototype/SKILL.md": "77ded17afbfdd427c6f15ca3abf7744b82cbd2dc8fab1e02dc46120e1fd5bf54",
+    ".claude/skills/design-prototype/SKILL.md": "77ded17afbfdd427c6f15ca3abf7744b82cbd2dc8fab1e02dc46120e1fd5bf54"
   },
   "upstreamComponents": {
     "empty": {
