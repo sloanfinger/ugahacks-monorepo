@@ -1,0 +1,115 @@
+.b {
+  --dots: radial-gradient(#ffffff19 1px, transparent 1.3px) 50% 50% / 19px 19px;
+}
+.b .hero {
+  background:
+    radial-gradient(ellipse at 21% 60%, #ba0c2f26, transparent 48%), var(--dots);
+}
+.keycaps {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.art-b .keycaps {
+  width: 100%;
+  height: 96%;
+  inset: 2% 0;
+}
+.b .typed {
+  transform: rotate(-3deg);
+}
+.b .typed span {
+  border-radius: 0.13em;
+}
+.b .typed span:after {
+  width: 0.35em;
+  height: 0.08em;
+  vertical-align: baseline;
+}
+.b .about-byte {
+  transform: rotate(3deg);
+}
+.b .landing h2,
+.b .page > h1,
+.b .split h1 {
+  width: fit-content;
+}
+.b :is(#about, #team) h2:after,
+.b .page > h1:after,
+.b .split h1:after {
+  content: "";
+  display: inline-block;
+  width: 0.39em;
+  aspect-ratio: 1;
+  margin: 0 0 0.28em 0.18em;
+  background: var(--primary);
+  clip-path: polygon(
+    37% 0,
+    63% 0,
+    63% 26%,
+    74% 26%,
+    74% 37%,
+    100% 37%,
+    100% 63%,
+    74% 63%,
+    74% 74%,
+    63% 74%,
+    63% 100%,
+    37% 100%,
+    37% 74%,
+    26% 74%,
+    26% 63%,
+    0 63%,
+    0 37%,
+    26% 37%,
+    26% 26%,
+    37% 26%
+  );
+}
+.b .timeline button[aria-pressed="true"] .year-marks {
+  transform: translateY(-5px) rotate(-9deg);
+}
+.b .team-group svg {
+  border-radius: 26%;
+}
+.b .team-group li:nth-child(even) svg {
+  transform: rotate(4deg);
+}
+.b .team-group li:nth-child(odd) svg {
+  transform: rotate(-4deg);
+}
+.b .event-card {
+  background: var(--dots), var(--primary);
+}
+.b .pass,
+.b .confirmation,
+.b .conditions {
+  background:
+    linear-gradient(168deg, transparent 2%, var(--card) 48%), var(--dots),
+    var(--card);
+}
+.b .meter {
+  border-radius: 4px;
+}
+.b .meter i {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--primary) 0 12px,
+    #900622 12px 14px
+  );
+}
+.b .auth .art,
+.b .contact .art {
+  background: var(--dots);
+  border-radius: 28px;
+}
+.art-b {
+  background:
+    radial-gradient(#ffffff33 1px, transparent 1px) center/14px 14px,
+    #101010;
+}
+.art-b .keycaps {
+  filter: drop-shadow(0 2px 1px #0003);
+}

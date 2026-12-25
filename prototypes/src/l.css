@@ -1,0 +1,405 @@
+.site.l {
+  --radius: 3px;
+  --weight: 860;
+  --mono: ui-monospace, "Courier New", monospace;
+}
+.arcade-screen,
+.art-l {
+  --floor: 28px;
+  --world: clamp(730px, 100%, 1880px);
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  background: #111014 url(/l/stars.svg) center top / 680px auto;
+}
+.arcade-screen {
+  background:
+    radial-gradient(ellipse 46% 45% at 50% 46%, #111014 70%, transparent 100%),
+    #111014 url(/l/stars.svg) center top / 680px auto;
+  text-align: center;
+  padding: clamp(60px, 6vw, 92px) 0 clamp(236px, 21vw, 375px);
+}
+.arcade-sky {
+  position: absolute;
+  inset: auto 0 var(--floor);
+  z-index: -1;
+  height: clamp(264px, 24vw, 420px);
+  background:
+    url(/l/athens.svg) bottom center / var(--world) auto repeat-x,
+    linear-gradient(transparent 0%, #49132b 30%, #ba0c2f 51%, #ff6a63 62%);
+}
+.arcade-sky::before,
+.arcade-sky::after {
+  content: "";
+  position: absolute;
+}
+.arcade-sky::before {
+  inset: auto 0 calc(-1 * var(--floor));
+  height: var(--floor);
+  border-top: 4px solid #e74862;
+  background:
+    repeating-linear-gradient(90deg, #5c2335 0 36px, #161417 36px 40px) top
+      center/100% 8px no-repeat,
+    #18151b;
+}
+.arcade-sky::after {
+  bottom: 0;
+  right: max(6%, calc(50% - 780px));
+  width: clamp(165px, 23vw, 380px);
+  aspect-ratio: 95/74;
+  background: url(/l/arch.svg) center bottom/contain no-repeat;
+}
+.arcade-screen h1 {
+  width: min(840px, 86%);
+  margin: 0 auto;
+}
+.arcade-screen .event-meta {
+  justify-content: center;
+  margin: 15px auto 30px;
+  font: bold clamp(14px, 1.4vw, 18px) var(--mono);
+}
+.arcade-screen .actions {
+  flex-direction: column;
+  gap: 17px;
+}
+.l .arcade-screen .announcement {
+  padding: 14px 24px;
+  font-size: 17px;
+}
+.l .arcade-screen .announcement::before,
+.l .quick a::before {
+  content: "";
+  width: 12px;
+  height: 16px;
+  background: currentColor;
+  clip-path: polygon(
+    0 0,
+    33% 0,
+    33% 17%,
+    66% 17%,
+    66% 33%,
+    100% 33%,
+    100% 67%,
+    66% 67%,
+    66% 83%,
+    33% 83%,
+    33% 100%,
+    0 100%
+  );
+}
+.l .arcade-screen .actions > a + a {
+  font-size: 15px;
+  padding: 4px 8px;
+  text-shadow: 0 1px 4px #101010;
+}
+.arcade-byte {
+  position: absolute;
+  bottom: var(--floor);
+  left: max(13%, calc(50% - 640px));
+  width: clamp(85px, 11vw, 188px);
+}
+.arcade-byte svg {
+  position: absolute;
+  width: 25%;
+  left: 37.5%;
+  bottom: 116%;
+  shape-rendering: crispEdges;
+}
+.arcade-byte span {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 4px);
+  transform: translateX(-50%);
+  white-space: nowrap;
+  background: #18151b;
+  font: bold 14px/22px var(--mono);
+}
+.arcade-byte:has(span:not(:empty)) img {
+  animation: arcade-jump 440ms steps(9);
+}
+@keyframes arcade-jump {
+  50% {
+    transform: translateY(-52%);
+  }
+}
+.art-l {
+  --floor: 5%;
+  --world: 145%;
+  background-size: 85% auto;
+}
+.art-l .arcade-sky {
+  height: 64%;
+}
+.art-l .arcade-sky::after {
+  width: 35%;
+}
+.art-l .arcade-logo {
+  position: absolute;
+  top: 12%;
+  width: 90%;
+}
+.art-l .arcade-byte {
+  width: 25%;
+  left: 13%;
+}
+.l #about {
+  grid-template-columns: 1fr 1.2fr;
+  align-items: start;
+}
+.l #about p {
+  max-width: unset;
+}
+.l :is(.landing h2, .page > h1, .split h1)::before {
+  content: "";
+  width: 0.68em;
+  aspect-ratio: 1;
+  display: inline-block;
+  background: var(--primary);
+  margin-right: 0.35em;
+  clip-path: polygon(
+    0 0,
+    32% 0,
+    32% 16%,
+    68% 16%,
+    68% 32%,
+    100% 32%,
+    100% 68%,
+    68% 68%,
+    68% 84%,
+    32% 84%,
+    32% 100%,
+    0 100%
+  );
+}
+.l .panel {
+  border-width: 2px;
+}
+.l .event-card {
+  background:
+    linear-gradient(90deg, var(--primary) 36%, transparent 65%),
+    url(/l/stars.svg) right top / 590px auto,
+    linear-gradient(120deg, var(--primary), #65031b);
+}
+.l .event-card img {
+  display: none;
+}
+.l .event-card::after {
+  content: "";
+  width: 32%;
+  aspect-ratio: 1;
+  background: url(/l/byte.svg) center/contain no-repeat;
+}
+.l .quick {
+  border: none;
+  padding: 0;
+  background: none;
+}
+.l .quick a {
+  padding: 18px;
+  background: var(--card);
+  gap: 12px;
+}
+.l .quick a::before {
+  color: #ff5069;
+}
+.l .quick a:hover {
+  background: var(--muted);
+}
+.l .pass {
+  background:
+    linear-gradient(90deg, transparent, var(--card) 22% 78%, transparent),
+    url(/l/stars.svg) center / 510px,
+    var(--card);
+}
+.l :is(.registration-status, .stats strong, .tier, .hours, .sro b, .steps li) {
+  font-family: var(--mono);
+}
+.l .meter {
+  height: 22px;
+  border-radius: 0;
+  mask: repeating-linear-gradient(
+    90deg,
+    #000 0 calc(100% / 24 - 3px),
+    transparent calc(100% / 24 - 3px) calc(100% / 24)
+  );
+}
+.l .sro .meter {
+  height: 14px;
+}
+.l .stats strong {
+  font-weight: bold;
+  letter-spacing: -0.08em;
+}
+.l .status {
+  border-radius: 2px;
+}
+.l .overview,
+.l .pass,
+.l .form.panel {
+  border-top: 5px solid var(--primary);
+}
+.l .ledger li {
+  border-bottom-style: dashed;
+}
+.l .conditions li:first-child svg {
+  background: var(--primary);
+}
+.l .stats p {
+  font: bold 15px var(--mono);
+}
+.l .team-group svg {
+  border-radius: 0;
+}
+@media (min-width: 900px) {
+  .l .dash {
+    grid-template-columns: 1fr 1.35fr 1fr;
+    gap: clamp(12px, 1.5vw, 20px);
+  }
+  .l .pass {
+    grid-area: 1/3;
+    padding-inline: 12px;
+  }
+  .l .quick {
+    grid-area: 1/1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .l .quick a {
+    flex: 1;
+    padding: 12px;
+  }
+  .l .quick a svg:first-child {
+    display: none;
+  }
+  .l .quick h2 {
+    margin-bottom: 8px;
+  }
+  .l .event-card {
+    grid-area: 1/2;
+    flex-direction: column-reverse;
+    text-align: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 24px 10px;
+    background:
+      linear-gradient(0deg, var(--primary) 46%, transparent 76%),
+      url(/l/stars.svg) center / 510px,
+      #65031b;
+  }
+  .l .event-card::after {
+    width: 115px;
+  }
+  .l .event-card h2 {
+    font-size: clamp(33px, 3.35vw, 46px);
+  }
+  .l .event-card p {
+    justify-content: center;
+  }
+  .l .progress {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    align-items: start;
+    gap: 24px;
+  }
+  .l .progress h1 {
+    grid-column: 1/-1;
+    margin-bottom: 10px;
+  }
+  .l .progress-layout {
+    display: contents;
+  }
+  .l .overview {
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    column-gap: 40px;
+  }
+  .l .overview > :not(.sro) {
+    grid-column: 1;
+  }
+  .l .sro {
+    grid-column: 2;
+    grid-row: 1/6;
+    display: grid;
+    grid-template-rows: subgrid;
+    margin: 0;
+    padding: 0 0 0 28px;
+    border: none;
+    border-left: 1px dashed var(--input);
+  }
+  .l .sro .between {
+    display: contents;
+  }
+  .l .sro h3 {
+    align-self: center;
+    font-size: 20px;
+  }
+  .l .sro b {
+    align-self: center;
+    font-size: 34px;
+    line-height: 1.2;
+  }
+  .l .sro .meter {
+    height: 22px;
+    margin-top: 0;
+  }
+  .l .conditions {
+    grid-area: 3/2;
+  }
+  .l .ledger {
+    grid-area: 3/1;
+    margin: 0;
+  }
+  .l .activity {
+    grid-template-columns: 1fr auto;
+    padding: 18px 0;
+    gap: 10px;
+  }
+  .l .activity .hours {
+    grid-area: 1/2;
+    text-align: right;
+  }
+  .l .activity > div:nth-child(4) {
+    text-align: right;
+  }
+  .l .activity .row-note {
+    border-left: 2px solid var(--input);
+    padding-left: 12px;
+  }
+}
+@media (max-width: 650px) {
+  .arcade-screen {
+    padding: 68px 0 220px;
+    background-size:
+      100% 100%,
+      450px auto;
+  }
+  .arcade-screen h1 {
+    width: 100%;
+  }
+  .arcade-screen .event-meta {
+    flex-direction: column;
+    margin-block: 24px;
+  }
+  .arcade-sky {
+    height: 230px;
+  }
+  .arcade-byte {
+    left: 10%;
+  }
+  .l .event-card::after {
+    width: 23%;
+  }
+  .l .steps li {
+    font-family: var(--font), sans-serif;
+  }
+}
+@media (max-width: 415px) {
+  .l .event-card::after {
+    display: none;
+  }
+  .l .stats strong {
+    font-size: 30px;
+  }
+}

@@ -1,0 +1,119 @@
+@import "tailwindcss";
+@import "./gallery.css";
+@import "./site.css";
+@import "./student.css";
+@import "./landing.css";
+@import "./club.css";
+@import "./k.css";
+@import "./l.css";
+@import "./m.css";
+@import "./n.css";
+@import "./n-home.css";
+@import "./partners.css";
+@import "./n-spacing.css";
+@import "./portal.css";
+@font-face {
+  font-family: Geist;
+  src: url("@fontsource-variable/geist/files/geist-latin-wght-normal.woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Raleway;
+  src: url("@fontsource-variable/raleway/files/raleway-latin-wght-normal.woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-card: var(--card);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --radius-md: var(--radius);
+}
+body {
+  font-family: Geist, sans-serif;
+  color: #1d1e24;
+}
+a,
+button,
+summary,
+select {
+  cursor: pointer;
+}
+button,
+select,
+input,
+textarea {
+  font: inherit;
+}
+button:disabled {
+  cursor: default;
+}
+:focus-visible {
+  outline: 3px solid var(--ring, #365bdd);
+  outline-offset: 4px;
+}
+main:focus {
+  outline: none;
+}
+svg {
+  flex-shrink: 0;
+}
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font:
+    800 22px/1 Geist,
+    sans-serif;
+  letter-spacing: -1.05px;
+  vertical-align: middle;
+}
+.logo img {
+  width: 39px;
+}
+.art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 1.5;
+}
+.art svg {
+  width: 100%;
+}
+.art-a {
+  background: #101010;
+}
+.art-a img {
+  position: absolute;
+  width: 74%;
+  height: 84%;
+  object-fit: contain;
+}
+.campus-laptop {
+  position: relative;
+  isolation: isolate;
+}
+.art .campus-laptop {
+  position: absolute;
+  width: 65%;
+  margin: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

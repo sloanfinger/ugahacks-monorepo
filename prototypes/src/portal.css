@@ -1,0 +1,220 @@
+.portal {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  min-height: calc(100dvh - 91px);
+  max-width: 1620px;
+  margin: auto;
+}
+.rail {
+  border-right: 1px solid var(--border);
+  background: #161616;
+}
+.rail-mobile {
+  display: none;
+}
+.workspace-nav {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 28px 16px;
+  max-height: 100dvh;
+  overflow: auto;
+  color: white;
+}
+.workspace-nav strong {
+  font:
+    800 24px var(--heading),
+    sans-serif;
+  letter-spacing: -0.045em;
+}
+.workspace-nav .between {
+  margin: 0 12px 16px;
+}
+.site .workspace-nav a:not([data-slot]) {
+  padding: 11px 14px;
+  gap: 12px;
+  font-size: 15px;
+  border-radius: 10px;
+  color: #ddd;
+  font-weight: 530;
+}
+.site .workspace-nav a:not([data-slot]):hover {
+  background: #2b2b2b;
+  text-decoration: none;
+}
+.site .workspace-nav a[aria-current]:not([data-slot]) {
+  background: #481723;
+  color: white;
+  font-weight: 680;
+}
+.workspace-nav svg {
+  width: 19px;
+  height: 19px;
+}
+.workspace-nav [aria-current] svg {
+  color: #ff94a8;
+}
+.workspace-nav label {
+  display: grid;
+  gap: 10px;
+  border-top: 1px solid var(--border);
+  padding: 22px 4px 8px;
+  margin-top: 16px;
+  font-size: 14px;
+  color: #c6c6c6;
+}
+.workspace-nav select {
+  font-size: 16px;
+  font-weight: 620;
+  color: white;
+  background: var(--card);
+  border: 1px solid var(--input);
+  border-radius: 10px;
+  padding: 10px;
+}
+.workspace-nav a:last-child {
+  margin-top: 24px;
+}
+.portal main {
+  min-width: 0;
+}
+.portal .management {
+  max-width: 780px;
+  display: grid;
+  gap: 26px;
+}
+.site .management h1 {
+  margin: 0;
+}
+.management .scope {
+  margin-top: -16px;
+  font-weight: 600;
+}
+.management .panel,
+.management .form {
+  min-width: 0;
+}
+.stack {
+  display: grid;
+  gap: 16px;
+}
+.management .stack .actions {
+  margin-top: 12px;
+}
+.access-row {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 22px;
+}
+.access-row p {
+  font-size: 15px;
+  margin-top: 6px;
+}
+.management blockquote {
+  padding-left: 20px;
+  border-left: 3px solid var(--primary);
+  line-height: 1.7;
+}
+.management [role="status"]:empty {
+  display: none;
+}
+.management [role="status"] {
+  border-left: 3px solid #ff8d9b;
+  padding-left: 14px;
+  color: white;
+}
+.tick,
+.site .form .tick {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  align-items: center;
+  cursor: pointer;
+  font-weight: 520;
+}
+.management .tick {
+  padding-top: 14px;
+}
+.tick input[type="checkbox"],
+.site .form .tick input {
+  accent-color: var(--primary);
+  width: 20px;
+  height: 20px;
+  padding: 0;
+}
+@media (min-width: 1061px) and (max-width: 1500px) {
+  .n .portal .ledger ul {
+    grid-template-columns: 1fr;
+  }
+  .n .portal .activity > div:first-child {
+    min-height: 0;
+  }
+  .n .portal .event-card img {
+    width: 33%;
+  }
+  .n .portal .event-card h2 {
+    font-size: clamp(34px, 3.35vw, 48px);
+  }
+  .n .portal .quick a {
+    padding: 18px;
+    gap: 10px;
+  }
+}
+@media (max-width: 1060px) {
+  .portal {
+    display: block;
+  }
+  .rail {
+    display: none;
+  }
+  .rail-mobile {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 5%;
+    border-bottom: 1px solid var(--border);
+    background: #171717;
+  }
+  .rail-mobile > button {
+    font-size: 14px;
+    padding: 6px 0;
+  }
+  .rail-mobile > span {
+    color: var(--muted-foreground);
+    font-size: 13px;
+    text-align: right;
+  }
+  .rail-mobile dialog {
+    background: #161616;
+    width: min(88vw, 320px);
+    max-height: none;
+    height: 100dvh;
+    margin: 0;
+    position: fixed;
+    overscroll-behavior: contain;
+  }
+  .rail-mobile dialog::backdrop {
+    background: #000a;
+  }
+  body:has(.rail-mobile [open]) {
+    overflow: hidden;
+  }
+  .workspace-nav {
+    padding-top: 14px;
+    min-height: 100dvh;
+  }
+  .workspace-nav .between {
+    margin-bottom: 6px;
+  }
+}
+@media (max-width: 540px) {
+  .management .pair {
+    grid-template-columns: 1fr;
+  }
+  .management input:is([type="date"], [type="time"]) {
+    appearance: none;
+    min-height: 52px;
+  }
+}

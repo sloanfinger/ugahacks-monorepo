@@ -1,0 +1,323 @@
+.studio {
+  --radius: 8px;
+  --weight: 840;
+}
+.art-m,
+.m-canvas,
+.m:has(.page, .auth, .contact) main {
+  background-color: #101010;
+  background-image: radial-gradient(#373737 1.1px, transparent 1.25px);
+  background-size: 21px 21px;
+}
+.art-m {
+  background-size: 14px 14px;
+}
+.art-m .m-illustrator {
+  position: absolute;
+  left: 6%;
+  width: 56%;
+  transform: rotate(-6deg);
+}
+.art-m .m-sketch {
+  position: absolute;
+  right: 1%;
+  top: 12%;
+  width: 42%;
+}
+.m-canvas {
+  text-align: center;
+  padding-block: clamp(65px, 7vw, 94px) clamp(54px, 6vw, 86px);
+}
+.m-lettering {
+  position: relative;
+}
+.m-lettering > svg {
+  position: absolute;
+  width: 25%;
+}
+.m-lettering .m-illustrator {
+  left: 0;
+  top: 17%;
+}
+.m-lettering .m-sketch {
+  right: -2%;
+  top: -6%;
+}
+.studio .m-canvas h1 {
+  font-size: min(9.25vw, 118px);
+  font-weight: 900;
+  letter-spacing: -0.028em;
+  word-spacing: 0.045em;
+  line-height: 1;
+  margin: 0 0 0.4em;
+}
+.m-canvas h1 > span {
+  display: inline-block;
+  position: relative;
+  background: var(--primary);
+  padding: 0 0.2em 0.13em 0.12em;
+  margin-top: 0.12em;
+  transform: rotate(-3deg);
+  outline: 1.5px solid white;
+  outline-offset: 0.045em;
+}
+.m-canvas i:before,
+.m-canvas i:after {
+  position: absolute;
+  content: "";
+  width: 0.1em;
+  aspect-ratio: 1;
+  background: white;
+  border: 1px solid #101010;
+}
+.m-canvas i:before {
+  left: -0.1em;
+}
+.m-canvas i:after {
+  right: -0.1em;
+}
+.m-canvas i:first-child:before,
+.m-canvas i:first-child:after {
+  top: -0.1em;
+}
+.m-canvas i:last-of-type:before,
+.m-canvas i:last-of-type:after {
+  bottom: -0.1em;
+}
+.studio .m-canvas p {
+  font-size: clamp(18px, 2vw, 23px);
+  font-weight: 570;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  color: #fff;
+}
+.m-canvas .event-meta,
+.m-canvas .actions {
+  justify-content: center;
+}
+.m-canvas .event-meta {
+  margin: 12px auto 30px;
+  font-size: 16px;
+  color: #ddd;
+}
+.m-canvas .actions {
+  font-size: 15px;
+}
+.studio .m-canvas .announcement {
+  border-radius: 30px;
+  padding: 16px 25px;
+}
+.m #about {
+  display: block;
+  background: var(--primary);
+  padding-block: 54px;
+}
+.m #about .wrap {
+  display: grid;
+  grid-template-columns: 0.85fr 1fr 1fr;
+  gap: 36px;
+}
+.m #about h2 {
+  font-size: clamp(33px, 4vw, 54px);
+}
+.m #about p {
+  color: white;
+  font-size: 17px;
+}
+.m #about a {
+  margin-top: 20px;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.studio .page h1 {
+  width: fit-content;
+  border-bottom: 7px solid var(--primary);
+  padding: 0 3px 6px;
+}
+.studio .panel,
+.studio .activity {
+  border-radius: 5px 5px 24px 5px;
+}
+.studio .pass {
+  gap: 8px;
+  grid-area: auto;
+}
+.studio .dash .event-card {
+  border-color: var(--primary);
+}
+.studio .event-card img {
+  transform: rotate(-12deg);
+  width: 41%;
+  filter: drop-shadow(3px 0 #fff) drop-shadow(-3px 0 #fff)
+    drop-shadow(0 3px #fff) drop-shadow(0 -3px #fff);
+}
+.studio .quick {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  gap: 16px;
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+.studio .quick h2 {
+  grid-column: 1/-1;
+  margin: 8px 0 0;
+}
+.studio .quick a {
+  background: var(--card);
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.studio .progress-layout {
+  grid-template-columns: 1fr;
+  align-content: start;
+}
+.studio .progress .overview {
+  outline: 1px solid var(--primary);
+  outline-offset: 4px;
+}
+.studio .stats strong {
+  font-size: clamp(30px, 4vw, 48px);
+  font-weight: 820;
+}
+.studio .meter {
+  border-radius: 0;
+}
+.studio .conditions > p {
+  border-left: 4px solid var(--primary);
+}
+.studio .ledger ul {
+  border: none;
+  display: grid;
+  gap: 14px;
+}
+.studio .activity {
+  background: var(--card);
+  padding: 18px;
+  border: 1px solid var(--border);
+  grid-template-columns: 1fr auto;
+}
+.studio .activity > div:first-child,
+.studio .activity .hours {
+  grid-column: 1/-1;
+}
+.studio .activity .hours {
+  grid-row: 3;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.studio .activity > div:nth-child(4) {
+  grid-area: 2/2;
+}
+.studio .activity .row-note {
+  border-left: 2px solid var(--input);
+  padding-left: 10px;
+}
+.studio .status {
+  border-radius: 4px;
+}
+@media (min-width: 791px) {
+  .studio .progress {
+    display: grid;
+    max-width: 1152px;
+    grid-template-columns: 40% 1fr;
+    gap: 12px 30px;
+  }
+  .studio .progress > h1 {
+    grid-column: 1/-1;
+  }
+  .studio .ledger {
+    margin: 0;
+  }
+  .studio .ledger > .between {
+    margin-bottom: 20px;
+  }
+  .studio .overview .between {
+    gap: 10px;
+  }
+  .studio .pass {
+    padding-block: 22px;
+  }
+  .studio .pass .qr svg {
+    width: 170px;
+  }
+  .studio .dash {
+    grid-template-columns: 2fr 1fr;
+  }
+}
+@media (min-width: 1120px) {
+  .studio .ledger ul {
+    grid-template-columns: 1fr 1fr;
+  }
+  .studio .activity {
+    align-content: start;
+  }
+  .studio .activity > div:first-child {
+    min-height: 70px;
+  }
+  .studio .status {
+    padding-inline: 8px;
+  }
+}
+@media (max-width: 850px) {
+  .m #about .wrap {
+    grid-template-columns: 1fr;
+    max-width: 570px;
+    gap: 16px;
+  }
+  .studio .quick {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
+@media (max-width: 600px) {
+  .m-canvas {
+    padding-block: 26px 42px;
+  }
+  .m-lettering {
+    padding-top: 32vw;
+  }
+  .m-lettering .m-illustrator {
+    width: 35%;
+    top: 0;
+    left: 5%;
+  }
+  .m-lettering .m-sketch {
+    width: 35%;
+    top: 2%;
+    right: 4%;
+  }
+  .studio .m-canvas h1 {
+    font-size: 16vw;
+    margin-bottom: 0.5em;
+  }
+  .studio .m-canvas p {
+    max-width: 27ch;
+    margin-inline: auto;
+  }
+  .studio .event-meta {
+    font-size: 14px;
+    margin-bottom: 22px;
+  }
+  .studio .actions {
+    gap: 18px;
+  }
+  .m #about {
+    padding-block: 34px;
+  }
+  .studio .event-card img {
+    width: 27%;
+    display: block;
+  }
+  .studio .page h1 {
+    border-bottom-width: 5px;
+  }
+}
+@media (max-width: 380px) {
+  .studio .event-card h2 {
+    font-size: 8vw;
+  }
+}

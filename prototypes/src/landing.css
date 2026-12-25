@@ -1,0 +1,594 @@
+.typed {
+  display: inline-grid;
+  padding: 0.05em 0 0.09em;
+  margin-top: 0.07em;
+  position: relative;
+}
+.typed span {
+  grid-area: 1/1;
+  justify-self: start;
+  padding: 0.05em 0.16em 0.09em;
+  background: var(--primary);
+  visibility: hidden;
+}
+.typed span:last-child {
+  visibility: visible;
+}
+.typed span:after {
+  content: "";
+  display: inline-block;
+  width: 0.052em;
+  height: 0.9em;
+  background: currentColor;
+  margin-left: 0.08em;
+  vertical-align: -0.04em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .typed span:first-child {
+    animation: type-word 1.4s steps(7, end);
+  }
+  .typed span:nth-child(2) {
+    animation: type-word 1.4s 1.4s steps(8, end);
+  }
+  .typed span:last-child {
+    animation: finish-word 3.6s steps(5, end);
+  }
+}
+@keyframes type-word {
+  0% {
+    visibility: visible;
+    clip-path: inset(0 100% 0 0);
+  }
+  42%,
+  75% {
+    clip-path: inset(0);
+  }
+  100% {
+    visibility: visible;
+    clip-path: inset(0 100% 0 0);
+  }
+}
+@keyframes finish-word {
+  0%,
+  78% {
+    clip-path: inset(0 100% 0 0);
+  }
+  100% {
+    clip-path: inset(0);
+  }
+}
+footer .wrap {
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 52px 0;
+}
+footer .wrap > div {
+  display: grid;
+  gap: 6px;
+  min-width: 15%;
+}
+footer .wrap > div b {
+  margin-bottom: 5px;
+}
+.site footer .wrap > div a {
+  font-size: 14px;
+  font-weight: 470;
+  color: var(--muted-foreground);
+}
+@media (max-width: 850px) {
+  footer .wrap > a:first-child {
+    width: 100%;
+  }
+}
+.hero > .wrap {
+  grid-template-columns: 1fr 1.1fr;
+  gap: 2%;
+  padding-block: 46px;
+}
+.campus-laptop img {
+  width: 100%;
+}
+.hero h1 {
+  font-size: clamp(57px, 6.1vw, 84px);
+  line-height: 1.02;
+  letter-spacing: -0.055em;
+  margin: 0 0 22px;
+}
+.hero em {
+  font-style: normal;
+  color: var(--primary-foreground);
+}
+.hero .actions {
+  gap: 16px;
+}
+.hero .actions a {
+  font-size: 14px;
+  padding-inline: 14px;
+}
+.landing.wrap {
+  width: 100%;
+}
+.landing section {
+  padding: 76px max(5%, calc((100% - 1152px) / 2));
+  border-bottom: var(--line) solid var(--border);
+}
+.landing h2 {
+  font-size: clamp(32px, 3.7vw, 52px);
+}
+#about {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 24px 64px;
+  background: var(--card);
+}
+.story p {
+  margin: 0 0 18px;
+}
+.about-byte {
+  grid-area: 1/2/3/3;
+  width: 92%;
+  justify-self: center;
+}
+#events .actions {
+  gap: 14px;
+}
+#events .actions button {
+  width: 42px;
+  height: 42px;
+}
+#events .actions button:disabled {
+  opacity: 0.45;
+}
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  position: relative;
+  margin: 46px 0 42px;
+}
+.timeline > svg {
+  position: absolute;
+  width: 100%;
+  height: 100px;
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 3;
+  stroke-dasharray: 5 8;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+.timeline .small-track {
+  display: none;
+}
+.timeline button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 114px;
+  padding-top: calc(50px - var(--badge) / 2);
+  font-size: clamp(12px, 1.08vw, 14px);
+  font-weight: 660;
+  line-height: 1.35;
+  border-radius: var(--radius);
+  --badge: clamp(48px, 4.7vw, 62px);
+}
+.year-marks {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--badge);
+  margin-bottom: 10px;
+  transition: transform 0.16s;
+}
+.year-marks:has(:nth-child(2)) .event-mark {
+  width: calc(0.73 * var(--badge));
+}
+.year-marks .event-mark + .event-mark {
+  margin-left: calc(-0.18 * var(--badge));
+  box-shadow: -2px 0 0 var(--background);
+}
+.year {
+  padding: 3px 6px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  border-radius: 20px;
+}
+.timeline button:nth-of-type(4n + 2) {
+  top: -24px;
+}
+.timeline button:nth-of-type(4n) {
+  top: 24px;
+}
+.event-mark {
+  position: relative;
+  flex: none;
+  width: var(--badge);
+  aspect-ratio: 1;
+  background: #fff;
+  color: #17191e;
+  font:
+    800 24px Geist,
+    sans-serif;
+  display: grid;
+  place-items: center;
+  border: 3px solid white;
+  border-radius: 50%;
+  overflow: hidden;
+}
+.event-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+/* The first Makeathon logo has Byte on the left of its wordmark. */
+.event-mark .byte-make {
+  position: absolute;
+  width: 700%;
+  height: auto;
+  max-width: none;
+  left: -28%;
+  top: -55%;
+}
+.timeline button:hover .year-marks,
+.timeline [aria-pressed="true"] .year-marks {
+  transform: translateY(-4px);
+}
+.timeline [aria-pressed="true"] .event-mark {
+  box-shadow: 0 0 0 3px var(--primary);
+}
+.timeline [aria-pressed="true"] .year {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.recaps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+.recap {
+  display: grid;
+  grid-template-rows: clamp(148px, 15vw, 184px) 1fr;
+  background: var(--card);
+  border-radius: calc(1.5 * var(--radius));
+  overflow: hidden;
+  border: var(--line) solid var(--border);
+}
+.recap:only-child {
+  grid-column: 1/-1;
+  grid-template-columns: 1.15fr 1fr;
+  grid-template-rows: auto;
+  min-height: 234px;
+}
+.event-art {
+  position: relative;
+  container-type: inline-size;
+}
+.event-art > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #101010;
+}
+.hacks12 > img,
+.cadathon > img,
+.make3 > img {
+  object-fit: cover;
+}
+.hacks12 > img {
+  object-position: 50% 57%;
+}
+.make3 > img {
+  background: #fff0c9;
+  object-position: 50% 36%;
+}
+.race-logo {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: auto auto;
+  place-content: center;
+  align-items: center;
+  column-gap: 3cqw;
+  background: #10101050;
+  color: white;
+  font:
+    900 11.5cqw/1 Geist,
+    sans-serif;
+  letter-spacing: -0.055em;
+  -webkit-text-stroke: 0.075em black;
+  paint-order: stroke fill;
+}
+.race-logo > img {
+  width: 20cqw;
+  grid-row: span 2;
+}
+.race-logo > div {
+  display: flex;
+  align-items: center;
+}
+.race-logo span {
+  writing-mode: sideways-lr;
+  font-size: 0.31em;
+  letter-spacing: 0.04em;
+}
+.race-logo div img {
+  width: 9cqw;
+  margin-left: 1cqw;
+}
+.race-logo b {
+  text-transform: uppercase;
+  font-size: 3.75cqw;
+  font-style: italic;
+  text-align: center;
+  color: #ffaacd;
+  letter-spacing: 0.08em;
+  -webkit-text-stroke: 0.12em black;
+}
+.event-copy {
+  display: flex;
+  flex-direction: column;
+  padding: 26px 30px;
+}
+.recap:only-child .event-copy {
+  justify-content: center;
+}
+.event-title {
+  display: flex;
+  gap: 8px 16px;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.event-title span {
+  font-size: 14px;
+  color: var(--muted-foreground);
+  font-weight: 550;
+}
+.landing .recap h3 {
+  font-size: clamp(24px, 2.2vw, 32px);
+}
+.landing .recap p {
+  font-size: 16px;
+  max-width: none;
+}
+.team-link {
+  margin-top: 22px;
+  min-height: 40px;
+}
+#team .between {
+  margin-bottom: 35px;
+}
+.roster-select {
+  position: relative;
+  display: flex;
+  align-items: center;
+  max-width: 100%;
+}
+.roster-select select {
+  appearance: none;
+  padding: 15px 40px 15px 70px;
+  background: var(--card);
+  border: var(--line) solid var(--input);
+  border-radius: var(--radius);
+  font-size: 16px;
+  font-weight: 600;
+  min-width: 0;
+}
+.roster-select .year-marks {
+  margin: 0;
+  --badge: 36px;
+  position: absolute;
+  left: 11px;
+  pointer-events: none;
+  font-size: 17px;
+}
+.roster-select svg {
+  position: absolute;
+  right: 14px;
+  pointer-events: none;
+}
+.team-group {
+  display: grid;
+  grid-template-columns: 1fr 4fr;
+  gap: 24px;
+  padding: 34px 0;
+  border-top: 1px solid var(--border);
+}
+.team-group:last-child {
+  padding-bottom: 0;
+}
+.team-group h3 {
+  font-family: var(--heading), sans-serif;
+  font-size: 23px;
+}
+.team-group ul {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 28px 14px;
+}
+.team-group li {
+  font-weight: 610;
+  font-size: 16px;
+  line-height: 1.35;
+}
+.team-group small {
+  display: block;
+  color: var(--muted-foreground);
+  font-weight: 450;
+  font-size: 14px;
+  margin-top: 3px;
+}
+.team-group svg:where(.portrait) {
+  width: 76px;
+  border-radius: 50%;
+  margin-bottom: 12px;
+}
+@media (min-width: 851px) {
+  .team-group ul:has(> li:nth-child(6):last-child) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1040px) {
+  .team-group {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 850px) {
+  .hero > .wrap {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding-block: 12px 46px;
+    gap: 0;
+  }
+  .hero h1 {
+    font-size: clamp(42px, 10.75vw, 62px);
+    text-wrap: balance;
+  }
+  .hero .actions,
+  .hero .event-meta {
+    justify-content: center;
+  }
+  .hero .actions a {
+    width: min(100%, 310px);
+  }
+  .typed span {
+    justify-self: center;
+  }
+  .campus-laptop {
+    width: min(86%, 340px);
+    margin: auto;
+  }
+  .landing section {
+    padding: 48px max(5%, calc((100% - 600px) / 2));
+  }
+  .landing p {
+    font-size: 16px;
+  }
+  #about {
+    display: block;
+  }
+  .story {
+    margin-top: 22px;
+  }
+  .about-byte {
+    width: min(70%, 340px);
+    margin: 32px auto 0;
+  }
+  .timeline {
+    grid-template-columns: repeat(4, 1fr);
+    margin: 26px 0 16px;
+  }
+  .timeline .wide-track {
+    display: none;
+  }
+  .timeline .small-track {
+    display: block;
+    height: 100%;
+  }
+  .timeline button {
+    --badge: clamp(44px, 12vw, 54px);
+    height: 104px;
+    padding-top: 8px;
+    font-size: clamp(12px, 3.3vw, 14px);
+  }
+  .timeline button:nth-of-type(n) {
+    top: 0;
+  }
+  .timeline button:nth-of-type(5) {
+    grid-area: 2/4;
+  }
+  .timeline button:nth-of-type(6) {
+    grid-area: 2/3;
+  }
+  .timeline button:nth-of-type(7) {
+    grid-area: 2/2;
+  }
+  .timeline button:nth-of-type(8) {
+    grid-area: 2/1;
+  }
+  .recaps {
+    grid-template-columns: 1fr;
+  }
+  .recap,
+  .recap:only-child {
+    grid-template-columns: 1fr;
+    grid-template-rows: clamp(118px, 34vw, 195px) auto;
+  }
+  .event-copy {
+    padding: 22px;
+  }
+  .team-group ul {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 540px) {
+  .team-group ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 12px;
+  }
+  .team-group {
+    padding: 28px 0;
+  }
+  .team-group svg:where(.portrait) {
+    width: 62px;
+    margin-bottom: 8px;
+  }
+  .team-group li {
+    font-size: 15px;
+  }
+  #team > .between {
+    gap: 20px;
+  }
+  .roster-select select {
+    padding: 14px 30px 14px 66px;
+    font-size: 15px;
+  }
+  .roster-select svg {
+    right: 9px;
+  }
+}
+@media (min-width: 851px) and (max-width: 1080px) {
+  .timeline {
+    grid-template-columns: repeat(6, 1fr);
+    row-gap: 16px;
+    margin: 25px 0;
+  }
+  .timeline .wide-track {
+    display: none;
+  }
+  .timeline button:nth-of-type(n) {
+    top: 0;
+  }
+  .timeline:before {
+    content: "";
+    position: absolute;
+    inset: 49px 1% auto 7%;
+    height: 130px;
+    border: 3px dashed var(--primary);
+    border-left: none;
+    border-radius: 0 45px 45px 0;
+  }
+  .timeline button:nth-of-type(7) {
+    grid-area: 2/6;
+  }
+  .timeline button:nth-of-type(8) {
+    grid-area: 2/5;
+  }
+  .timeline button:nth-of-type(9) {
+    grid-area: 2/4;
+  }
+  .timeline button:nth-of-type(10) {
+    grid-area: 2/3;
+  }
+  .timeline button:nth-of-type(11) {
+    grid-area: 2/2;
+  }
+  .timeline button:nth-of-type(12) {
+    grid-area: 2/1;
+  }
+}

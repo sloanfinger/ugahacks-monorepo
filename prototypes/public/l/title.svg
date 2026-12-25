@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 78 12" shape-rendering="crispEdges">
+  <defs>
+    <g id="letters" fill-rule="evenodd">
+      <path d="M0 0h2v6h2V0h2v7H5v1H1V7H0z"/>
+      <path d="M8 0h5v2H9v4h2V5h-1V3h3v5H8V7H7V1h1z"/>
+      <path d="M15 0h4v1h1v7h-2V6h-2v2h-2V1h1zm1 2v2h2V2z"/>
+      <path d="M21 0h2v3h2V0h2v8h-2V5h-2v3h-2z"/>
+      <path d="M29 0h4v1h1v7h-2V6h-2v2h-2V1h1zm1 2v2h2V2z"/>
+      <path d="M36 0h5v2h-4v4h4v2h-5V7h-1V1h1z"/>
+      <path d="M42 0h2v3h1V2h1V0h2v3h-1v2h1v3h-2V6h-1V5h-1v3h-2z"/>
+      <path d="M50 0h5v2h-4v1h3v1h1v3h-1v1h-5V6h4V5h-3V4h-1V1h1z"/>
+    </g>
+    <g id="number">
+      <path d="M61 0h2v6h2v2h-6V6h2V3h-2V1h2zM66 0h5v1h1v3h-1v1h-3v1h4v2h-6V4h1V3h3V2h-4z"/>
+    </g>
+    <g id="full"><use href="#letters"/><use href="#number"/></g>
+  </defs>
+  <g transform="translate(3 1)">
+    <use href="#full" y="2" fill="#480c1b" stroke="#0d0d0d" stroke-width="1.8"/>
+    <use href="#full" y="2" fill="#6a0a21"/>
+    <use href="#full" y="1" fill="#ba0c2f"/>
+    <use href="#letters" fill="#fff"/>
+    <use href="#number" fill="#ff526f"/>
+  </g>
+</svg>
